@@ -1,0 +1,13 @@
+node_modules
+旧版_红中飞飞飞
+test-results
+screenshots
+docs/screenshots
+.git
+.gitignore
+site
+pages
+*.log
+server/data_local
+README.md
+docs/SEASON2_BRIEF.md

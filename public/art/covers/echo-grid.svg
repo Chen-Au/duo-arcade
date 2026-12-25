@@ -1,0 +1,471 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 800" width="1280" height="800" role="img" aria-labelledby="eg-cover-title eg-cover-desc">
+  <title id="eg-cover-title">回声灯阵 ECHO GRID 机台封面</title>
+  <desc id="eg-cover-desc">午夜霓虹灯阵：5×5 发光地砖上，每块砖都有颜色和图案。P1 和 P2 两枚小精灵站在灯阵上，各自只看见一半线索，虚线汇向中央发光的青绿星芒目标砖，背后的回声光圈一圈圈荡开。</desc>
+  <defs>
+    <radialGradient id="eg-bg" cx="66%" cy="42%" r="82%">
+      <stop offset="0" stop-color="#152a52"/>
+      <stop offset=".34" stop-color="#0d1731"/>
+      <stop offset=".68" stop-color="#080a1c"/>
+      <stop offset="1" stop-color="#04050e"/>
+    </radialGradient>
+    <radialGradient id="eg-halo-mint" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#3ff0d0" stop-opacity=".36"/>
+      <stop offset=".55" stop-color="#2bb8c9" stop-opacity=".14"/>
+      <stop offset="1" stop-color="#2bb8c9" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="eg-halo-violet" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#9c5cff" stop-opacity=".34"/>
+      <stop offset=".6" stop-color="#6a2fd0" stop-opacity=".12"/>
+      <stop offset="1" stop-color="#6a2fd0" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="eg-halo-pink" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#ff5c8a" stop-opacity=".26"/>
+      <stop offset="1" stop-color="#ff5c8a" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="eg-target-glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#fff3c4" stop-opacity=".9"/>
+      <stop offset=".4" stop-color="#7cf7d4" stop-opacity=".55"/>
+      <stop offset="1" stop-color="#7cf7d4" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="eg-frame" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1a2b56"/>
+      <stop offset=".5" stop-color="#0c0d22"/>
+      <stop offset="1" stop-color="#1c1138"/>
+    </linearGradient>
+    <linearGradient id="eg-edge" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#7cf7d4"/>
+      <stop offset=".42" stop-color="#b388ff"/>
+      <stop offset=".78" stop-color="#ff5c8a"/>
+      <stop offset="1" stop-color="#ffd27a"/>
+    </linearGradient>
+    <linearGradient id="eg-g-mint" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#a9fff0"/>
+      <stop offset=".45" stop-color="#2ee2c3"/>
+      <stop offset="1" stop-color="#0b8c80"/>
+    </linearGradient>
+    <linearGradient id="eg-g-violet" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#e6d6ff"/>
+      <stop offset=".45" stop-color="#a06bff"/>
+      <stop offset="1" stop-color="#5527b8"/>
+    </linearGradient>
+    <linearGradient id="eg-g-coral" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffc4d3"/>
+      <stop offset=".45" stop-color="#ff5c8a"/>
+      <stop offset="1" stop-color="#bd2257"/>
+    </linearGradient>
+    <linearGradient id="eg-g-amber" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffe9ba"/>
+      <stop offset=".45" stop-color="#ffb547"/>
+      <stop offset="1" stop-color="#bd700e"/>
+    </linearGradient>
+    <linearGradient id="eg-g-azure" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#c9e6ff"/>
+      <stop offset=".45" stop-color="#3f8cff"/>
+      <stop offset="1" stop-color="#1a48ba"/>
+    </linearGradient>
+    <linearGradient id="eg-p1" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffd0dc"/>
+      <stop offset=".45" stop-color="#ff5c8a"/>
+      <stop offset="1" stop-color="#a51b45"/>
+    </linearGradient>
+    <linearGradient id="eg-p2" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#d4fcff"/>
+      <stop offset=".45" stop-color="#3ee6ff"/>
+      <stop offset="1" stop-color="#0a6a84"/>
+    </linearGradient>
+    <linearGradient id="eg-paper" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fffaf0"/>
+      <stop offset="1" stop-color="#f1dcba"/>
+    </linearGradient>
+    <linearGradient id="eg-ribbon" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#b9fff0"/>
+      <stop offset=".55" stop-color="#7cf7d4"/>
+      <stop offset="1" stop-color="#3ee6ff"/>
+    </linearGradient>
+    <linearGradient id="eg-bottom-fade" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#04050e" stop-opacity="0"/>
+      <stop offset="1" stop-color="#04050e" stop-opacity=".88"/>
+    </linearGradient>
+    <pattern id="eg-dots-mint" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(24)">
+      <circle cx="3" cy="3" r="2" fill="#7cf7d4"/>
+    </pattern>
+    <pattern id="eg-dots-violet" width="13" height="13" patternUnits="userSpaceOnUse" patternTransform="rotate(-18)">
+      <circle cx="3" cy="3" r="2" fill="#b388ff"/>
+    </pattern>
+    <pattern id="eg-scan" width="4" height="4" patternUnits="userSpaceOnUse">
+      <rect width="4" height="1.4" fill="#000" opacity=".5"/>
+    </pattern>
+    <radialGradient id="eg-vignette" cx="50%" cy="46%" r="74%">
+      <stop offset=".5" stop-color="#000" stop-opacity="0"/>
+      <stop offset="1" stop-color="#000" stop-opacity=".62"/>
+    </radialGradient>
+    <filter id="eg-blur22" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="22"/>
+    </filter>
+    <filter id="eg-blur8" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="8"/>
+    </filter>
+    <filter id="eg-glow" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="7" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="eg-grain" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" seed="29" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+      <feComponentTransfer><feFuncA type="linear" slope=".55"/></feComponentTransfer>
+    </filter>
+    <g id="eg-pat-ring" fill="none" stroke-linecap="round" stroke-linejoin="round"><g stroke="#1a0d2c" stroke-width="17"><circle r="19"/></g><g stroke="#fff8ea" stroke-width="7.5"><circle r="19"/></g></g>
+    <g id="eg-pat-triangle" fill="none" stroke-linecap="round" stroke-linejoin="round"><g stroke="#1a0d2c" stroke-width="17"><path d="M0 -23 L23.5 18 H-23.5 Z"/></g><g stroke="#fff8ea" stroke-width="7.5"><path d="M0 -23 L23.5 18 H-23.5 Z"/></g></g>
+    <g id="eg-pat-diamond" fill="none" stroke-linecap="round" stroke-linejoin="round"><g stroke="#1a0d2c" stroke-width="17"><path d="M0 -24 L24 0 L0 24 L-24 0 Z"/></g><g stroke="#fff8ea" stroke-width="7.5"><path d="M0 -24 L24 0 L0 24 L-24 0 Z"/></g></g>
+    <g id="eg-pat-star" fill="none" stroke-linecap="round" stroke-linejoin="round"><g stroke="#1a0d2c" stroke-width="17"><path d="M0 -25 L6.3 -8.8 L23.5 -7.6 L10.3 3.3 L14.5 20 L0 10.9 L-14.5 20 L-10.3 3.3 L-23.5 -7.6 L-6.3 -8.8 Z"/></g><g stroke="#fff8ea" stroke-width="7.5"><path d="M0 -25 L6.3 -8.8 L23.5 -7.6 L10.3 3.3 L14.5 20 L0 10.9 L-14.5 20 L-10.3 3.3 L-23.5 -7.6 L-6.3 -8.8 Z"/></g></g>
+    <g id="eg-pat-hex" fill="none" stroke-linecap="round" stroke-linejoin="round"><g stroke="#1a0d2c" stroke-width="17"><path d="M0 -24 L20.8 -12 L20.8 12 L0 24 L-20.8 12 L-20.8 -12 Z"/></g><g stroke="#fff8ea" stroke-width="7.5"><path d="M0 -24 L20.8 -12 L20.8 12 L0 24 L-20.8 12 L-20.8 -12 Z"/></g></g>
+    <marker id="eg-arrow" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#fff4e6"/>
+    </marker>
+  </defs>
+
+  <!-- ===== BACKGROUND ===== -->
+  <rect width="1280" height="800" fill="url(#eg-bg)"/>
+  <ellipse cx="900" cy="420" rx="580" ry="450" fill="url(#eg-halo-mint)" opacity=".6"/>
+  <ellipse cx="110" cy="700" rx="500" ry="380" fill="url(#eg-halo-violet)" opacity=".6"/>
+  <ellipse cx="1180" cy="760" rx="360" ry="280" fill="url(#eg-halo-pink)" opacity=".5"/>
+  <!-- echo rings around the board -->
+  <g fill="none" stroke-linecap="round">
+    <circle cx="870" cy="380" r="330" stroke="#7cf7d4" stroke-width="2" opacity=".22"/>
+    <circle cx="870" cy="380" r="398" stroke="#b388ff" stroke-width="2" opacity=".18" stroke-dasharray="4 14"/>
+    <circle cx="870" cy="380" r="466" stroke="#7cf7d4" stroke-width="1.6" opacity=".13"/>
+    <circle cx="870" cy="380" r="540" stroke="#ff5c8a" stroke-width="1.6" opacity=".1" stroke-dasharray="2 18"/>
+  </g>
+  <rect x="0" y="560" width="590" height="240" fill="url(#eg-dots-mint)" opacity=".26"/>
+  <rect x="720" y="0" width="560" height="180" fill="url(#eg-dots-violet)" opacity=".24"/>
+  <g><circle cx="669" cy="538" r="1.23" fill="#fff4e6" opacity="0.64"/><circle cx="240" cy="588" r="2.05" fill="#7cf7d4" opacity="0.82"/><circle cx="367" cy="348" r="1.34" fill="#b388ff" opacity="0.45"/><circle cx="1211" cy="717" r="1.32" fill="#ffd27a" opacity="0.71"/><circle cx="848" cy="195" r="1.44" fill="#fff4e6" opacity="0.6"/><circle cx="527" cy="199" r="2.3" fill="#7cf7d4" opacity="0.79"/><circle cx="839" cy="83" r="1.06" fill="#b388ff" opacity="0.54"/><circle cx="1206" cy="390" r="1.65" fill="#ffd27a" opacity="0.38"/><circle cx="82" cy="240" r="1.97" fill="#fff4e6" opacity="0.69"/><circle cx="1236" cy="567" r="1.95" fill="#7cf7d4" opacity="0.77"/><circle cx="1106" cy="322" r="1.05" fill="#b388ff" opacity="0.63"/><circle cx="353" cy="152" r="1.22" fill="#ffd27a" opacity="0.42"/><circle cx="1164" cy="263" r="2.6" fill="#fff4e6" opacity="0.54"/><circle cx="805" cy="191" r="1.91" fill="#7cf7d4" opacity="0.41"/><circle cx="1197" cy="377" r="1.46" fill="#b388ff" opacity="0.42"/><circle cx="853" cy="78" r="1.58" fill="#ffd27a" opacity="0.66"/><circle cx="1134" cy="708" r="1.9" fill="#fff4e6" opacity="0.63"/><circle cx="178" cy="733" r="1.15" fill="#7cf7d4" opacity="0.5"/><circle cx="703" cy="433" r="1.9" fill="#b388ff" opacity="0.64"/><circle cx="574" cy="630" r="2.14" fill="#ffd27a" opacity="0.42"/><circle cx="639" cy="516" r="2.3" fill="#fff4e6" opacity="0.62"/><circle cx="644" cy="671" r="1.68" fill="#7cf7d4" opacity="0.72"/><circle cx="463" cy="3" r="1.21" fill="#b388ff" opacity="0.79"/><circle cx="1129" cy="311" r="1.62" fill="#ffd27a" opacity="0.82"/><circle cx="491" cy="381" r="2.52" fill="#fff4e6" opacity="0.56"/><circle cx="401" cy="141" r="1.1" fill="#7cf7d4" opacity="0.45"/><circle cx="404" cy="374" r="2.43" fill="#b388ff" opacity="0.43"/><circle cx="597" cy="509" r="1.34" fill="#ffd27a" opacity="0.55"/><circle cx="788" cy="398" r="2.66" fill="#fff4e6" opacity="0.72"/><circle cx="70" cy="197" r="1.2" fill="#7cf7d4" opacity="0.51"/><circle cx="1217" cy="660" r="1.73" fill="#b388ff" opacity="0.49"/><circle cx="323" cy="752" r="1.25" fill="#ffd27a" opacity="0.65"/><circle cx="34" cy="111" r="2.07" fill="#fff4e6" opacity="0.35"/><circle cx="541" cy="455" r="2.26" fill="#7cf7d4" opacity="0.49"/><circle cx="919" cy="249" r="2.43" fill="#b388ff" opacity="0.5"/><circle cx="201" cy="356" r="1.41" fill="#ffd27a" opacity="0.81"/><circle cx="662" cy="168" r="2.57" fill="#fff4e6" opacity="0.5"/><circle cx="808" cy="743" r="2.69" fill="#7cf7d4" opacity="0.49"/><path d="M534 91 L537.12 100.88 L547 104 L537.12 107.12 L534 117 L530.88 107.12 L521 104 L530.88 100.88 Z" fill="#fff4e6" opacity=".85"/><path d="M572 690 L575.84 702.16 L588 706 L575.84 709.84 L572 722 L568.16 709.84 L556 706 L568.16 702.16 Z" fill="#7cf7d4" opacity=".85"/><path d="M1218 596 L1221.36 606.64 L1232 610 L1221.36 613.36 L1218 624 L1214.64 613.36 L1204 610 L1214.64 606.64 Z" fill="#ffd27a" opacity=".85"/><path d="M1216 240 L1218.4 247.6 L1226 250 L1218.4 252.4 L1216 260 L1213.6 252.4 L1206 250 L1213.6 247.6 Z" fill="#fff4e6" opacity=".85"/><path d="M486 383 L488.16 389.84 L495 392 L488.16 394.16 L486 401 L483.84 394.16 L477 392 L483.84 389.84 Z" fill="#b388ff" opacity=".85"/><path d="M1188 693 L1190.64 701.36 L1199 704 L1190.64 706.64 L1188 715 L1185.36 706.64 L1177 704 L1185.36 701.36 Z" fill="#7cf7d4" opacity=".85"/><path d="M580 327 L581.68 332.32 L587 334 L581.68 335.68 L580 341 L578.32 335.68 L573 334 L578.32 332.32 Z" fill="#ffd27a" opacity=".85"/></g>
+  <!-- background neon floor strokes -->
+  <g fill="none" stroke-linecap="round" opacity=".5">
+    <path d="M0 716 C 180 690 330 700 470 730" stroke="#7cf7d4" stroke-width="2" opacity=".35"/>
+    <path d="M0 742 C 210 712 390 724 560 760" stroke="#b388ff" stroke-width="2" opacity=".28" stroke-dasharray="10 12"/>
+    <path d="M1160 698 C 1200 690 1240 688 1280 690" stroke="#ff5c8a" stroke-width="2" opacity=".35"/>
+  </g>
+
+  <!-- ===== LEFT TYPOGRAPHY ===== -->
+  <g transform="translate(62 66)">
+    <rect x="0" y="-24" width="250" height="40" rx="20" fill="#07101d" stroke="#fff4e6" stroke-width="2" opacity=".92"/>
+    <circle cx="22" cy="-4" r="6" fill="#7cf7d4"/>
+    <text x="38" y="3" font-family="Bahnschrift, 'Arial Narrow', sans-serif" font-weight="700" font-size="19" fill="#fff4e6" letter-spacing="2.5">DUO ARCADE · 09</text>
+  </g>
+  <text x="66" y="136" font-family="Bahnschrift, 'Arial Narrow', sans-serif" font-weight="700" font-size="15" fill="#7cf7d4" letter-spacing="3" opacity=".92">CO-OP PUZZLE · TWO PLAYERS · ONE GRID</text>
+
+  <!-- big headline -->
+  <g font-family="'Microsoft YaHei UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', sans-serif" font-weight="900">
+    <text x="66" y="243" font-size="82" fill="#000" opacity=".55" letter-spacing="2">一半颜色</text>
+    <text x="60" y="236" font-size="82" fill="#fff4e6" letter-spacing="2">一半颜色</text>
+    <text x="66" y="339" font-size="82" fill="#000" opacity=".55" letter-spacing="2">一半图案</text>
+    <text x="60" y="332" font-size="82" fill="#d5c2ff" letter-spacing="2">一半图案</text>
+    <text x="66" y="408" font-size="44" fill="#000" opacity=".5" letter-spacing="3">说出口，才亮。</text>
+    <text x="62" y="401" font-size="44" fill="#7cf7d4" letter-spacing="3">说出口，才亮。</text>
+  </g>
+  <path d="M66 417 C 130 430 200 425 250 414 C 292 405 332 408 372 417" fill="none" stroke="#ff5c8a" stroke-width="5" stroke-linecap="round" opacity=".9"/>
+  <path d="M70 430 C 128 440 188 436 232 428" fill="none" stroke="#ff5c8a" stroke-width="3" stroke-linecap="round" opacity=".55"/>
+
+  <!-- clue tickets -->
+  <g transform="rotate(-2.4 167 512)">
+    <rect x="66" y="466" width="214" height="112" rx="14" fill="#000" opacity=".5"/>
+    <rect x="60" y="456" width="214" height="112" rx="14" fill="url(#eg-paper)" stroke="#1a0f2c" stroke-width="4"/>
+    <text x="77" y="482" font-family="Bahnschrift, 'Microsoft YaHei UI', sans-serif" font-weight="800" font-size="13" fill="#a31e4e" letter-spacing="1.4">P1 · 只看到颜色</text>
+    <rect x="76" y="493" width="52" height="52" rx="13" fill="url(#eg-g-mint)" stroke="#1a0f2c" stroke-width="3.5"/>
+    <ellipse cx="92" cy="507" rx="12" ry="7" fill="#fff" opacity=".55" transform="rotate(-24 92 507)"/>
+    <text x="143" y="522" font-family="'Microsoft YaHei UI', sans-serif" font-weight="900" font-size="36" fill="#1a0f2c">青绿</text>
+    <text x="143" y="543" font-family="Bahnschrift, 'Arial Narrow', sans-serif" font-weight="800" font-size="10" fill="#6b4a25" letter-spacing="2">COLOR · 颜色</text>
+    <path d="M76 449 v-6 M86 449 v-6 M96 449 v-6" stroke="#1a0f2c" stroke-width="2" opacity=".4"/>
+  </g>
+  <g transform="rotate(2.2 417 512)">
+    <rect x="316" y="466" width="214" height="112" rx="14" fill="#000" opacity=".5"/>
+    <rect x="310" y="456" width="214" height="112" rx="14" fill="#17102e" stroke="#fff4e6" stroke-width="4"/>
+    <text x="327" y="482" font-family="Bahnschrift, 'Microsoft YaHei UI', sans-serif" font-weight="800" font-size="13" fill="#7cf7d4" letter-spacing="1.4">P2 · 只看到图案</text>
+    <rect x="326" y="493" width="52" height="52" rx="13" fill="#0b0718" stroke="#7cf7d4" stroke-width="3"/>
+    <use href="#eg-pat-star" transform="translate(352 519) scale(.62)"/>
+    <text x="393" y="522" font-family="'Microsoft YaHei UI', sans-serif" font-weight="900" font-size="36" fill="#fff4e6">星芒</text>
+    <text x="393" y="543" font-family="Bahnschrift, 'Arial Narrow', sans-serif" font-weight="800" font-size="10" fill="#a08fd0" letter-spacing="2">PATTERN · 图案</text>
+  </g>
+  <g transform="translate(286 522)">
+    <text x="4" y="4" text-anchor="middle" font-family="Bahnschrift, 'Arial Narrow', sans-serif" font-weight="900" font-size="42" fill="#000" opacity=".55">+</text>
+    <text text-anchor="middle" font-family="Bahnschrift, 'Arial Narrow', sans-serif" font-weight="900" font-size="42" fill="#fff4e6">+</text>
+  </g>
+
+  <!-- tagline ribbon -->
+  <g transform="rotate(-2.2 232 627)">
+    <rect x="66" y="608" width="352" height="50" rx="10" fill="#000" opacity=".5"/>
+    <rect x="60" y="598" width="352" height="50" rx="10" fill="url(#eg-ribbon)" stroke="#1a0f2c" stroke-width="4"/>
+    <path d="M76 598 V648" stroke="#1a0f2c" stroke-width="3" opacity=".5"/>
+    <circle cx="84" cy="623" r="4" fill="#1a0f2c" opacity=".7"/>
+    <text x="98" y="630" font-family="'Microsoft YaHei UI', 'Microsoft YaHei', sans-serif" font-weight="900" font-size="22" fill="#0c1a1c" letter-spacing=".3">你看见一半，我看见另一半。</text>
+  </g>
+  <text x="64" y="679" font-family="'Microsoft YaHei UI', 'Microsoft YaHei', sans-serif" font-weight="700" font-size="14" fill="#fff4e6" opacity=".62" letter-spacing=".6">把线索说出口，你们才看得见整块砖。</text>
+
+  <!-- ===== THE GRID ===== -->
+  <g transform="rotate(-5 870 380)">
+    <rect x="638" y="152" width="500" height="500" rx="34" fill="#000" opacity=".62" filter="url(#eg-blur22)"/>
+    <rect x="620" y="130" width="500" height="500" rx="34" fill="url(#eg-frame)" stroke="url(#eg-edge)" stroke-width="5"/>
+    <rect x="633" y="143" width="474" height="474" rx="25" fill="#090714" stroke="#fff4e6" stroke-opacity=".18" stroke-width="2"/>
+    <rect x="634" y="144" width="472" height="472" rx="24" fill="none" stroke="#000" stroke-opacity=".6" stroke-width="3"/>
+    <!-- target glow under tiles -->
+    <circle cx="964" cy="380" r="150" fill="url(#eg-target-glow)" opacity=".92"/>
+    
+      <g>
+        <rect x="640" y="150" width="84" height="84" rx="15" fill="url(#eg-g-mint)" stroke="#1a0c2d" stroke-width="2.5"/>
+        <rect x="646" y="156" width="72" height="24" rx="11" fill="#ffffff" opacity=".16"/>
+        <use href="#eg-pat-ring" transform="translate(682 192) scale(.84)"/>
+        
+      </g>
+      <g>
+        <rect x="734" y="150" width="84" height="84" rx="15" fill="url(#eg-g-violet)" stroke="#1a0c2d" stroke-width="2.5"/>
+        <rect x="740" y="156" width="72" height="24" rx="11" fill="#ffffff" opacity=".16"/>
+        <use href="#eg-pat-diamond" transform="translate(776 192) scale(.84)"/>
+        
+      </g>
+      <g>
+        <rect x="828" y="150" width="84" height="84" rx="15" fill="url(#eg-g-coral)" stroke="#1a0c2d" stroke-width="2.5"/>
+        <rect x="834" y="156" width="72" height="24" rx="11" fill="#ffffff" opacity=".16"/>
+        <use href="#eg-pat-hex" transform="translate(870 192) scale(.84)"/>
+        
+      </g>
+      <g>
+        <rect x="922" y="150" width="84" height="84" rx="15" fill="url(#eg-g-amber)" stroke="#1a0c2d" stroke-width="2.5"/>
+        <rect x="928" y="156" width="72" height="24" rx="11" fill="#ffffff" opacity=".16"/>
+        <use href="#eg-pat-triangle" transform="translate(964 192) scale(.84)"/>
+        
+      </g>
+      <g>
+        <rect x="1016" y="150" width="84" height="84" rx="15" fill="url(#eg-g-azure)" stroke="#1a0c2d" stroke-width="2.5"/>
+        <rect x="1022" y="156" width="72" height="24" rx="11" fill="#ffffff" opacity=".16"/>
+        <use href="#eg-pat-star" transform="translate(1058 192) scale(.84)"/>
+        
+      </g>
+      <g>
+        <rect x="640" y="244" width="84" height="84" rx="15" fill="url(#eg-g-violet)" stroke="#1a0c2d" stroke-width="2.5"/>
+        <rect x="646" y="250" width="72" height="24" rx="11" fill="#ffffff" opacity=".16"/>
+        <use href="#eg-pat-triangle" transform="translate(682 286) scale(.84)"/>
+        
+      </g>
+      <g>
+        <rect x="734" y="244" width="84" height="84" rx="15" fill="url(#eg-g-coral)" stroke="#1a0c2d" stroke-width="2.5"/>
+        <rect x="740" y="250" width="72" height="24" rx="11" fill="#ffffff" opacity=".16"/>
+        <use href="#eg-pat-star" transform="translate(776 286) scale(.84)"/>
+        
+      </g>
+      <g>
+        <rect x="828" y="244" width="84" height="84" rx="15" fill="url(#eg-g-amber)" stroke="#1a0c2d" stroke-width="2.5"/>
+        <rect x="834" y="250" width="72" height="24" rx="11" fill="#ffffff" opacity=".16"/>
+        <use href="#eg-pat-ring" transform="translate(870 286) scale(.84)"/>
+        
+      </g>
+      <g>
+        <rect x="922" y="244" width="84" height="84" rx="15" fill="url(#eg-g-azure)" stroke="#1a0c2d" stroke-width="2.5"/>
+        <rect x="928" y="250" width="72" height="24" rx="11" fill="#ffffff" opacity=".16"/>
+        <use href="#eg-pat-diamond" transform="translate(964 286) scale(.84)"/>
+        
+      </g>
+      <g>
+        <rect x="1016" y="244" width="84" height="84" rx="15" fill="url(#eg-g-mint)" stroke="#1a0c2d" stroke-width="2.5"/>
+        <rect x="1022" y="250" width="72" height="24" rx="11" fill="#ffffff" opacity=".16"/>
+        <use href="#eg-pat-hex" transform="translate(1058 286) scale(.84)"/>
+        
+      </g>
+      <g>
+        <rect x="640" y="338" width="84" height="84" rx="15" fill="url(#eg-g-coral)" stroke="#1a0c2d" stroke-width="2.5"/>
+        <rect x="646" y="344" width="72" height="24" rx="11" fill="#ffffff" opacity=".16"/>
+        <use href="#eg-pat-diamond" transform="translate(682 380) scale(.84)"/>
+        
+      </g>
+      <g>
+        <rect x="734" y="338" width="84" height="84" rx="15" fill="url(#eg-g-amber)" stroke="#1a0c2d" stroke-width="2.5"/>
+        <rect x="740" y="344" width="72" height="24" rx="11" fill="#ffffff" opacity=".16"/>
+        <use href="#eg-pat-hex" transform="translate(776 380) scale(.84)"/>
+        
+      </g>
+      <g>
+        <rect x="828" y="338" width="84" height="84" rx="15" fill="url(#eg-g-azure)" stroke="#1a0c2d" stroke-width="2.5"/>
+        <rect x="834" y="344" width="72" height="24" rx="11" fill="#ffffff" opacity=".16"/>
+        <use href="#eg-pat-triangle" transform="translate(870 380) scale(.84)"/>
+        
+      </g>
+      <g>
+        <rect x="922" y="338" width="84" height="84" rx="15" fill="url(#eg-g-mint)" stroke="#1a0c2d" stroke-width="2.5"/>
+        <rect x="928" y="344" width="72" height="24" rx="11" fill="#ffffff" opacity=".16"/>
+        <use href="#eg-pat-star" transform="translate(964 380) scale(.84)"/>
+        <rect x="922" y="338" width="84" height="84" rx="15" fill="#fff6e0" opacity=".2"/>
+      </g>
+      <g>
+        <rect x="1016" y="338" width="84" height="84" rx="15" fill="url(#eg-g-violet)" stroke="#1a0c2d" stroke-width="2.5"/>
+        <rect x="1022" y="344" width="72" height="24" rx="11" fill="#ffffff" opacity=".16"/>
+        <use href="#eg-pat-ring" transform="translate(1058 380) scale(.84)"/>
+        
+      </g>
+      <g>
+        <rect x="640" y="432" width="84" height="84" rx="15" fill="url(#eg-g-amber)" stroke="#1a0c2d" stroke-width="2.5"/>
+        <rect x="646" y="438" width="72" height="24" rx="11" fill="#ffffff" opacity=".16"/>
+        <use href="#eg-pat-star" transform="translate(682 474) scale(.84)"/>
+        
+      </g>
+      <g>
+        <rect x="734" y="432" width="84" height="84" rx="15" fill="url(#eg-g-azure)" stroke="#1a0c2d" stroke-width="2.5"/>
+        <rect x="740" y="438" width="72" height="24" rx="11" fill="#ffffff" opacity=".16"/>
+        <use href="#eg-pat-ring" transform="translate(776 474) scale(.84)"/>
+        
+      </g>
+      <g>
+        <rect x="828" y="432" width="84" height="84" rx="15" fill="url(#eg-g-mint)" stroke="#1a0c2d" stroke-width="2.5"/>
+        <rect x="834" y="438" width="72" height="24" rx="11" fill="#ffffff" opacity=".16"/>
+        <use href="#eg-pat-diamond" transform="translate(870 474) scale(.84)"/>
+        
+      </g>
+      <g>
+        <rect x="922" y="432" width="84" height="84" rx="15" fill="url(#eg-g-violet)" stroke="#1a0c2d" stroke-width="2.5"/>
+        <rect x="928" y="438" width="72" height="24" rx="11" fill="#ffffff" opacity=".16"/>
+        <use href="#eg-pat-hex" transform="translate(964 474) scale(.84)"/>
+        
+      </g>
+      <g>
+        <rect x="1016" y="432" width="84" height="84" rx="15" fill="url(#eg-g-coral)" stroke="#1a0c2d" stroke-width="2.5"/>
+        <rect x="1022" y="438" width="72" height="24" rx="11" fill="#ffffff" opacity=".16"/>
+        <use href="#eg-pat-triangle" transform="translate(1058 474) scale(.84)"/>
+        
+      </g>
+      <g>
+        <rect x="640" y="526" width="84" height="84" rx="15" fill="url(#eg-g-azure)" stroke="#1a0c2d" stroke-width="2.5"/>
+        <rect x="646" y="532" width="72" height="24" rx="11" fill="#ffffff" opacity=".16"/>
+        <use href="#eg-pat-hex" transform="translate(682 568) scale(.84)"/>
+        
+      </g>
+      <g>
+        <rect x="734" y="526" width="84" height="84" rx="15" fill="url(#eg-g-mint)" stroke="#1a0c2d" stroke-width="2.5"/>
+        <rect x="740" y="532" width="72" height="24" rx="11" fill="#ffffff" opacity=".16"/>
+        <use href="#eg-pat-triangle" transform="translate(776 568) scale(.84)"/>
+        
+      </g>
+      <g>
+        <rect x="828" y="526" width="84" height="84" rx="15" fill="url(#eg-g-violet)" stroke="#1a0c2d" stroke-width="2.5"/>
+        <rect x="834" y="532" width="72" height="24" rx="11" fill="#ffffff" opacity=".16"/>
+        <use href="#eg-pat-star" transform="translate(870 568) scale(.84)"/>
+        
+      </g>
+      <g>
+        <rect x="922" y="526" width="84" height="84" rx="15" fill="url(#eg-g-coral)" stroke="#1a0c2d" stroke-width="2.5"/>
+        <rect x="928" y="532" width="72" height="24" rx="11" fill="#ffffff" opacity=".16"/>
+        <use href="#eg-pat-ring" transform="translate(964 568) scale(.84)"/>
+        
+      </g>
+      <g>
+        <rect x="1016" y="526" width="84" height="84" rx="15" fill="url(#eg-g-amber)" stroke="#1a0c2d" stroke-width="2.5"/>
+        <rect x="1022" y="532" width="72" height="24" rx="11" fill="#ffffff" opacity=".16"/>
+        <use href="#eg-pat-diamond" transform="translate(1058 568) scale(.84)"/>
+        
+      </g>
+    <!-- target echo rings -->
+    <g fill="none" stroke-linecap="round">
+      <circle cx="964" cy="380" r="62" stroke="#fff8ea" stroke-width="3" opacity=".88" filter="url(#eg-glow)"/>
+      <circle cx="964" cy="380" r="86" stroke="#fff8ea" stroke-width="2.2" opacity=".62" stroke-dasharray="10 8"/>
+      <circle cx="964" cy="380" r="110" stroke="#7cf7d4" stroke-width="2" opacity=".5" stroke-dasharray="3 10"/>
+      <circle cx="964" cy="380" r="136" stroke="#ffd27a" stroke-width="1.6" opacity=".34" stroke-dasharray="2 14"/>
+    </g>
+    <!-- target badge -->
+    <g transform="translate(994 348)">
+      <circle r="17" fill="#ffd27a" stroke="#1a0f2c" stroke-width="4"/>
+      <path d="M0 -9 L2.7 -2.8 L9 0 L2.7 2.8 L0 9 L-2.7 2.8 L-9 0 L-2.7 -2.8 Z" fill="#1a0f2c"/>
+    </g>
+    <!-- dotted paths from tokens to target -->
+    <path d="M718 470 Q 826 434 922 396" fill="none" stroke="#fff4e6" stroke-width="4.5" stroke-linecap="round" stroke-dasharray="1 12" opacity=".92" marker-end="url(#eg-arrow)"/>
+    <path d="M1028 308 Q 1004 330 988 352" fill="none" stroke="#fff4e6" stroke-width="4.5" stroke-linecap="round" stroke-dasharray="1 12" opacity=".92" marker-end="url(#eg-arrow)"/>
+
+    <!-- P2 token (top right) -->
+    <g transform="translate(1058 286)">
+      <ellipse cx="4" cy="36" rx="32" ry="11" fill="#000" opacity=".55"/>
+      <circle r="37" fill="none" stroke="#fff4e6" stroke-width="3" opacity=".9"/>
+      <circle r="33" fill="url(#eg-p2)" stroke="#140a26" stroke-width="5"/>
+      <path d="M-22 -24 C -12 -32 6 -34 18 -28" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".55"/>
+      <line x1="0" y1="-33" x2="0" y2="-45" stroke="#fff4e6" stroke-width="3.5" stroke-linecap="round"/>
+      <circle cx="0" cy="-49" r="5.5" fill="#3ee6ff" stroke="#140a26" stroke-width="3"/>
+      <ellipse cx="-11" cy="-4" rx="5.5" ry="6.5" fill="#140a26"/>
+      <ellipse cx="11" cy="-4" rx="5.5" ry="6.5" fill="#140a26"/>
+      <circle cx="-9.5" cy="-6.5" r="1.8" fill="#fff4e6" opacity=".9"/>
+      <circle cx="12.5" cy="-6.5" r="1.8" fill="#fff4e6" opacity=".9"/>
+      <path d="M-8 12 Q 0 18 8 12" fill="none" stroke="#140a26" stroke-width="3.2" stroke-linecap="round"/>
+      <g transform="translate(0 52)">
+        <rect x="-34" y="0" width="68" height="30" rx="15" fill="#3ee6ff" stroke="#140a26" stroke-width="4"/>
+        <text y="22" text-anchor="middle" font-family="Bahnschrift, 'Arial Narrow', sans-serif" font-weight="900" font-size="22" fill="#140a26" letter-spacing="1">P2</text>
+      </g>
+    </g>
+
+    <!-- P1 token (left, lower) -->
+    <g transform="translate(682 474)">
+      <ellipse cx="4" cy="36" rx="32" ry="11" fill="#000" opacity=".55"/>
+      <circle r="37" fill="none" stroke="#fff4e6" stroke-width="3" opacity=".9"/>
+      <circle r="33" fill="url(#eg-p1)" stroke="#140a26" stroke-width="5"/>
+      <path d="M-22 -24 C -12 -32 6 -34 18 -28" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".55"/>
+      <line x1="0" y1="-33" x2="0" y2="-45" stroke="#fff4e6" stroke-width="3.5" stroke-linecap="round"/>
+      <circle cx="0" cy="-49" r="5.5" fill="#ff5c8a" stroke="#140a26" stroke-width="3"/>
+      <ellipse cx="-11" cy="-4" rx="5.5" ry="6.5" fill="#140a26"/>
+      <ellipse cx="11" cy="-4" rx="5.5" ry="6.5" fill="#140a26"/>
+      <circle cx="-9.5" cy="-6.5" r="1.8" fill="#fff4e6" opacity=".9"/>
+      <circle cx="12.5" cy="-6.5" r="1.8" fill="#fff4e6" opacity=".9"/>
+      <path d="M-8 12 Q 0 18 8 12" fill="none" stroke="#140a26" stroke-width="3.2" stroke-linecap="round"/>
+      <g transform="translate(0 52)">
+        <rect x="-34" y="0" width="68" height="30" rx="15" fill="#ff5c8a" stroke="#140a26" stroke-width="4"/>
+        <text y="22" text-anchor="middle" font-family="Bahnschrift, 'Arial Narrow', sans-serif" font-weight="900" font-size="22" fill="#140a26" letter-spacing="1">P1</text>
+      </g>
+    </g>
+
+    <!-- frame corner ticks -->
+    <g fill="none" stroke="#fff4e6" stroke-width="3" opacity=".7" stroke-linecap="round">
+      <path d="M650 160 l0 -18 M650 160 l18 0" transform="translate(0 0)"/>
+      <path d="M1090 160 l0 -18 M1090 160 l-18 0"/>
+      <path d="M650 600 l0 18 M650 600 l18 0"/>
+      <path d="M1090 600 l0 18 M1090 600 l-18 0"/>
+    </g>
+  </g>
+
+  <!-- ===== STICKER (top right) ===== -->
+  <g transform="translate(1182 106) rotate(8)">
+    <circle cx="5" cy="8" r="66" fill="#000" opacity=".45"/>
+    <circle r="64" fill="#fff4e6" stroke="#1a0f2c" stroke-width="5"/>
+    <circle r="57" fill="none" stroke="#ff4d7a" stroke-width="2.5" stroke-dasharray="5 6"/>
+    <text y="-28" text-anchor="middle" font-family="Bahnschrift, 'Arial Narrow', sans-serif" font-weight="900" font-size="12.5" fill="#1a0f2c" letter-spacing="2.2">TWO VOICES</text>
+    <text y="11" text-anchor="middle" font-family="Bahnschrift, 'Arial Narrow', sans-serif" font-weight="900" font-size="44" fill="#ff4d7a" letter-spacing="-1">2P</text>
+    <text y="31" text-anchor="middle" font-family="Bahnschrift, 'Arial Narrow', sans-serif" font-weight="800" font-size="11" fill="#1a0f2c" letter-spacing="2">ONE LIGHT</text>
+    <text y="49" text-anchor="middle" font-family="'Microsoft YaHei UI', sans-serif" font-weight="800" font-size="10.5" fill="#7a3053" letter-spacing="2.5">只许合作</text>
+  </g>
+
+  <!-- ===== FOREGROUND DECOR ===== -->
+  <g fill="#fff4e6">
+    <path d="M470 214 l4 11 11 4 -11 4 -4 11 -4 -11 -11 -4 11 -4 z" opacity=".7"/>
+    <path d="M1226 414 l4 10 10 4 -10 4 -4 10 -4 -10 -10 -4 10 -4 z" opacity=".62"/>
+    <path d="M544 640 l3 8 8 3 -8 3 -3 8 -3 -8 -8 -3 8 -3 z" opacity=".55"/>
+  </g>
+  <g fill="#7cf7d4">
+    <circle cx="558" cy="576" r="2.4" opacity=".7"/><circle cx="600" cy="688" r="2" opacity=".6"/>
+    <circle cx="470" cy="500" r="2.2" opacity=".55"/><circle cx="1220" cy="520" r="2.4" opacity=".6"/>
+  </g>
+  <g fill="#ffd27a">
+    <circle cx="528" cy="262" r="2" opacity=".7"/><circle cx="1208" cy="336" r="2" opacity=".6"/>
+  </g>
+
+  <!-- ===== CORNER CROP MARKS ===== -->
+  <g stroke="#fff4e6" stroke-width="2.5" opacity=".55" fill="none">
+    <path d="M28 54 V28 H54 M1226 28 H1252 V54 M28 746 V772 H54 M1226 772 H1252 V746"/>
+  </g>
+
+  <!-- ===== FOOTER ===== -->
+  <rect x="0" y="686" width="1280" height="114" fill="url(#eg-bottom-fade)"/>
+  <g opacity=".86">
+    <path d="M62 752 H1218" stroke="#fff4e6" stroke-width="1.4" opacity=".5"/>
+    <text x="62" y="778" font-family="Bahnschrift, 'Arial Narrow', sans-serif" font-weight="700" font-size="16" fill="#fff4e6" letter-spacing="2.5">2P CO-OP · 5 ROUNDS · 180 SEC · TALK OR DARK</text>
+    <g transform="translate(1064 760)" fill="#fff4e6">
+      <rect x="0" y="0" width="4" height="20"/><rect x="7" y="0" width="2" height="20"/><rect x="12" y="0" width="5" height="20"/><rect x="20" y="0" width="2" height="20"/><rect x="25" y="0" width="3" height="20"/><rect x="31" y="0" width="6" height="20"/><rect x="40" y="0" width="2" height="20"/><rect x="45" y="0" width="4" height="20"/><rect x="52" y="0" width="2" height="20"/><rect x="57" y="0" width="5" height="20"/><rect x="65" y="0" width="2" height="20"/><rect x="70" y="0" width="3" height="20"/><rect x="76" y="0" width="6" height="20"/><rect x="85" y="0" width="2" height="20"/><rect x="90" y="0" width="4" height="20"/>
+      <text x="106" y="17" font-family="Bahnschrift, 'Arial Narrow', sans-serif" font-weight="700" font-size="18" letter-spacing="1">09 / 11</text>
+    </g>
+  </g>
+
+  <!-- ===== FINISHING ===== -->
+  <rect width="1280" height="800" fill="url(#eg-scan)" opacity=".2"/>
+  <rect width="1280" height="800" fill="url(#eg-vignette)"/>
+  <rect width="1280" height="800" filter="url(#eg-grain)" opacity=".12" style="mix-blend-mode:overlay"/>
+</svg>

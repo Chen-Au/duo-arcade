@@ -1,0 +1,16 @@
+# Render Blueprint：完整版（Node + WebSocket）一键部署
+# 使用：Render 控制台 → New → Blueprint → 选择本仓库 → 应用 render.yaml
+# 说明：GitHub Pages 只能托管静态站；完整联机版必须部署到支持 WebSocket 的 Node 主机。
+services:
+  - type: web
+    name: duo-arcade
+    runtime: node
+    plan: free
+    buildCommand: npm ci --omit=dev
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: "24"
+      - key: DUO_OPEN
+        value: "0"

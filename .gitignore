@@ -1,0 +1,29 @@
+node_modules/
+*.log
+.DS_Store
+Thumbs.db
+screenshots/tmp/
+test-results/
+
+# 本地存档（长线游戏进度，属于玩家本机数据，不随仓库提交）
+server/data_local/
+
+# 旧版归档/其它本地项目与素材（体积大或属个人资料，不随 GitHub 仓库提交；本地保留）
+旧版_红中飞飞飞/
+红中飞飞飞/
+朋友圈/
+验收/
+制作素材/
+本机存档备份/
+启动红中飞飞飞.bat
+
+# GitHub Pages 构建产物（发布到 gh-pages 分支，不进入 main）
+site/
+
+# QA 过程产物：仅保留 3D 冒险的验收截图；其余大体积过程截图不进仓库
+screenshots/*
+!screenshots/adventure/
+
+# 本地环境变量
+.env
+.env.*

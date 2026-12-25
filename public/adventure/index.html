@@ -1,0 +1,503 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#0a071f" />
+  <title>万物皆可借 · BORROWED WONDERS — 双人电玩街</title>
+  <meta name="description" content="万物皆可借 BORROWED WONDERS：双人电玩街 3D 双人合作冒险。小取和小予在打烊后的借物铺、浮空夜市与星光钟楼里借回四种物性，把星光还给吸吸。本地同屏或局域网双人。" />
+  <link rel="icon" type="image/svg+xml" href="art/favicon.svg" />
+  <link rel="stylesheet" href="shell.css" />
+  <link rel="stylesheet" href="gamepad.css" />
+</head>
+<body class="adv-body" data-screen="boot">
+  <a class="adv-skip" href="#adv-main" data-nav="off">跳到主要内容</a>
+
+  <div class="adv-bg" aria-hidden="true">
+    <span class="adv-bg__glow adv-bg__glow--pink"></span>
+    <span class="adv-bg__glow adv-bg__glow--gold"></span>
+    <span class="adv-bg__glow adv-bg__glow--cyan"></span>
+    <span class="adv-bg__glow adv-bg__glow--violet"></span>
+    <span class="adv-bg__stars"></span>
+    <span class="adv-bg__stars adv-bg__stars--2"></span>
+    <span class="adv-bg__hills"></span>
+  </div>
+
+  <!-- ============================ 顶部栏（非游戏画面） ============================ -->
+  <header class="adv-topbar" id="adv-topbar">
+    <div class="adv-brand">
+      <a class="adv-brand__link" href="/" title="回到双人电玩街">
+        <span class="adv-brand__mark" aria-hidden="true"><i></i><i></i></span>
+        <span class="adv-brand__text"><b>双人电玩街</b><em>冒险剧场</em></span>
+      </a>
+    </div>
+    <div class="adv-topbar__right">
+      <span class="adv-pads" id="adv-pads" title="手柄连接状态">
+        <span class="adv-pads__dot" id="adv-pads-dot"></span>
+        <span id="adv-pads-text">检测手柄…</span>
+      </span>
+      <button class="adv-iconbtn" id="adv-mute" type="button" data-nav data-action="toggle-mute" aria-label="静音" title="静音">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path class="adv-ico-wave" d="M16 8.5c1.6 1 1.6 6 0 7M18.6 6c3.2 2 3.2 10 0 12"/></svg>
+      </button>
+      <button class="adv-iconbtn" id="adv-fs" type="button" data-nav data-action="toggle-fs" aria-label="全屏" title="全屏">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="adv-main" class="adv-main">
+    <!-- ============================ 标题 / 大厅 ============================ -->
+    <section id="screen-home" class="adv-screen adv-screen--home" data-screen="home" hidden aria-labelledby="adv-title">
+      <div class="adv-hero">
+        <div class="adv-hero__copy">
+          <p class="adv-kicker"><span class="adv-kicker__dot"></span>DUO ARCADE · 3D 双人冒险<span class="adv-kicker__tag">第一章</span></p>
+          <h1 class="adv-title" id="adv-title">
+            <span class="adv-title__cn">万物皆可借</span>
+            <span class="adv-title__en">BORROWED WONDERS</span>
+          </h1>
+          <p class="adv-chapter">第一章 · <b>借物镇的星光</b></p>
+          <p class="adv-tagline">今晚，借一点星光。</p>
+          <p class="adv-desc">星光风车忽然暗了。小取和小予追着圆滚滚的吸吸，穿过打烊的借物铺、浮空夜市和星光钟楼——一个人借，一个人予，把四种物性借回来，也把「还」的规矩教给它。</p>
+
+          <div class="adv-home-actions">
+            <button class="adv-btn adv-btn--gold adv-btn--hero" id="btn-local" type="button" data-nav data-nav-initial data-action="go-local">
+              <span class="adv-btn__glyph" aria-hidden="true">◫</span>
+              <span class="adv-btn__body"><b>本地同屏</b><small>一只电视 / 一台电脑 · 双手柄分屏 · 不用联网</small></span>
+              <span class="adv-btn__arrow" aria-hidden="true">→</span>
+            </button>
+            <button class="adv-btn adv-btn--glass adv-btn--hero" id="btn-lan" type="button" data-nav data-action="go-lan">
+              <span class="adv-btn__glyph" aria-hidden="true">⌁</span>
+              <span class="adv-btn__body"><b>局域网双人</b><small>两台设备 · 各看各的镜头 · 房间码 / 二维码</small></span>
+              <span class="adv-btn__arrow" aria-hidden="true">→</span>
+            </button>
+            <button class="adv-btn adv-btn--ghost adv-btn--row" id="btn-controls" type="button" data-nav data-action="go-controls">
+              <span class="adv-btn__body"><b>操作说明</b><small>按键 · 物性 · 合作提示</small></span>
+              <span class="adv-btn__arrow" aria-hidden="true">→</span>
+            </button>
+          </div>
+
+          <ul class="adv-home-notes">
+            <li><span class="pskey pskey--cross">✕</span> 手柄优先 · 键盘鼠标也能玩</li>
+            <li><span class="adv-note-star" aria-hidden="true">✦</span> 约 15–20 分钟 · 三幕 + 星光弹弹球</li>
+            <li><span class="adv-note-heart" aria-hidden="true">♡</span> 低失败惩罚 · 随时暂停 · 可以互相整蛊</li>
+          </ul>
+        </div>
+
+        <div class="adv-hero__art">
+          <figure class="adv-poster">
+            <div class="adv-poster__frame">
+              <img src="art/cover.svg" width="1280" height="800" alt="小取和小予站在打烊后的借物铺中，气球、云桥和星灯在暖光里发亮" />
+            </div>
+            <figcaption class="adv-poster__cap">
+              <span class="adv-poster__no">CHAPTER 01</span>
+              <b>借物镇的星光</b>
+              <em>今晚，借一点星光。</em>
+            </figcaption>
+          </figure>
+          <span class="adv-float adv-float--float" aria-hidden="true"><i></i>浮力</span>
+          <span class="adv-float adv-float--bounce" aria-hidden="true"><i></i>弹力</span>
+          <span class="adv-float adv-float--slick" aria-hidden="true"><i></i>滑力</span>
+          <span class="adv-float adv-float--magnet" aria-hidden="true"><i></i>磁力</span>
+          <span class="adv-sticker adv-sticker--duo" aria-hidden="true"><b>2P</b><small>并肩出发</small></span>
+          <span class="adv-sticker adv-sticker--time" aria-hidden="true"><b>15–20</b><small>分钟</small></span>
+        </div>
+      </div>
+      <footer class="adv-home-foot">
+        <span>双人电玩街 · 冒险剧场 · 第一章</span>
+        <span class="adv-home-foot__tip">手柄接上后按 <span class="pskey pskey--cross">✕</span> 开始 · <a class="adv-textlink" href="/">返回电玩街</a> · <a class="adv-textlink" href="#controls" data-action="go-controls">操作说明</a></span>
+      </footer>
+    </section>
+
+    <!-- ============================ 局域网 ============================ -->
+    <section id="screen-lan" class="adv-screen adv-screen--lan" data-screen="lan" hidden aria-labelledby="lan-title">
+      <div class="adv-screenhead">
+        <button class="adv-back" type="button" data-nav data-nav-back data-action="lan-back" aria-label="返回大厅">← 返回</button>
+        <div class="adv-screenhead__title">
+          <p class="adv-kicker">LAN · 两台设备 · 同一 Wi-Fi</p>
+          <h2 class="adv-h2" id="lan-title">局域网双人</h2>
+        </div>
+        <p class="adv-screenhead__hint" id="lan-head-hint">一人开房，一人扫码或输入暗号；两台设备各看各的镜头，进度实时同步。</p>
+      </div>
+
+      <!-- 入口 -->
+      <div class="adv-lan-panel" id="lan-entry">
+        <article class="adv-card adv-card--choice">
+          <span class="adv-card__no" aria-hidden="true">01</span>
+          <h3>开一间借物铺</h3>
+          <p>创建房间，把 4 位暗号、二维码或链接发给搭档。搭档入座后自动准备。</p>
+          <button class="adv-btn adv-btn--gold" type="button" data-nav data-nav-initial data-action="lan-create" id="lan-create-btn">
+            创建房间 <span class="adv-btn__arrow" aria-hidden="true">→</span>
+          </button>
+          <p class="adv-card__foot">你将成为房主 · 由你按「出发」</p>
+        </article>
+        <article class="adv-card adv-card--choice">
+          <span class="adv-card__no" aria-hidden="true">02</span>
+          <h3>加入搭档的房间</h3>
+          <p>用手柄在屏幕键盘上敲 4 位暗号，或直接扫二维码 / 打开邀请链接自动加入。</p>
+          <button class="adv-btn adv-btn--glass" type="button" data-nav data-action="lan-join-open" id="lan-join-btn">
+            输入暗号 <span class="adv-btn__arrow" aria-hidden="true">→</span>
+          </button>
+          <p class="adv-card__foot">也可以直接打开搭档发来的链接</p>
+        </article>
+        <p class="adv-lan-note"><span class="pskey pskey--dpad">✥</span> 移动焦点 · <span class="pskey pskey--cross">✕</span> 确认 · <span class="pskey pskey--circle">○</span> 返回 · 建议在电脑 / 电视上使用手柄游玩；手机也可以加入房间、看提示与按键。</p>
+      </div>
+
+      <!-- 输入暗号（屏幕键盘） -->
+      <div class="adv-lan-join" id="lan-join" hidden>
+        <div class="adv-join__display adv-card">
+          <p class="adv-kicker">ENTER CODE · 输入暗号</p>
+          <h3 class="adv-h3">把搭档的 4 位暗号敲进来</h3>
+          <div class="adv-codeboxes" id="join-code-boxes" aria-label="已输入的 4 位暗号">
+            <span data-idx="0"></span><span data-idx="1"></span><span data-idx="2"></span><span data-idx="3"></span>
+          </div>
+          <p class="adv-inline-status" id="lan-join-status" role="status">用方向键移动，按 <span class="pskey pskey--cross">✕</span> 选字；也可以直接用键盘敲字母和数字。</p>
+          <div class="adv-join__actions">
+            <button class="adv-btn adv-btn--gold" type="button" data-nav data-action="lan-join-submit" id="lan-join-submit" disabled>加入房间 <span class="adv-btn__arrow" aria-hidden="true">→</span></button>
+            <button class="adv-btn adv-btn--glass" type="button" data-nav data-action="lan-join-clear">清空</button>
+            <button class="adv-btn adv-btn--ghost" type="button" data-nav data-nav-back data-action="lan-join-back">返回</button>
+          </div>
+        </div>
+        <div class="adv-osk-wrap adv-card">
+          <div class="adv-osk__head"><p class="adv-kicker">ON-SCREEN KEYBOARD</p><p class="adv-osk__preview" id="lan-osk-preview">— — — —</p></div>
+          <div class="adv-osk" id="lan-osk" role="group" aria-label="屏幕键盘"></div>
+          <p class="adv-osk__hint">已输入的暗号会显示在左边 · <span class="pskey pskey--circle">○</span> 返回 · 屏幕键盘没有的字直接用键盘敲</p>
+        </div>
+      </div>
+
+      <!-- 房间等待室 -->
+      <div class="adv-lan-room" id="lan-room" hidden>
+        <div class="adv-room-grid">
+          <article class="adv-card adv-room-ticket">
+            <p class="adv-kicker">ROOM CODE · 今晚暗号</p>
+            <div class="adv-room-code" id="lan-code" aria-label="房间码">····</div>
+            <div class="adv-room-seats">
+              <div class="adv-seat" id="lan-seat-0" data-slot="0">
+                <span class="adv-seat__dot" aria-hidden="true"></span>
+                <div class="adv-seat__body"><b>小取 <small>P1 · 房主</small></b><span class="adv-seat__state">等待入座…</span></div>
+                <span class="adv-seat__tag" data-tag>空位</span>
+              </div>
+              <div class="adv-seat" id="lan-seat-1" data-slot="1">
+                <span class="adv-seat__dot" aria-hidden="true"></span>
+                <div class="adv-seat__body"><b>小予 <small>P2 · 搭档</small></b><span class="adv-seat__state">等待入座…</span></div>
+                <span class="adv-seat__tag" data-tag>空位</span>
+              </div>
+            </div>
+            <p class="adv-room-status" id="lan-room-status" role="status">正在打开借物铺…</p>
+            <div class="adv-room-actions">
+              <button class="adv-btn adv-btn--gold" type="button" data-nav data-nav-initial data-action="lan-start" id="lan-start-btn" hidden>出发 <span class="adv-btn__arrow" aria-hidden="true">→</span></button>
+              <button class="adv-btn adv-btn--glass" type="button" data-nav data-nav-initial data-action="lan-leave" id="lan-leave-btn">返回</button>
+              <button class="adv-btn adv-btn--ghost" type="button" data-nav data-action="lan-copy-link">复制邀请链接</button>
+            </div>
+            <p class="adv-room-wait" id="lan-room-wait">把暗号或二维码发给搭档，等 TA 入座。</p>
+          </article>
+
+          <article class="adv-card adv-room-share">
+            <p class="adv-kicker">INVITE · 邀请搭档</p>
+            <div class="adv-qr"><img id="lan-qr" alt="邀请搭档加入房间的二维码" width="228" height="228" /></div>
+            <div class="adv-invite-row">
+              <input id="lan-link" type="text" readonly aria-label="邀请链接" value="" data-nav="off" />
+              <div class="adv-invite-btns">
+                <button class="adv-mini-btn" type="button" data-nav data-action="lan-copy-code">复制暗号</button>
+                <button class="adv-mini-btn" type="button" data-nav data-action="lan-copy-link">复制链接</button>
+              </div>
+            </div>
+            <p class="adv-room-tip">搭档也可以打开 <b>/adventure/?room=暗号</b> 直接加入。双方入座后自动准备；房主按 <span class="pskey pskey--cross">✕</span> 出发。</p>
+          </article>
+        </div>
+        <p class="adv-lan-note"><span class="pskey pskey--options">OPTIONS</span> 暂停 · <span class="pskey pskey--cross">✕</span> 确认 · <span class="pskey pskey--circle">○</span> 返回 · 掉线后 10 秒内回到本页可自动续上座位</p>
+      </div>
+    </section>
+
+    <!-- ============================ 本地同屏 ============================ -->
+    <section id="screen-local" class="adv-screen adv-screen--local" data-screen="local" hidden aria-labelledby="local-title">
+      <div class="adv-screenhead">
+        <button class="adv-back" type="button" data-nav data-nav-back data-action="local-back" aria-label="返回大厅">← 返回</button>
+        <div class="adv-screenhead__title">
+          <p class="adv-kicker">LOCAL · 一台设备 · 左右分屏</p>
+          <h2 class="adv-h2" id="local-title">本地同屏</h2>
+        </div>
+        <p class="adv-screenhead__hint">一台电脑或电视，两只手柄，左右分屏；两个人各看各的镜头，不用联网。</p>
+      </div>
+      <div class="adv-local-grid">
+        <article class="adv-card adv-local-card">
+          <div class="adv-local-pad" id="local-pad-0" data-slot="0">
+            <span class="adv-local-pad__no" aria-hidden="true">P1</span>
+            <div class="adv-local-pad__body"><b>小取 <small>借物学徒 · 能力「借」</small></b><span class="adv-local-pad__state" id="local-pad-0-state">等待手柄 1…</span></div>
+            <span class="adv-local-pad__tag" data-tag>未连接</span>
+          </div>
+          <div class="adv-local-pad" id="local-pad-1" data-slot="1">
+            <span class="adv-local-pad__no" aria-hidden="true">P2</span>
+            <div class="adv-local-pad__body"><b>小予 <small>赠物学徒 · 能力「予」</small></b><span class="adv-local-pad__state" id="local-pad-1-state">等待手柄 2…</span></div>
+            <span class="adv-local-pad__tag" data-tag>未连接</span>
+          </div>
+          <div class="adv-local-actions">
+            <button class="adv-btn adv-btn--gold adv-btn--hero" id="local-start-btn" type="button" data-nav data-nav-initial data-action="local-start" disabled>
+              <span class="adv-btn__body"><b>开始冒险</b><small id="local-start-hint">接上两只手柄，按 ✕ 出发</small></span>
+              <span class="adv-btn__arrow" aria-hidden="true">→</span>
+            </button>
+            <button class="adv-btn adv-btn--ghost" type="button" data-nav data-nav-back data-action="local-back">返回大厅</button>
+          </div>
+          <p class="adv-inline-status" id="local-status" role="status"></p>
+        </article>
+        <article class="adv-card adv-local-help">
+          <p class="adv-kicker">BEFORE YOU START · 开始之前</p>
+          <ul class="adv-checklist">
+            <li><b>两只手柄</b>：手柄 1 → 小取（P1），手柄 2 → 小予（P2）。</li>
+            <li><b>键盘备用</b>：本地同屏中 P1 也可以用 WASD / 方向键 + Space 等键。</li>
+            <li><b>快速操作</b>：<span class="pskey pskey--cross">✕</span> 跳 · <span class="pskey pskey--square">□</span> 借 / 予 · <span class="pskey pskey--triangle">△</span> 切换物性 · <span class="pskey pskey--circle">○</span> 互动。</li>
+            <li><b>低失败惩罚</b>：掉下去会在最近的检查点回来；暂停里可以随时「重开本章」。</li>
+          </ul>
+          <p class="adv-local-note" id="local-note">正在检测手柄…</p>
+          <p class="adv-local-small">没有手柄？<a class="adv-textlink" href="#lan" data-action="go-lan">局域网双人</a> 支持键盘 / 鼠标操作；手机可以加入房间。</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ============================ 操作说明 ============================ -->
+    <section id="screen-controls" class="adv-screen adv-screen--controls" data-screen="controls" hidden aria-labelledby="controls-title">
+      <div class="adv-screenhead">
+        <button class="adv-back" type="button" data-nav data-nav-back data-action="controls-back" aria-label="返回">← 返回</button>
+        <div class="adv-screenhead__title">
+          <p class="adv-kicker">HOW TO PLAY · 两个人，四种物性</p>
+          <h2 class="adv-h2" id="controls-title">操作说明</h2>
+        </div>
+        <p class="adv-screenhead__hint">手柄优先；一个人「借」物性，一个人「予」给机关或搭档。</p>
+      </div>
+      <div class="adv-controls" id="controls-content">
+        <article class="adv-card adv-ctrl-card adv-ctrl-card--pad">
+          <p class="adv-kicker">GAMEPAD · PS4 / PS5 / 标准手柄</p>
+          <h3 class="adv-h3">手柄</h3>
+          <div class="adv-ctrl-table" role="table" aria-label="手柄操作">
+            <div class="adv-ctrl-row" role="row"><span class="adv-ctrl-keys"><span class="pskey pskey--stick">L</span></span><span class="adv-ctrl-do">移动</span><span class="adv-ctrl-who">两人</span></div>
+            <div class="adv-ctrl-row" role="row"><span class="adv-ctrl-keys"><span class="pskey pskey--stick">R</span><span class="pskey pskey--r3">R3</span></span><span class="adv-ctrl-do">转动镜头 / 镜头回正</span><span class="adv-ctrl-who">各看各的</span></div>
+            <div class="adv-ctrl-row" role="row"><span class="adv-ctrl-keys"><span class="pskey pskey--cross">✕</span></span><span class="adv-ctrl-do">跳跃（按住跳得更高）</span><span class="adv-ctrl-who">两人</span></div>
+            <div class="adv-ctrl-row" role="row"><span class="adv-ctrl-keys"><span class="pskey pskey--square">□</span></span><span class="adv-ctrl-do">小取「借」最近的物性 / 收回临时效果；小予「予」给接收器或搭档</span><span class="adv-ctrl-who">各自</span></div>
+            <div class="adv-ctrl-row" role="row"><span class="adv-ctrl-keys"><span class="pskey pskey--triangle">△</span></span><span class="adv-ctrl-do">切换当前选中的物性（在物性袋里循环）</span><span class="adv-ctrl-who">小予</span></div>
+            <div class="adv-ctrl-row" role="row"><span class="adv-ctrl-keys"><span class="pskey pskey--circle">○</span></span><span class="adv-ctrl-do">互动 / 一起推星门（两人都要按）</span><span class="adv-ctrl-who">两人</span></div>
+            <div class="adv-ctrl-row" role="row"><span class="adv-ctrl-keys"><span class="pskey pskey--l1">L1</span><span class="adv-plus">+</span><span class="pskey pskey--square">□</span></span><span class="adv-ctrl-do">强制把当前物性赋给自己（跳过接收器与搭档）</span><span class="adv-ctrl-who">小予</span></div>
+            <div class="adv-ctrl-row" role="row"><span class="adv-ctrl-keys"><span class="pskey pskey--options">OPTIONS</span></span><span class="adv-ctrl-do">暂停 / 继续</span><span class="adv-ctrl-who">任意一人</span></div>
+          </div>
+        </article>
+
+        <article class="adv-card adv-ctrl-card">
+          <p class="adv-kicker">KEYBOARD · 局域网 / 备用</p>
+          <h3 class="adv-h3">键盘与鼠标</h3>
+          <div class="adv-ctrl-table" role="table" aria-label="键盘操作">
+            <div class="adv-ctrl-row" role="row"><span class="adv-ctrl-keys"><span class="kbd">W</span><span class="kbd">A</span><span class="kbd">S</span><span class="kbd">D</span> / <span class="kbd">↑</span><span class="kbd">←</span><span class="kbd">↓</span><span class="kbd">→</span></span><span class="adv-ctrl-do">移动</span><span class="adv-ctrl-who">按镜头方向</span></div>
+            <div class="adv-ctrl-row" role="row"><span class="adv-ctrl-keys"><span class="kbd">Space</span></span><span class="adv-ctrl-do">跳跃（按住更高）</span><span class="adv-ctrl-who">—</span></div>
+            <div class="adv-ctrl-row" role="row"><span class="adv-ctrl-keys"><span class="kbd">E</span></span><span class="adv-ctrl-do">借 / 予</span><span class="adv-ctrl-who">—</span></div>
+            <div class="adv-ctrl-row" role="row"><span class="adv-ctrl-keys"><span class="kbd">R</span></span><span class="adv-ctrl-do">切换物性（小予）</span><span class="adv-ctrl-who">—</span></div>
+            <div class="adv-ctrl-row" role="row"><span class="adv-ctrl-keys"><span class="kbd">Q</span></span><span class="adv-ctrl-do">互动 / 推门</span><span class="adv-ctrl-who">—</span></div>
+            <div class="adv-ctrl-row" role="row"><span class="adv-ctrl-keys"><span class="kbd">Shift</span><span class="adv-plus">+</span><span class="kbd">E</span></span><span class="adv-ctrl-do">强制把物性给自己（小予）</span><span class="adv-ctrl-who">—</span></div>
+            <div class="adv-ctrl-row" role="row"><span class="adv-ctrl-keys">鼠标拖动 / 滚轮 · <span class="kbd">C</span></span><span class="adv-ctrl-do">转动镜头 / 镜头回正</span><span class="adv-ctrl-who">—</span></div>
+            <div class="adv-ctrl-row" role="row"><span class="adv-ctrl-keys"><span class="kbd">Esc</span></span><span class="adv-ctrl-do">暂停 / 继续</span><span class="adv-ctrl-who">—</span></div>
+          </div>
+        </article>
+
+        <article class="adv-card adv-ctrl-card adv-ctrl-card--props">
+          <p class="adv-kicker">FOUR PROPERTIES · 四种物性</p>
+          <h3 class="adv-h3">借来的东西，要还回去</h3>
+          <div class="adv-props">
+            <div class="adv-prop" style="--pc:#7fe3ff; --pg:#b8f2ff"><span class="adv-prop__badge">浮</span><div><b>浮力 <em>FLOAT</em></b><p>身体变轻，按住跳跃可滑翔；让云桥浮起来，也能让搭档飘远一点。</p></div></div>
+            <div class="adv-prop" style="--pc:#ffb84d; --pg:#ffe0a3"><span class="adv-prop__badge">弹</span><div><b>弹力 <em>BOUNCE</em></b><p>跳得更高，按住跳跃落地会自动弹起；也能把弹跳板变成弹簧。</p></div></div>
+            <div class="adv-prop" style="--pc:#9fe8c8; --pg:#d6fff0"><span class="adv-prop__badge">滑</span><div><b>滑力 <em>SLICK</em></b><p>脚下打滑停不下来；让冰块沿轨道滑到缺口，铺成一条冰桥。</p></div></div>
+            <div class="adv-prop" style="--pc:#c9a2ff; --pg:#ead9ff"><span class="adv-prop__badge">磁</span><div><b>磁力 <em>MAGNET</em></b><p>被磁力锚点拉过去；让金属星飞进磁座，点亮钟楼上的星灯。</p></div></div>
+          </div>
+          <ul class="adv-tips">
+            <li><b>小取（P1，珊瑚粉）</b>负责「借」：靠近气球、弹簧、冰棒、磁石按 <span class="pskey pskey--square">□</span>，物性进共享物性袋。</li>
+            <li><b>小予（P2，电青）</b>负责「予」：按 <span class="pskey pskey--triangle">△</span> 选物性，对着云桥 / 弹跳板 / 冰块 / 金属星按 <span class="pskey pskey--square">□</span>。</li>
+            <li>有些宝贝要两个人一起：星门要两人都在旁边，各自按 <span class="pskey pskey--circle">○</span>；弹力 + 浮力、磁力 + 滑力都可以叠着用。</li>
+            <li>掉下平台别慌：约 0.4 秒后回到最近检查点，物性袋和已激活的机关都还在。暂停里可以「重开本章」。</li>
+            <li>夜市尽头的「星光弹弹球」：双方变成弹力靴，用身体把大星星球撞进对方球门，先到 2 球或 50 秒领先者赢——赢了有贴纸，输了也能继续。</li>
+          </ul>
+          <p class="adv-controls__foot">提示：手柄图标也出现在游戏的屏幕提示里；本页可以从标题、暂停与结算随时打开。</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ============================ 游戏画面 ============================ -->
+    <section id="screen-game" class="adv-screen adv-screen--game" data-screen="game" hidden aria-label="游戏画面">
+      <div id="adv-stage" class="adv-stage" aria-label="3D 冒险场景"></div>
+
+      <div class="adv-hud" id="adv-hud" aria-hidden="false">
+        <div class="adv-hud__tl">
+          <div class="adv-actchip">
+            <span class="adv-actchip__no" id="hud-act-no">第一幕</span>
+            <span class="adv-actchip__name" id="hud-act-title">打烊后的借物铺</span>
+            <span class="adv-actchip__en" id="hud-act-en">AFTER HOURS</span>
+          </div>
+          <div class="adv-hud__stats">
+            <span class="adv-stat"><i aria-hidden="true">◷</i><b id="hud-time">00:00</b></span>
+            <span class="adv-stat"><i aria-hidden="true">✦</i><b id="hud-stars">0/9</b></span>
+            <span class="adv-stat adv-stat--cp" id="hud-cp" hidden><i aria-hidden="true">◆</i><b id="hud-cp-text">检查点</b></span>
+          </div>
+          <div class="adv-hud__players" id="hud-players"></div>
+        </div>
+
+        <div class="adv-hud__tr">
+          <div class="adv-bag" id="hud-bag" aria-label="共享物性袋"></div>
+          <div class="adv-hud__utils" data-nav="off">
+            <button class="adv-iconbtn adv-iconbtn--hud" id="hud-mute" type="button" data-action="toggle-mute" aria-label="静音" title="静音">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path class="adv-ico-wave" d="M16 8.5c1.6 1 1.6 6 0 7M18.6 6c3.2 2 3.2 10 0 12"/></svg>
+            </button>
+            <button class="adv-iconbtn adv-iconbtn--hud" id="hud-fs" type="button" data-action="toggle-fs" aria-label="全屏" title="全屏">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>
+            </button>
+            <button class="adv-iconbtn adv-iconbtn--hud adv-iconbtn--pause" id="hud-pause" type="button" data-action="game-pause" aria-label="暂停" title="暂停 (Esc / Options)">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="adv-mini" id="hud-mini" hidden>
+          <div class="adv-mini__title"><span>✦</span> 星光弹弹球 <em>STAR BALL</em></div>
+          <div class="adv-mini__score">
+            <span class="adv-mini__side adv-mini__side--p1"><b>小取</b><strong id="hud-mini-s1">0</strong></span>
+            <span class="adv-mini__colon">:</span>
+            <span class="adv-mini__side adv-mini__side--p2"><strong id="hud-mini-s2">0</strong><b>小予</b></span>
+          </div>
+          <div class="adv-mini__clock"><span id="hud-mini-time">50</span><small>秒</small></div>
+          <div class="adv-mini__note" id="hud-mini-note"></div>
+        </div>
+
+        <div class="adv-prompts" id="hud-prompts" aria-live="polite"></div>
+        <div class="adv-hud__hint" id="hud-hint"></div>
+        <div class="adv-hud__toast" id="hud-toast" role="status" hidden></div>
+      </div>
+
+      <div class="adv-act-card" id="adv-act-card" hidden>
+        <div class="adv-act-card__inner">
+          <p class="adv-act-card__no" id="act-card-no">第一幕</p>
+          <h2 class="adv-act-card__title" id="act-card-title">打烊后的借物铺</h2>
+          <p class="adv-act-card__en" id="act-card-en">AFTER HOURS</p>
+          <p class="adv-act-card__note" id="act-card-note"></p>
+        </div>
+      </div>
+
+      <div class="adv-preroll" id="adv-preroll" hidden>
+        <div class="adv-preroll__scrim"></div>
+        <div class="adv-preroll__inner">
+          <p class="adv-kicker" id="preroll-kicker">READY · 准备出发</p>
+          <p class="adv-preroll__act" id="preroll-act">第一章 · 借物镇的星光</p>
+          <div class="adv-preroll__count" id="preroll-count" aria-live="assertive">3</div>
+          <p class="adv-preroll__note" id="preroll-note">两个人一起，把星光借回来。</p>
+        </div>
+      </div>
+
+      <div class="adv-ending" id="adv-ending" hidden>
+        <div class="adv-ending__inner">
+          <p class="adv-kicker">FINALE · 终章</p>
+          <h2 class="adv-ending__title">把星光还给吸吸</h2>
+          <p class="adv-ending__sub" id="adv-ending-sub">四盏星灯都亮了，风车正在重新转起来…</p>
+        </div>
+      </div>
+
+      <!-- 暂停 -->
+      <div class="adv-overlay adv-pause" id="adv-pause" hidden>
+        <div class="adv-overlay__scrim"></div>
+        <div class="adv-pause__panel adv-overlay__panel" role="dialog" aria-modal="true" aria-labelledby="pause-title">
+          <p class="adv-kicker">PAUSED · 暂停</p>
+          <h2 class="adv-h2 adv-pause__title" id="pause-title">先歇一会儿</h2>
+          <p class="adv-pause__sub" id="pause-sub">游戏世界停住了。任意一人按 <span class="pskey pskey--options">OPTIONS</span> 继续。</p>
+          <div class="adv-pause__grid">
+            <div class="adv-pause__menu">
+              <button class="adv-btn adv-btn--gold" type="button" data-nav data-nav-initial data-nav-back data-nav-pause data-action="pause-resume">继续游戏 <span class="pskey pskey--options">OPTIONS</span></button>
+              <button class="adv-btn adv-btn--glass" type="button" data-nav data-action="pause-restart">重开本章</button>
+              <button class="adv-btn adv-btn--glass" type="button" data-nav data-action="pause-controls">操作说明</button>
+              <button class="adv-btn adv-btn--glass" type="button" data-nav data-action="toggle-mute" data-mute-label>静音</button>
+              <button class="adv-btn adv-btn--danger" type="button" data-nav data-action="pause-quit">回到借物铺</button>
+              <div class="adv-confirm" id="pause-confirm" hidden>
+                <p id="pause-confirm-text">确定要这样做吗？</p>
+                <div class="adv-confirm__actions">
+                  <button class="adv-btn adv-btn--danger adv-btn--sm" type="button" data-nav data-action="pause-confirm" id="pause-confirm-btn">确认</button>
+                  <button class="adv-btn adv-btn--ghost adv-btn--sm" type="button" data-nav data-nav-back data-action="pause-cancel">再想想</button>
+                </div>
+              </div>
+              <p class="adv-pause__status" id="pause-status" role="status"></p>
+            </div>
+            <aside class="adv-pause__side">
+              <p class="adv-kicker">QUICK CONTROLS · 快速操作</p>
+              <ul class="adv-pause__list">
+                <li><span class="pskey pskey--stick">L</span> 移动 <span class="pskey pskey--stick">R</span> 镜头 <span class="pskey pskey--r3">R3</span> 回正</li>
+                <li><span class="pskey pskey--cross">✕</span> 跳 · <span class="pskey pskey--square">□</span> 借 / 予 · <span class="pskey pskey--triangle">△</span> 切换物性</li>
+                <li><span class="pskey pskey--circle">○</span> 互动 / 一起推门 · <span class="pskey pskey--l1">L1</span>+<span class="pskey pskey--square">□</span> 小予强制给自己</li>
+                <li><span class="pskey pskey--options">OPTIONS</span> 暂停 / 继续 · <span class="pskey pskey--dpad">✥</span> 选择菜单项</li>
+              </ul>
+              <p class="adv-pause__hint">暂停中任一人可操作；重开本章与回到借物铺会先确认一次。</p>
+            </aside>
+          </div>
+        </div>
+      </div>
+
+      <!-- 结算 -->
+      <div class="adv-overlay adv-result" id="adv-result" hidden>
+        <div class="adv-overlay__scrim"></div>
+        <div class="adv-result__panel adv-overlay__panel" role="dialog" aria-modal="true" aria-labelledby="result-title">
+          <p class="adv-kicker" id="result-kicker">CHAPTER COMPLETE · 星光重聚</p>
+          <h2 class="adv-result__title" id="result-title">星光重聚</h2>
+          <p class="adv-result__summary" id="result-summary"></p>
+          <div class="adv-result__chips" id="result-chips"></div>
+          <ul class="adv-result__notes" id="result-notes"></ul>
+          <div class="adv-result__actions">
+            <button class="adv-btn adv-btn--gold adv-btn--hero" type="button" data-nav data-nav-initial data-action="result-again" id="result-again-btn">
+              <span class="adv-btn__body"><b>再玩一次</b><small id="result-again-hint">两个人再借一回星光</small></span>
+              <span class="adv-btn__arrow" aria-hidden="true">↻</span>
+            </button>
+            <button class="adv-btn adv-btn--glass adv-btn--hero" type="button" data-nav data-nav-back data-action="result-home" id="result-home-btn">
+              <span class="adv-btn__body"><b>回到借物铺</b><small id="result-home-hint">回大厅休息一下</small></span>
+              <span class="adv-btn__arrow" aria-hidden="true">→</span>
+            </button>
+          </div>
+          <p class="adv-result__hint" id="result-hint" role="status"></p>
+        </div>
+      </div>
+
+      <!-- 错误 / 加载失败 -->
+      <div class="adv-overlay adv-fatal" id="adv-fatal" hidden>
+        <div class="adv-overlay__scrim"></div>
+        <div class="adv-overlay__panel adv-fatal__panel" role="alertdialog" aria-modal="true" aria-labelledby="fatal-title">
+          <p class="adv-kicker">OOPS · 出了点小岔子</p>
+          <h2 class="adv-h2" id="fatal-title">机台暂时没亮起来</h2>
+          <p class="adv-fatal__msg" id="fatal-msg"></p>
+          <div class="adv-fatal__actions">
+            <button class="adv-btn adv-btn--gold" type="button" data-nav data-nav-initial data-action="fatal-retry">再试一次</button>
+            <button class="adv-btn adv-btn--ghost" type="button" data-nav data-nav-back data-action="fatal-back">回到借物铺</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="adv-toasts" id="adv-toasts" aria-live="polite" aria-atomic="false"></div>
+
+  <!-- 操作说明弹层（暂停 / 结算时复用） -->
+  <div class="adv-modal" id="adv-modal" hidden>
+    <div class="adv-modal__scrim" data-action="modal-close"></div>
+    <div class="adv-modal__card" role="dialog" aria-modal="true" aria-labelledby="adv-modal-title">
+      <div class="adv-modal__bar">
+        <p class="adv-kicker">HOW TO PLAY · 操作说明</p>
+        <button class="adv-iconbtn" type="button" data-nav data-nav-initial data-nav-back data-action="modal-close" aria-label="关闭操作说明">✕</button>
+      </div>
+      <h2 class="adv-h2" id="adv-modal-title">借与予的说明书</h2>
+      <div class="adv-modal__body" id="adv-modal-body"></div>
+    </div>
+  </div>
+
+  <!-- 启动画面 -->
+  <div class="adv-boot" id="adv-boot" role="status" aria-live="polite">
+    <div class="adv-boot__inner">
+      <p class="adv-kicker">BORROWED WONDERS</p>
+      <p class="adv-boot__title">万物皆可借</p>
+      <p class="adv-boot__sub" id="adv-boot-text">正在点亮借物铺…</p>
+      <div class="adv-boot__stars" aria-hidden="true"><i></i><i></i><i></i></div>
+    </div>
+  </div>
+
+  <noscript>
+    <div class="adv-noscript">《万物皆可借》需要启用 JavaScript；请打开浏览器脚本后刷新，或回到 <a href="/">双人电玩街</a>。</div>
+  </noscript>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script type="module" src="shell.js"></script>
+</body>
+</html>

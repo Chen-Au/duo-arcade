@@ -1,0 +1,343 @@
+{
+  "ranAt": "2026-12-24T19:40:30.986Z",
+  "base": "http://127.0.0.1:3889/",
+  "consoleErrors": [],
+  "failedRequests": [],
+  "results": [
+    {
+      "view": "1920x1080",
+      "home": {
+        "sw": 1920,
+        "cw": 1920,
+        "docH": 4066,
+        "cards": 14,
+        "long": 3,
+        "short": 11,
+        "newBadges": [
+          "night-kitchen",
+          "starport-guard",
+          "neon-gambit"
+        ],
+        "covers": 14,
+        "broken": [],
+        "seasonPill": 1,
+        "stale11": [],
+        "has14": [
+          "十四台机台",
+          "十四种",
+          "长线区 3 款",
+          "短线区 11 款"
+        ]
+      }
+    },
+    {
+      "view": "1920x1080",
+      "modal": "night-kitchen",
+      "title": "12 · 深夜食堂",
+      "cover": 1280,
+      "sh": 1039,
+      "ch": 886,
+      "sw": 1920,
+      "cw": 1920
+    },
+    {
+      "view": "1920x1080",
+      "modal": "starport-guard",
+      "title": "13 · 星港守卫",
+      "cover": 1280,
+      "sh": 1138,
+      "ch": 886,
+      "sw": 1920,
+      "cw": 1920
+    },
+    {
+      "view": "1920x1080",
+      "modal": "neon-gambit",
+      "title": "14 · 霓虹棋局",
+      "cover": 1280,
+      "sh": 1135,
+      "ch": 886,
+      "sw": 1920,
+      "cw": 1920
+    },
+    {
+      "view": "1440x900",
+      "home": {
+        "sw": 1440,
+        "cw": 1440,
+        "docH": 3730,
+        "cards": 14,
+        "long": 3,
+        "short": 11,
+        "newBadges": [
+          "night-kitchen",
+          "starport-guard",
+          "neon-gambit"
+        ],
+        "covers": 14,
+        "broken": [],
+        "seasonPill": 1,
+        "stale11": [],
+        "has14": [
+          "十四台机台",
+          "十四种",
+          "长线区 3 款",
+          "短线区 11 款"
+        ]
+      }
+    },
+    {
+      "view": "1440x900",
+      "modal": "night-kitchen",
+      "title": "12 · 深夜食堂",
+      "cover": 1280,
+      "sh": 881,
+      "ch": 833,
+      "sw": 1440,
+      "cw": 1440
+    },
+    {
+      "view": "1440x900",
+      "modal": "starport-guard",
+      "title": "13 · 星港守卫",
+      "cover": 1280,
+      "sh": 967,
+      "ch": 833,
+      "sw": 1440,
+      "cw": 1440
+    },
+    {
+      "view": "1440x900",
+      "modal": "neon-gambit",
+      "title": "14 · 霓虹棋局",
+      "cover": 1280,
+      "sh": 946,
+      "ch": 833,
+      "sw": 1440,
+      "cw": 1440
+    },
+    {
+      "view": "390x844",
+      "home": {
+        "sw": 390,
+        "cw": 390,
+        "docH": 8538,
+        "cards": 14,
+        "long": 3,
+        "short": 11,
+        "newBadges": [
+          "night-kitchen",
+          "starport-guard",
+          "neon-gambit"
+        ],
+        "covers": 14,
+        "broken": [],
+        "seasonPill": 1,
+        "stale11": [],
+        "has14": [
+          "十四台机台",
+          "十四种",
+          "长线区 3 款",
+          "短线区 11 款"
+        ]
+      }
+    },
+    {
+      "view": "390x844",
+      "modal": "night-kitchen",
+      "title": "12 · 深夜食堂",
+      "cover": 1280,
+      "sh": 1165,
+      "ch": 756,
+      "sw": 390,
+      "cw": 390
+    },
+    {
+      "view": "390x844",
+      "modal": "starport-guard",
+      "title": "13 · 星港守卫",
+      "cover": 1280,
+      "sh": 1318,
+      "ch": 756,
+      "sw": 390,
+      "cw": 390
+    },
+    {
+      "view": "390x844",
+      "modal": "neon-gambit",
+      "title": "14 · 霓虹棋局",
+      "cover": 1280,
+      "sh": 1194,
+      "ch": 756,
+      "sw": 390,
+      "cw": 390
+    },
+    {
+      "view": "360x800",
+      "home": {
+        "sw": 360,
+        "cw": 360,
+        "docH": 8252,
+        "cards": 14,
+        "long": 3,
+        "short": 11,
+        "newBadges": [
+          "night-kitchen",
+          "starport-guard",
+          "neon-gambit"
+        ],
+        "covers": 14,
+        "broken": [],
+        "seasonPill": 1,
+        "stale11": [],
+        "has14": [
+          "十四台机台",
+          "十四种",
+          "长线区 3 款",
+          "短线区 11 款"
+        ]
+      }
+    },
+    {
+      "view": "360x800",
+      "modal": "night-kitchen",
+      "title": "12 · 深夜食堂",
+      "cover": 1280,
+      "sh": 1215,
+      "ch": 716,
+      "sw": 360,
+      "cw": 360
+    },
+    {
+      "view": "360x800",
+      "modal": "starport-guard",
+      "title": "13 · 星港守卫",
+      "cover": 1280,
+      "sh": 1367,
+      "ch": 716,
+      "sw": 360,
+      "cw": 360
+    },
+    {
+      "view": "360x800",
+      "modal": "neon-gambit",
+      "title": "14 · 霓虹棋局",
+      "cover": 1280,
+      "sh": 1223,
+      "ch": 716,
+      "sw": 360,
+      "cw": 360
+    },
+    {
+      "view": "1920x1080",
+      "lobbyAll": {
+        "sw": 1920,
+        "cw": 1920,
+        "tabs": [
+          "全部机台 14",
+          "长线区 3",
+          "短线区 11"
+        ],
+        "picks": 14,
+        "long": 3,
+        "short": 11,
+        "newPicks": 3,
+        "broken": 0,
+        "longRow": [
+          435,
+          435,
+          435
+        ],
+        "shortLastRow": [
+          435,
+          435,
+          435
+        ]
+      }
+    },
+    {
+      "view": "1920x1080",
+      "lobbyShortTab": {
+        "sw": 1920,
+        "cw": 1920,
+        "visiblePicks": 11,
+        "shortGroupVisible": true,
+        "longGroupHidden": true
+      }
+    },
+    {
+      "view": "1440x900",
+      "lobbyAll": {
+        "sw": 1440,
+        "cw": 1440,
+        "tabs": [
+          "全部机台 14",
+          "长线区 3",
+          "短线区 11"
+        ],
+        "picks": 14,
+        "long": 3,
+        "short": 11,
+        "newPicks": 3,
+        "broken": 0,
+        "longRow": [
+          430,
+          430,
+          430
+        ],
+        "shortLastRow": [
+          430,
+          430,
+          430
+        ]
+      }
+    },
+    {
+      "view": "1440x900",
+      "lobbyShortTab": {
+        "sw": 1440,
+        "cw": 1440,
+        "visiblePicks": 11,
+        "shortGroupVisible": true,
+        "longGroupHidden": true
+      }
+    },
+    {
+      "view": "390x844",
+      "lobbyAll": {
+        "sw": 390,
+        "cw": 390,
+        "tabs": [
+          "全部机台 14",
+          "长线区 3",
+          "短线区 11"
+        ],
+        "picks": 14,
+        "long": 3,
+        "short": 11,
+        "newPicks": 3,
+        "broken": 0,
+        "longRow": [
+          175,
+          175,
+          175
+        ],
+        "shortLastRow": [
+          358,
+          358,
+          358
+        ]
+      }
+    },
+    {
+      "view": "390x844",
+      "lobbyShortTab": {
+        "sw": 390,
+        "cw": 390,
+        "visiblePicks": 11,
+        "shortGroupVisible": true,
+        "longGroupHidden": true
+      }
+    }
+  ]
+}

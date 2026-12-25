@@ -1,0 +1,2839 @@
+{
+  "at": "2026-12-24T18:38:36.712Z",
+  "base": "http://127.0.0.1:3901",
+  "checks": [
+    {
+      "name": "ctx is null before gesture",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "module API methods present",
+      "pass": true,
+      "detail": {
+        "unlock": "function",
+        "sfx": "function",
+        "startMusic": "function",
+        "stopMusic": "function",
+        "isMuted": "function",
+        "setMuted": "function",
+        "toggleMuted": "function",
+        "say": "function"
+      }
+    },
+    {
+      "name": "43 presets, all contract names (36 S1 + 7 S2)",
+      "pass": true,
+      "detail": [
+        "ui-click",
+        "ui-hover",
+        "ui-open",
+        "ui-close",
+        "ui-error",
+        "ui-copy",
+        "ui-ready",
+        "ui-unready",
+        "ui-join",
+        "ui-countdown",
+        "ui-go",
+        "ui-victory",
+        "ui-defeat",
+        "ui-tick",
+        "hit",
+        "bounce",
+        "goal",
+        "powerup",
+        "spawn",
+        "shoot",
+        "splat",
+        "dash",
+        "explode",
+        "whoosh",
+        "combo",
+        "fail",
+        "tick",
+        "heartbeat",
+        "alarm",
+        "perfect",
+        "great",
+        "good",
+        "miss",
+        "gunshot",
+        "ricochet",
+        "feint",
+        "chop",
+        "sizzle",
+        "serve",
+        "coin",
+        "build",
+        "upgrade",
+        "portal"
+      ]
+    },
+    {
+      "name": "muted defaults to false (fresh profile)",
+      "pass": true,
+      "detail": false
+    },
+    {
+      "name": "sfx before unlock safely no-ops",
+      "pass": true,
+      "detail": false
+    },
+    {
+      "name": "masterIn null before unlock",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "startMusic before unlock stores wanted track",
+      "pass": true,
+      "detail": {
+        "muted": false,
+        "ctxState": null,
+        "unlocked": false,
+        "hidden": false,
+        "wantedTrack": "hub",
+        "current": null,
+        "channels": 0,
+        "channelInfo": [],
+        "buffers": [],
+        "masterGain": null,
+        "masterIn": false,
+        "preloadStarted": false,
+        "voices": []
+      }
+    },
+    {
+      "name": "ctx running after first gesture",
+      "pass": true,
+      "detail": {
+        "ctxState": "running",
+        "unlocked": true
+      }
+    },
+    {
+      "name": "pending hub music starts after unlock",
+      "pass": true,
+      "detail": "hub"
+    },
+    {
+      "name": "hub buffer decoded (20.0s, stereo)",
+      "pass": true,
+      "detail": [
+        {
+          "track": "hub",
+          "duration": 20,
+          "channels": 2,
+          "sampleRate": 48000
+        }
+      ]
+    },
+    {
+      "name": "masterIn exposed as AudioNode",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "all 43 SFX rendered without errors",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "all 43 SFX finite, non-silent, non-clipping",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "offline peaks within -28..-0.8 dBFS (non-silent, no clipping)",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "every preset has audible body (head RMS > -60 dBFS)",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "edge cases all render & stay under 0 dBFS",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "edge gain=2 does not clip",
+      "pass": true,
+      "detail": [
+        [
+          "hit",
+          0.5062
+        ],
+        [
+          "goal",
+          0.9322
+        ],
+        [
+          "ui-click",
+          0.3459
+        ],
+        [
+          "ui-hover",
+          0.1584
+        ],
+        [
+          "shoot",
+          0.3305
+        ],
+        [
+          "gunshot",
+          0.7031
+        ]
+      ]
+    },
+    {
+      "name": "live: all 43 sfx accepted when unlocked",
+      "pass": true,
+      "detail": {
+        "ok": 43,
+        "bad": [],
+        "unknown": false,
+        "zeroGain": false,
+        "opts": true
+      }
+    },
+    {
+      "name": "unknown name ignored safely",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "gain=0 safely no-ops",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "opts {gain,rate,pan,delay} accepted",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "startMusic(rink) -> current",
+      "pass": true,
+      "detail": {
+        "ok": true,
+        "ms": 2
+      }
+    },
+    {
+      "name": "startMusic(ink) -> current",
+      "pass": true,
+      "detail": {
+        "ok": true,
+        "ms": 3
+      }
+    },
+    {
+      "name": "startMusic(duel) -> current",
+      "pass": true,
+      "detail": {
+        "ok": true,
+        "ms": 2
+      }
+    },
+    {
+      "name": "startMusic(kitchen) -> current",
+      "pass": true,
+      "detail": {
+        "ok": true,
+        "ms": 3
+      }
+    },
+    {
+      "name": "startMusic(tower) -> current",
+      "pass": true,
+      "detail": {
+        "ok": true,
+        "ms": 3
+      }
+    },
+    {
+      "name": "startMusic(gambit) -> current",
+      "pass": true,
+      "detail": {
+        "ok": true,
+        "ms": 2
+      }
+    },
+    {
+      "name": "buffer hub decoded (20s, stereo)",
+      "pass": true,
+      "detail": {
+        "track": "hub",
+        "duration": 20,
+        "channels": 2,
+        "sampleRate": 48000
+      }
+    },
+    {
+      "name": "buffer rink decoded (15s, stereo)",
+      "pass": true,
+      "detail": {
+        "track": "rink",
+        "duration": 15,
+        "channels": 2,
+        "sampleRate": 48000
+      }
+    },
+    {
+      "name": "buffer ink decoded (17.28s, stereo)",
+      "pass": true,
+      "detail": {
+        "track": "ink",
+        "duration": 17.28,
+        "channels": 2,
+        "sampleRate": 48000
+      }
+    },
+    {
+      "name": "buffer duel decoded (19.2s, stereo)",
+      "pass": true,
+      "detail": {
+        "track": "duel",
+        "duration": 19.2,
+        "channels": 2,
+        "sampleRate": 48000
+      }
+    },
+    {
+      "name": "buffer kitchen decoded (20s, stereo)",
+      "pass": true,
+      "detail": {
+        "track": "kitchen",
+        "duration": 20,
+        "channels": 2,
+        "sampleRate": 48000
+      }
+    },
+    {
+      "name": "buffer tower decoded (16s, stereo)",
+      "pass": true,
+      "detail": {
+        "track": "tower",
+        "duration": 16,
+        "channels": 2,
+        "sampleRate": 48000
+      }
+    },
+    {
+      "name": "buffer gambit decoded (21.6s, stereo)",
+      "pass": true,
+      "detail": {
+        "track": "gambit",
+        "duration": 21.6,
+        "channels": 2,
+        "sampleRate": 48000
+      }
+    },
+    {
+      "name": "only 1 active channel after crossfades settle",
+      "pass": true,
+      "detail": [
+        {
+          "track": "hub",
+          "stopping": false,
+          "level": 0.92
+        }
+      ]
+    },
+    {
+      "name": "currentTrack getter = hub",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "repeat startMusic(same) does not restart",
+      "pass": true,
+      "detail": [
+        {
+          "track": "hub",
+          "stopping": false,
+          "level": 0.92
+        }
+      ]
+    },
+    {
+      "name": "startMusic(same,{gain}) ramps channel level",
+      "pass": true,
+      "detail": 0.46
+    },
+    {
+      "name": "gain restored",
+      "pass": true,
+      "detail": 0.92
+    },
+    {
+      "name": "rapid switch lands on last requested track",
+      "pass": true,
+      "detail": "duel"
+    },
+    {
+      "name": "rapid switch leaves exactly one channel (no node buildup)",
+      "pass": true,
+      "detail": [
+        {
+          "track": "duel",
+          "stopping": false,
+          "level": 0.96
+        }
+      ]
+    },
+    {
+      "name": "stopMusic fades out and clears channels",
+      "pass": true,
+      "detail": {
+        "channels": 0,
+        "current": null,
+        "wantedTrack": null
+      }
+    },
+    {
+      "name": "hub restarts",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "hidden: BGM channels drained",
+      "pass": true,
+      "detail": {
+        "channels": 0,
+        "current": null
+      }
+    },
+    {
+      "name": "hidden: wanted track retained",
+      "pass": true,
+      "detail": "hub"
+    },
+    {
+      "name": "hidden: sfx no-ops",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "visible: BGM resumes",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "visible: one channel again",
+      "pass": true,
+      "detail": [
+        {
+          "track": "hub",
+          "stopping": false,
+          "level": 0.92
+        }
+      ]
+    },
+    {
+      "name": "setMuted(true) returns true & persists",
+      "pass": true,
+      "detail": {
+        "m1": true,
+        "ls": "1",
+        "is": true
+      }
+    },
+    {
+      "name": "mute: master gain ~0",
+      "pass": true,
+      "detail": 0
+    },
+    {
+      "name": "mute: BGM channels stopped",
+      "pass": true,
+      "detail": 0
+    },
+    {
+      "name": "mute: sfx no-op",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "mute: startMusic stores intent but plays nothing",
+      "pass": true,
+      "detail": {
+        "wantedTrack": "rink",
+        "channels": 0
+      }
+    },
+    {
+      "name": "unmute: deferred rink starts",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "unmute: master gain restored",
+      "pass": true,
+      "detail": 0.8999999761581421
+    },
+    {
+      "name": "unmute: one channel",
+      "pass": true,
+      "detail": [
+        {
+          "track": "rink",
+          "stopping": false,
+          "level": 1
+        }
+      ]
+    },
+    {
+      "name": "toggleMuted() -> true persisted",
+      "pass": true,
+      "detail": {
+        "m": true,
+        "ls": "1"
+      }
+    },
+    {
+      "name": "mute preference survives reload",
+      "pass": true,
+      "detail": {
+        "muted": true,
+        "ctx": null,
+        "ls": "1"
+      }
+    },
+    {
+      "name": "muted reload: gesture still unlocks ctx (for beat game)",
+      "pass": true,
+      "detail": {
+        "ctxState": "running",
+        "muted": true
+      }
+    },
+    {
+      "name": "unmute after reload updates localStorage",
+      "pass": true,
+      "detail": {
+        "muted": false,
+        "ls": "0"
+      }
+    },
+    {
+      "name": "master gain back after reload unmute",
+      "pass": true,
+      "detail": 0.8999999761581421
+    },
+    {
+      "name": "external source can connect to masterIn",
+      "pass": true,
+      "detail": {
+        "masterIn": true,
+        "isNode": true,
+        "state": "running"
+      }
+    },
+    {
+      "name": "all 10 voice mp3s decode",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "voice peaks below 0 dBFS",
+      "pass": true,
+      "detail": [
+        [
+          "welcome",
+          0.5506
+        ],
+        [
+          "ready",
+          0.3567
+        ],
+        [
+          "count3",
+          0.6794
+        ],
+        [
+          "count2",
+          0.6018
+        ],
+        [
+          "count1",
+          0.3656
+        ],
+        [
+          "go",
+          0.5714
+        ],
+        [
+          "victory",
+          0.517
+        ],
+        [
+          "defeat",
+          0.4294
+        ],
+        [
+          "duel",
+          0.4496
+        ],
+        [
+          "ink",
+          0.4151
+        ]
+      ]
+    },
+    {
+      "name": "say(\"welcome\") plays & caches buffer",
+      "pass": true,
+      "detail": {
+        "sayOk": true,
+        "loaded": [
+          "welcome"
+        ],
+        "loadedAfter": [
+          "welcome",
+          "ready",
+          "count3",
+          "count2",
+          "count1",
+          "go",
+          "victory",
+          "defeat",
+          "duel",
+          "ink"
+        ]
+      }
+    },
+    {
+      "name": "say(unknown) safe no-op",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "all voice clips decoded via say",
+      "pass": true,
+      "detail": [
+        "welcome",
+        "ready",
+        "count3",
+        "count2",
+        "count1",
+        "go",
+        "victory",
+        "defeat",
+        "duel",
+        "ink"
+      ]
+    },
+    {
+      "name": "no page errors",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "no console errors",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "no [audio] warnings",
+      "pass": true,
+      "detail": []
+    }
+  ],
+  "consoleErrors": [],
+  "consoleWarnings": [],
+  "pageErrors": [],
+  "sfx": [
+    {
+      "name": "ui-click",
+      "opts": {
+        "seconds": 3.2
+      },
+      "duration": 3.2,
+      "channels": 2,
+      "sampleRate": 44100,
+      "peak": 0.126,
+      "peakDb": -17.99,
+      "rmsDb": -52.49,
+      "headRmsDb": -45.89,
+      "clipped": 0,
+      "nan": 0,
+      "startMs": 26.5,
+      "endMs": 811.2,
+      "perCh": [
+        {
+          "peak": 0.12603193521499634,
+          "rms": 0.0023733367502520243
+        },
+        {
+          "peak": 0.1260499358177185,
+          "rms": 0.0023742465959843417
+        }
+      ]
+    },
+    {
+      "name": "ui-hover",
+      "opts": {
+        "seconds": 3.2
+      },
+      "duration": 3.2,
+      "channels": 2,
+      "sampleRate": 44100,
+      "peak": 0.067,
+      "peakDb": -23.47,
+      "rmsDb": -58.21,
+      "headRmsDb": -51.61,
+      "clipped": 0,
+      "nan": 0,
+      "startMs": 26.3,
+      "endMs": 811.1,
+      "perCh": [
+        {
+          "peak": 0.06703126430511475,
+          "rms": 0.0012297790106647276
+        },
+        {
+          "peak": 0.06703031063079834,
+          "rms": 0.0012281375895750216
+        }
+      ]
+    },
+    {
+      "name": "ui-open",
+      "opts": {
+        "seconds": 3.2
+      },
+      "duration": 3.2,
+      "channels": 2,
+      "sampleRate": 44100,
+      "peak": 0.2445,
+      "peakDb": -12.24,
+      "rmsDb": -36.64,
+      "headRmsDb": -30.04,
+      "clipped": 0,
+      "nan": 0,
+      "startMs": 26.8,
+      "endMs": 1317.6,
+      "perCh": [
+        {
+          "peak": 0.24092602729797363,
+          "rms": 0.01474905469817337
+        },
+        {
+          "peak": 0.2444782257080078,
+          "rms": 0.0147134800841745
+        }
+      ]
+    },
+    {
+      "name": "ui-close",
+      "opts": {
+        "seconds": 3.2
+      },
+      "duration": 3.2,
+      "channels": 2,
+      "sampleRate": 44100,
+      "peak": 0.192,
+      "peakDb": -14.34,
+      "rmsDb": -42.69,
+      "headRmsDb": -36.09,
+      "clipped": 0,
+      "nan": 0,
+      "startMs": 26.6,
+      "endMs": 1219.5,
+      "perCh": [
+        {
+          "peak": 0.19178169965744019,
+          "rms": 0.007334746107090385
+        },
+        {
+          "peak": 0.1919737458229065,
+          "rms": 0.007330637571002113
+        }
+      ]
+    },
+    {
+      "name": "ui-error",
+      "opts": {
+        "seconds": 3.2
+      },
+      "duration": 3.2,
+      "channels": 2,
+      "sampleRate": 44100,
+      "peak": 0.227,
+      "peakDb": -12.88,
+      "rmsDb": -40.18,
+      "headRmsDb": -33.58,
+      "clipped": 0,
+      "nan": 0,
+      "startMs": 27.3,
+      "endMs": 1011.8,
+      "perCh": [
+        {
+          "peak": 0.226984441280365,
+          "rms": 0.009797904077740843
+        },
+        {
+          "peak": 0.2264714241027832,
+          "rms": 0.00979543226188431
+        }
+      ]
+    },
+    {
+      "name": "ui-copy",
+      "opts": {
+        "seconds": 3.2
+      },
+      "duration": 3.2,
+      "channels": 2,
+      "sampleRate": 44100,
+      "peak": 0.1646,
+      "peakDb": -15.67,
+      "rmsDb": -43.33,
+      "headRmsDb": -36.73,
+      "clipped": 0,
+      "nan": 0,
+      "startMs": 26.4,
+      "endMs": 1201.7,
+      "perCh": [
+        {
+          "peak": 0.1635369062423706,
+          "rms": 0.006764634680347757
+        },
+        {
+          "peak": 0.16455161571502686,
+          "rms": 0.006864399904545443
+        }
+      ]
+    },
+    {
+      "name": "ui-ready",
+      "opts": {
+        "seconds": 3.2
+      },
+      "duration": 3.2,
+      "channels": 2,
+      "sampleRate": 44100,
+      "peak": 0.3252,
+      "peakDb": -9.76,
+      "rmsDb": -35.74,
+      "headRmsDb": -29.14,
+      "clipped": 0,
+      "nan": 0,
+      "startMs": 26.5,
+      "endMs": 1372.3,
+      "perCh": [
+        {
+          "peak": 0.3251725435256958,
+          "rms": 0.016296809362091352
+        },
+        {
+          "peak": 0.31791698932647705,
+          "rms": 0.016353523367121637
+        }
+      ]
+    },
+    {
+      "name": "ui-unready",
+      "opts": {
+        "seconds": 3.2
+      },
+      "duration": 3.2,
+      "channels": 2,
+      "sampleRate": 44100,
+      "peak": 0.2597,
+      "peakDb": -11.71,
+      "rmsDb": -37.86,
+      "headRmsDb": -31.26,
+      "clipped": 0,
+      "nan": 0,
+      "startMs": 26.5,
+      "endMs": 1294,
+      "perCh": [
+        {
+          "peak": 0.259718656539917,
+          "rms": 0.013138385726299957
+        },
+        {
+          "peak": 0.257992148399353,
+          "rms": 0.012449435433605242
+        }
+      ]
+    },
+    {
+      "name": "ui-join",
+      "opts": {
+        "seconds": 3.2
+      },
+      "duration": 3.2,
+      "channels": 2,
+      "sampleRate": 44100,
+      "peak": 0.3856,
+      "peakDb": -8.28,
+      "rmsDb": -30.17,
+      "headRmsDb": -23.57,
+      "clipped": 0,
+      "nan": 0,
+      "startMs": 26.4,
+      "endMs": 1518.8,
+      "perCh": [
+        {
+          "peak": 0.38556885719299316,
+          "rms": 0.03087025901304052
+        },
+        {
+          "peak": 0.38232290744781494,
+          "rms": 0.03112578946217354
+        }
+      ]
+    },
+    {
+      "name": "ui-countdown",
+      "opts": {
+        "seconds": 3.2
+      },
+      "duration": 3.2,
+      "channels": 2,
+      "sampleRate": 44100,
+      "peak": 0.2517,
+      "peakDb": -11.98,
+      "rmsDb": -33.41,
+      "headRmsDb": -26.81,
+      "clipped": 0,
+      "nan": 0,
+      "startMs": 26.4,
+      "endMs": 1238.1,
+      "perCh": [
+        {
+          "peak": 0.2516533136367798,
+          "rms": 0.0214663891491225
+        },
+        {
+          "peak": 0.24877798557281494,
+          "rms": 0.021261780293245703
+        }
+      ]
+    },
+    {
+      "name": "ui-go",
+      "opts": {
+        "seconds": 3.2
+      },
+      "duration": 3.2,
+      "channels": 2,
+      "sampleRate": 44100,
+      "peak": 0.3899,
+      "peakDb": -8.18,
+      "rmsDb": -32.69,
+      "headRmsDb": -26.09,
+      "clipped": 0,
+      "nan": 0,
+      "startMs": 35.9,
+      "endMs": 1288.4,
+      "perCh": [
+        {
+          "peak": 0.3899219036102295,
+          "rms": 0.02321521836706483
+        },
+        {
+          "peak": 0.38662898540496826,
+          "rms": 0.0231624991875101
+        }
+      ]
+    },
+    {
+      "name": "ui-victory",
+      "opts": {
+        "seconds": 3.2
+      },
+      "duration": 3.2,
+      "channels": 2,
+      "sampleRate": 44100,
+      "peak": 0.7388,
+      "peakDb": -2.63,
+      "rmsDb": -25.35,
+      "headRmsDb": -20.09,
+      "clipped": 0,
+      "nan": 0,
+      "startMs": 26.5,
+      "endMs": 2094.4,
+      "perCh": [
+        {
+          "peak": 0.7387750148773193,
+          "rms": 0.05405448336287817
+        },
+        {
+          "peak": 0.7301982641220093,
+          "rms": 0.05399903889901139
+        }
+      ]
+    },
+    {
+      "name": "ui-defeat",
+      "opts": {
+        "seconds": 3.2
+      },
+      "duration": 3.2,
+      "channels": 2,
+      "sampleRate": 44100,
+      "peak": 0.5572,
+      "peakDb": -5.08,
+      "rmsDb": -27.56,
+      "headRmsDb": -28.41,
+      "clipped": 0,
+      "nan": 0,
+      "startMs": 28.8,
+      "endMs": 2020.6,
+      "perCh": [
+        {
+          "peak": 0.5549764633178711,
+          "rms": 0.0417525730611663
+        },
+        {
+          "peak": 0.5572271347045898,
+          "rms": 0.04200492609537216
+        }
+      ]
+    },
+    {
+      "name": "ui-tick",
+      "opts": {
+        "seconds": 3.2
+      },
+      "duration": 3.2,
+      "channels": 2,
+      "sampleRate": 44100,
+      "peak": 0.1331,
+      "peakDb": -17.51,
+      "rmsDb": -53.52,
+      "headRmsDb": -46.92,
+      "clipped": 0,
+      "nan": 0,
+      "startMs": 26.3,
+      "endMs": 843.1,
+      "perCh": [
+        {
+          "peak": 0.13310420513153076,
+          "rms": 0.002107675054412192
+        },
+        {
+          "peak": 0.13313019275665283,
+          "rms": 0.002110845457261899
+        }
+      ]
+    },
+    {
+      "name": "hit",
+      "opts": {
+        "seconds": 3.2
+      },
+      "duration": 3.2,
+      "channels": 2,
+      "sampleRate": 44100,
+      "peak": 0.2485,
+      "peakDb": -12.09,
+      "rmsDb": -39.55,
+      "headRmsDb": -32.95,
+      "clipped": 0,
+      "nan": 0,
+      "startMs": 26.5,
+      "endMs": 1100.8,
+      "perCh": [
+        {
+          "peak": 0.24845552444458008,
+          "rms": 0.010538731312675636
+        },
+        {
+          "peak": 0.24848532676696777,
+          "rms": 0.010533914612966789
+        }
+      ]
+    },
+    {
+      "name": "bounce",
+      "opts": {
+        "seconds": 3.2
+      },
+      "duration": 3.2,
+      "channels": 2,
+      "sampleRate": 44100,
+      "peak": 0.1993,
+      "peakDb": -14.01,
+      "rmsDb": -47.22,
+      "headRmsDb": -40.62,
+      "clipped": 0,
+      "nan": 0,
+      "startMs": 26.4,
+      "endMs": 1079.2,
+      "perCh": [
+        {
+          "peak": 0.19927632808685303,
+          "rms": 0.004343644486928162
+        },
+        {
+          "peak": 0.19923031330108643,
+          "rms": 0.00436796189529587
+        }
+      ]
+    },
+    {
+      "name": "goal",
+      "opts": {
+        "seconds": 3.2
+      },
+      "duration": 3.2,
+      "channels": 2,
+      "sampleRate": 44100,
+      "peak": 0.41,
+      "peakDb": -7.74,
+      "rmsDb": -26.24,
+      "headRmsDb": -19.72,
+      "clipped": 0,
+      "nan": 0,
+      "startMs": 26.5,
+      "endMs": 1938.2,
+      "perCh": [
+        {
+          "peak": 0.40504777431488037,
+          "rms": 0.04878931831292682
+        },
+        {
+          "peak": 0.40999770164489746,
+          "rms": 0.04869677331051394
+        }
+      ]
+    },
+    {
+      "name": "powerup",
+      "opts": {
+        "seconds": 3.2
+      },
+      "duration": 3.2,
+      "channels": 2,
+      "sampleRate": 44100,
+      "peak": 0.3534,
+      "peakDb": -9.03,
+      "rmsDb": -29.67,
+      "headRmsDb": -23.08,
+      "clipped": 0,
+      "nan": 0,
+      "startMs": 26.4,
+      "endMs": 1574.8,
+      "perCh": [
+        {
+          "peak": 0.35340285301208496,
+          "rms": 0.032885711949621865
+        },
+        {
+          "peak": 0.34969615936279297,
+          "rms": 0.032786562512246924
+        }
+      ]
+    },
+    {
+      "name": "spawn",
+      "opts": {
+        "seconds": 3.2
+      },
+      "duration": 3.2,
+      "channels": 2,
+      "sampleRate": 44100,
+      "peak": 0.1982,
+      "peakDb": -14.06,
+      "rmsDb": -36.44,
+      "headRmsDb": -29.84,
+      "clipped": 0,
+      "nan": 0,
+      "startMs": 26.4,
+      "endMs": 1367.1,
+      "perCh": [
+        {
+          "peak": 0.19815659523010254,
+          "rms": 0.014859024211800262
+        },
+        {
+          "peak": 0.19458019733428955,
+          "rms": 0.015280801322572564
+        }
+      ]
+    },
+    {
+      "name": "shoot",
+      "opts": {
+        "seconds": 3.2
+      },
+      "duration": 3.2,
+      "channels": 2,
+      "sampleRate": 44100,
+      "peak": 0.1716,
+      "peakDb": -15.31,
+      "rmsDb": -47.28,
+      "headRmsDb": -40.68,
+      "clipped": 0,
+      "nan": 0,
+      "startMs": 26.5,
+      "endMs": 974.6,
+      "perCh": [
+        {
+          "peak": 0.17164909839630127,
+          "rms": 0.004326391176138294
+        },
+        {
+          "peak": 0.1715465784072876,
+          "rms": 0.004326270879844516
+        }
+      ]
+    },
+    {
+      "name": "splat",
+      "opts": {
+        "seconds": 3.2
+      },
+      "duration": 3.2,
+      "channels": 2,
+      "sampleRate": 44100,
+      "peak": 0.1674,
+      "peakDb": -15.53,
+      "rmsDb": -41.97,
+      "headRmsDb": -35.36,
+      "clipped": 0,
+      "nan": 0,
+      "startMs": 27.2,
+      "endMs": 1109.7,
+      "perCh": [
+        {
+          "peak": 0.16736078262329102,
+          "rms": 0.007965441544576821
+        },
+        {
+          "peak": 0.16732501983642578,
+          "rms": 0.007985046921391762
+        }
+      ]
+    },
+    {
+      "name": "dash",
+      "opts": {
+        "seconds": 3.2
+      },
+      "duration": 3.2,
+      "channels": 2,
+      "sampleRate": 44100,
+      "peak": 0.2519,
+      "peakDb": -11.98,
+      "rmsDb": -38.48,
+      "headRmsDb": -31.88,
+      "clipped": 0,
+      "nan": 0,
+      "startMs": 39,
+      "endMs": 1161,
+      "perCh": [
+        {
+          "peak": 0.2519015073776245,
+          "rms": 0.011913282763716773
+        },
+        {
+          "peak": 0.2519090175628662,
+          "rms": 0.011903647777305364
+        }
+      ]
+    },
+    {
+      "name": "explode",
+      "opts": {
+        "seconds": 3.2
+      },
+      "duration": 3.2,
+      "channels": 2,
+      "sampleRate": 44100,
+      "peak": 0.3451,
+      "peakDb": -9.24,
+      "rmsDb": -30.13,
+      "headRmsDb": -23.53,
+      "clipped": 0,
+      "nan": 0,
+      "startMs": 26.5,
+      "endMs": 1306.1,
+      "perCh": [
+        {
+          "peak": 0.3442046642303467,
+          "rms": 0.03108502522090892
+        },
+        {
+          "peak": 0.3450661897659302,
+          "rms": 0.031188344843056916
+        }
+      ]
+    },
+    {
+      "name": "whoosh",
+      "opts": {
+        "seconds": 3.2
+      },
+      "duration": 3.2,
+      "channels": 2,
+      "sampleRate": 44100,
+      "peak": 0.2784,
+      "peakDb": -11.11,
+      "rmsDb": -40.5,
+      "headRmsDb": -33.9,
+      "clipped": 0,
+      "nan": 0,
+      "startMs": 38.1,
+      "endMs": 1321.9,
+      "perCh": [
+        {
+          "peak": 0.27836132049560547,
+          "rms": 0.009438398532950537
+        },
+        {
+          "peak": 0.2782313823699951,
+          "rms": 0.009443585407519155
+        }
+      ]
+    },
+    {
+      "name": "combo",
+      "opts": {
+        "seconds": 3.2
+      },
+      "duration": 3.2,
+      "channels": 2,
+      "sampleRate": 44100,
+      "peak": 0.2671,
+      "peakDb": -11.47,
+      "rmsDb": -36.9,
+      "headRmsDb": -30.3,
+      "clipped": 0,
+      "nan": 0,
+      "startMs": 26.4,
+      "endMs": 1293.7,
+      "perCh": [
+        {
+          "peak": 0.26705408096313477,
+          "rms": 0.014406465920248863
+        },
+        {
+          "peak": 0.26659107208251953,
+          "rms": 0.014183719836824954
+        }
+      ]
+    },
+    {
+      "name": "fail",
+      "opts": {
+        "seconds": 3.2
+      },
+      "duration": 3.2,
+      "channels": 2,
+      "sampleRate": 44100,
+      "peak": 0.3973,
+      "peakDb": -8.02,
+      "rmsDb": -31.41,
+      "headRmsDb": -24.81,
+      "clipped": 0,
+      "nan": 0,
+      "startMs": 28.1,
+      "endMs": 1376,
+      "perCh": [
+        {
+          "peak": 0.39665818214416504,
+          "rms": 0.02683051543410208
+        },
+        {
+          "peak": 0.39726758003234863,
+          "rms": 0.026947861722060946
+        }
+      ]
+    },
+    {
+      "name": "tick",
+      "opts": {
+        "seconds": 3.2
+      },
+      "duration": 3.2,
+      "channels": 2,
+      "sampleRate": 44100,
+      "peak": 0.1488,
+      "peakDb": -16.55,
+      "rmsDb": -51.54,
+      "headRmsDb": -44.94,
+      "clipped": 0,
+      "nan": 0,
+      "startMs": 26.4,
+      "endMs": 939.3,
+      "perCh": [
+        {
+          "peak": 0.14883750677108765,
+          "rms": 0.0026453942327736126
+        },
+        {
+          "peak": 0.14883124828338623,
+          "rms": 0.0026517270542246647
+        }
+      ]
+    },
+    {
+      "name": "heartbeat",
+      "opts": {
+        "seconds": 3.2
+      },
+      "duration": 3.2,
+      "channels": 2,
+      "sampleRate": 44100,
+      "peak": 0.3537,
+      "peakDb": -9.03,
+      "rmsDb": -33.78,
+      "headRmsDb": -27.18,
+      "clipped": 0,
+      "nan": 0,
+      "startMs": 28,
+      "endMs": 1306.6,
+      "perCh": [
+        {
+          "peak": 0.3536723852157593,
+          "rms": 0.020546337866488653
+        },
+        {
+          "peak": 0.3528425693511963,
+          "rms": 0.020372139814381802
+        }
+      ]
+    },
+    {
+      "name": "alarm",
+      "opts": {
+        "seconds": 3.2
+      },
+      "duration": 3.2,
+      "channels": 2,
+      "sampleRate": 44100,
+      "peak": 0.4227,
+      "peakDb": -7.48,
+      "rmsDb": -26.04,
+      "headRmsDb": -19.44,
+      "clipped": 0,
+      "nan": 0,
+      "startMs": 27,
+      "endMs": 1685.7,
+      "perCh": [
+        {
+          "peak": 0.42265206575393677,
+          "rms": 0.04993056399091188
+        },
+        {
+          "peak": 0.42242443561553955,
+          "rms": 0.049863355905370534
+        }
+      ]
+    },
+    {
+      "name": "perfect",
+      "opts": {
+        "seconds": 3.2
+      },
+      "duration": 3.2,
+      "channels": 2,
+      "sampleRate": 44100,
+      "peak": 0.2715,
+      "peakDb": -11.32,
+      "rmsDb": -35.54,
+      "headRmsDb": -28.94,
+      "clipped": 0,
+      "nan": 0,
+      "startMs": 26.4,
+      "endMs": 1324.4,
+      "perCh": [
+        {
+          "peak": 0.27149009704589844,
+          "rms": 0.016943706017653236
+        },
+        {
+          "peak": 0.2656799554824829,
+          "rms": 0.016484740792211322
+        }
+      ]
+    },
+    {
+      "name": "great",
+      "opts": {
+        "seconds": 3.2
+      },
+      "duration": 3.2,
+      "channels": 2,
+      "sampleRate": 44100,
+      "peak": 0.2038,
+      "peakDb": -13.82,
+      "rmsDb": -38.81,
+      "headRmsDb": -32.22,
+      "clipped": 0,
+      "nan": 0,
+      "startMs": 26.4,
+      "endMs": 1271.8,
+      "perCh": [
+        {
+          "peak": 0.20377343893051147,
+          "rms": 0.011633886383799094
+        },
+        {
+          "peak": 0.19528520107269287,
+          "rms": 0.011291036395964371
+        }
+      ]
+    },
+    {
+      "name": "good",
+      "opts": {
+        "seconds": 3.2
+      },
+      "duration": 3.2,
+      "channels": 2,
+      "sampleRate": 44100,
+      "peak": 0.1348,
+      "peakDb": -17.4,
+      "rmsDb": -44.18,
+      "headRmsDb": -37.58,
+      "clipped": 0,
+      "nan": 0,
+      "startMs": 26.4,
+      "endMs": 1214.4,
+      "perCh": [
+        {
+          "peak": 0.13482123613357544,
+          "rms": 0.006216607687327958
+        },
+        {
+          "peak": 0.13471466302871704,
+          "rms": 0.006141744653232825
+        }
+      ]
+    },
+    {
+      "name": "miss",
+      "opts": {
+        "seconds": 3.2
+      },
+      "duration": 3.2,
+      "channels": 2,
+      "sampleRate": 44100,
+      "peak": 0.2645,
+      "peakDb": -11.55,
+      "rmsDb": -38.35,
+      "headRmsDb": -31.75,
+      "clipped": 0,
+      "nan": 0,
+      "startMs": 26.9,
+      "endMs": 1136.7,
+      "perCh": [
+        {
+          "peak": 0.26452815532684326,
+          "rms": 0.012154185577606473
+        },
+        {
+          "peak": 0.26327431201934814,
+          "rms": 0.012023782529492735
+        }
+      ]
+    },
+    {
+      "name": "gunshot",
+      "opts": {
+        "seconds": 3.2
+      },
+      "duration": 3.2,
+      "channels": 2,
+      "sampleRate": 44100,
+      "peak": 0.4168,
+      "peakDb": -7.6,
+      "rmsDb": -33.79,
+      "headRmsDb": -27.19,
+      "clipped": 0,
+      "nan": 0,
+      "startMs": 26.6,
+      "endMs": 1314.4,
+      "perCh": [
+        {
+          "peak": 0.4167947769165039,
+          "rms": 0.020500999662533544
+        },
+        {
+          "peak": 0.41675055027008057,
+          "rms": 0.02038817149728054
+        }
+      ]
+    },
+    {
+      "name": "ricochet",
+      "opts": {
+        "seconds": 3.2
+      },
+      "duration": 3.2,
+      "channels": 2,
+      "sampleRate": 44100,
+      "peak": 0.3167,
+      "peakDb": -9.99,
+      "rmsDb": -36.9,
+      "headRmsDb": -30.3,
+      "clipped": 0,
+      "nan": 0,
+      "startMs": 26.4,
+      "endMs": 1390.2,
+      "perCh": [
+        {
+          "peak": 0.3146648406982422,
+          "rms": 0.014308117802039623
+        },
+        {
+          "peak": 0.3166844844818115,
+          "rms": 0.014269369503075998
+        }
+      ]
+    },
+    {
+      "name": "feint",
+      "opts": {
+        "seconds": 3.2
+      },
+      "duration": 3.2,
+      "channels": 2,
+      "sampleRate": 44100,
+      "peak": 0.2735,
+      "peakDb": -11.26,
+      "rmsDb": -40.74,
+      "headRmsDb": -34.14,
+      "clipped": 0,
+      "nan": 0,
+      "startMs": 26.6,
+      "endMs": 1241.7,
+      "perCh": [
+        {
+          "peak": 0.27348101139068604,
+          "rms": 0.00920617175579024
+        },
+        {
+          "peak": 0.2722342014312744,
+          "rms": 0.009162260908602768
+        }
+      ]
+    },
+    {
+      "name": "chop",
+      "opts": {
+        "seconds": 3.2
+      },
+      "duration": 3.2,
+      "channels": 2,
+      "sampleRate": 44100,
+      "peak": 0.2871,
+      "peakDb": -10.84,
+      "rmsDb": -42.31,
+      "headRmsDb": -35.71,
+      "clipped": 0,
+      "nan": 0,
+      "startMs": 26.6,
+      "endMs": 981.2,
+      "perCh": [
+        {
+          "peak": 0.2871495485305786,
+          "rms": 0.007663561775080793
+        },
+        {
+          "peak": 0.2866830825805664,
+          "rms": 0.0076610710551450545
+        }
+      ]
+    },
+    {
+      "name": "sizzle",
+      "opts": {
+        "seconds": 3.2
+      },
+      "duration": 3.2,
+      "channels": 2,
+      "sampleRate": 44100,
+      "peak": 0.1253,
+      "peakDb": -18.04,
+      "rmsDb": -42.49,
+      "headRmsDb": -35.89,
+      "clipped": 0,
+      "nan": 0,
+      "startMs": 27.9,
+      "endMs": 1055.6,
+      "perCh": [
+        {
+          "peak": 0.12531673908233643,
+          "rms": 0.007506391247064289
+        },
+        {
+          "peak": 0.12534773349761963,
+          "rms": 0.007506313404048198
+        }
+      ]
+    },
+    {
+      "name": "serve",
+      "opts": {
+        "seconds": 3.2
+      },
+      "duration": 3.2,
+      "channels": 2,
+      "sampleRate": 44100,
+      "peak": 0.3194,
+      "peakDb": -9.91,
+      "rmsDb": -35.08,
+      "headRmsDb": -28.48,
+      "clipped": 0,
+      "nan": 0,
+      "startMs": 26.4,
+      "endMs": 1374.9,
+      "perCh": [
+        {
+          "peak": 0.31942152976989746,
+          "rms": 0.017791249035301628
+        },
+        {
+          "peak": 0.3185917139053345,
+          "rms": 0.01744155779729177
+        }
+      ]
+    },
+    {
+      "name": "coin",
+      "opts": {
+        "seconds": 3.2
+      },
+      "duration": 3.2,
+      "channels": 2,
+      "sampleRate": 44100,
+      "peak": 0.2228,
+      "peakDb": -13.04,
+      "rmsDb": -40.73,
+      "headRmsDb": -34.13,
+      "clipped": 0,
+      "nan": 0,
+      "startMs": 26.5,
+      "endMs": 1217.1,
+      "perCh": [
+        {
+          "peak": 0.2227708101272583,
+          "rms": 0.009055639203805012
+        },
+        {
+          "peak": 0.2218308448791504,
+          "rms": 0.009326923097452705
+        }
+      ]
+    },
+    {
+      "name": "build",
+      "opts": {
+        "seconds": 3.2
+      },
+      "duration": 3.2,
+      "channels": 2,
+      "sampleRate": 44100,
+      "peak": 0.1566,
+      "peakDb": -16.1,
+      "rmsDb": -41.2,
+      "headRmsDb": -34.6,
+      "clipped": 0,
+      "nan": 0,
+      "startMs": 26.7,
+      "endMs": 1148.6,
+      "perCh": [
+        {
+          "peak": 0.156640887260437,
+          "rms": 0.00872862972248697
+        },
+        {
+          "peak": 0.15658783912658691,
+          "rms": 0.008682294790251222
+        }
+      ]
+    },
+    {
+      "name": "upgrade",
+      "opts": {
+        "seconds": 3.2
+      },
+      "duration": 3.2,
+      "channels": 2,
+      "sampleRate": 44100,
+      "peak": 0.2984,
+      "peakDb": -10.51,
+      "rmsDb": -32.42,
+      "headRmsDb": -25.82,
+      "clipped": 0,
+      "nan": 0,
+      "startMs": 26.5,
+      "endMs": 1539.7,
+      "perCh": [
+        {
+          "peak": 0.2982323169708252,
+          "rms": 0.023764149236162678
+        },
+        {
+          "peak": 0.2983582019805908,
+          "rms": 0.02408710696329653
+        }
+      ]
+    },
+    {
+      "name": "portal",
+      "opts": {
+        "seconds": 3.2
+      },
+      "duration": 3.2,
+      "channels": 2,
+      "sampleRate": 44100,
+      "peak": 0.3306,
+      "peakDb": -9.61,
+      "rmsDb": -31.33,
+      "headRmsDb": -24.73,
+      "clipped": 0,
+      "nan": 0,
+      "startMs": 53.8,
+      "endMs": 1577.8,
+      "perCh": [
+        {
+          "peak": 0.3306328058242798,
+          "rms": 0.02707318851455186
+        },
+        {
+          "peak": 0.3247373104095459,
+          "rms": 0.02717439092799361
+        }
+      ]
+    }
+  ],
+  "edge": [
+    {
+      "name": "hit",
+      "opts": {
+        "seconds": 2.5,
+        "gain": 2,
+        "rate": 0.5,
+        "pan": -1
+      },
+      "duration": 2.5,
+      "channels": 2,
+      "sampleRate": 44100,
+      "peak": 0.5062,
+      "peakDb": -5.91,
+      "rmsDb": -31.48,
+      "headRmsDb": -25.95,
+      "clipped": 0,
+      "nan": 0,
+      "startMs": 26.5,
+      "endMs": 1221,
+      "perCh": [
+        {
+          "peak": 0.5061559677124023,
+          "rms": 0.03769177438042538
+        },
+        {
+          "peak": 0.0092695951461792,
+          "rms": 0.0011489232511055394
+        }
+      ]
+    },
+    {
+      "name": "hit",
+      "opts": {
+        "seconds": 2.5,
+        "gain": 0.2,
+        "rate": 2,
+        "pan": 1,
+        "delay": 0.3
+      },
+      "duration": 2.5,
+      "channels": 2,
+      "sampleRate": 44100,
+      "peak": 0.089,
+      "peakDb": -21.02,
+      "rmsDb": -53.06,
+      "headRmsDb": -47.53,
+      "clipped": 0,
+      "nan": 0,
+      "startMs": 334.4,
+      "endMs": 969,
+      "perCh": [
+        {
+          "peak": 0.0005124807357788086,
+          "rms": 0.00005309237329254122
+        },
+        {
+          "peak": 0.08895432949066162,
+          "rms": 0.0031452607481993146
+        }
+      ]
+    },
+    {
+      "name": "goal",
+      "opts": {
+        "seconds": 2.5,
+        "gain": 2,
+        "rate": 0.5,
+        "pan": -1
+      },
+      "duration": 2.5,
+      "channels": 2,
+      "sampleRate": 44100,
+      "peak": 0.9322,
+      "peakDb": -0.61,
+      "rmsDb": -18.91,
+      "headRmsDb": -13.85,
+      "clipped": 0,
+      "nan": 0,
+      "startMs": 26.4,
+      "endMs": 2500,
+      "perCh": [
+        {
+          "peak": 0.9322366714477539,
+          "rms": 0.16003782597820257
+        },
+        {
+          "peak": 0.05479741096496582,
+          "rms": 0.010308157794675225
+        }
+      ]
+    },
+    {
+      "name": "goal",
+      "opts": {
+        "seconds": 2.5,
+        "gain": 0.2,
+        "rate": 2,
+        "pan": 1,
+        "delay": 0.3
+      },
+      "duration": 2.5,
+      "channels": 2,
+      "sampleRate": 44100,
+      "peak": 0.1518,
+      "peakDb": -16.37,
+      "rmsDb": -43.32,
+      "headRmsDb": -37.83,
+      "clipped": 0,
+      "nan": 0,
+      "startMs": 332.6,
+      "endMs": 1599,
+      "perCh": [
+        {
+          "peak": 0.004402041435241699,
+          "rms": 0.0004989725697833687
+        },
+        {
+          "peak": 0.1518174409866333,
+          "rms": 0.009633892735047497
+        }
+      ]
+    },
+    {
+      "name": "ui-click",
+      "opts": {
+        "seconds": 2.5,
+        "gain": 2,
+        "rate": 0.5,
+        "pan": -1
+      },
+      "duration": 2.5,
+      "channels": 2,
+      "sampleRate": 44100,
+      "peak": 0.3459,
+      "peakDb": -9.22,
+      "rmsDb": -44.25,
+      "headRmsDb": -38.72,
+      "clipped": 0,
+      "nan": 0,
+      "startMs": 26.4,
+      "endMs": 1076,
+      "perCh": [
+        {
+          "peak": 0.34592199325561523,
+          "rms": 0.00866912272478912
+        },
+        {
+          "peak": 0.0023807287216186523,
+          "rms": 0.000263864609493422
+        }
+      ]
+    },
+    {
+      "name": "ui-click",
+      "opts": {
+        "seconds": 2.5,
+        "gain": 0.2,
+        "rate": 2,
+        "pan": 1,
+        "delay": 0.3
+      },
+      "duration": 2.5,
+      "channels": 2,
+      "sampleRate": 44100,
+      "peak": 0.0508,
+      "peakDb": -25.88,
+      "rmsDb": -64.08,
+      "headRmsDb": -58.55,
+      "clipped": 0,
+      "nan": 0,
+      "startMs": 346,
+      "endMs": 519.1,
+      "perCh": [
+        {
+          "peak": 0.0001035928726196289,
+          "rms": 0.00001121007307587806
+        },
+        {
+          "peak": 0.050802648067474365,
+          "rms": 0.0008838386909398463
+        }
+      ]
+    },
+    {
+      "name": "ui-hover",
+      "opts": {
+        "seconds": 2.5,
+        "gain": 2,
+        "rate": 0.5,
+        "pan": -1
+      },
+      "duration": 2.5,
+      "channels": 2,
+      "sampleRate": 44100,
+      "peak": 0.1584,
+      "peakDb": -16.01,
+      "rmsDb": -50.38,
+      "headRmsDb": -44.85,
+      "clipped": 0,
+      "nan": 0,
+      "startMs": 26.3,
+      "endMs": 1089,
+      "perCh": [
+        {
+          "peak": 0.15838992595672607,
+          "rms": 0.004261151126468459
+        },
+        {
+          "peak": 0.003650963306427002,
+          "rms": 0.0004242395160182946
+        }
+      ]
+    },
+    {
+      "name": "ui-hover",
+      "opts": {
+        "seconds": 2.5,
+        "gain": 0.2,
+        "rate": 2,
+        "pan": 1,
+        "delay": 0.3
+      },
+      "duration": 2.5,
+      "channels": 2,
+      "sampleRate": 44100,
+      "peak": 0.0318,
+      "peakDb": -29.96,
+      "rmsDb": -69.54,
+      "headRmsDb": -64.01,
+      "clipped": 0,
+      "nan": 0,
+      "startMs": 341,
+      "endMs": 585.9,
+      "perCh": [
+        {
+          "peak": 0.00017762184143066406,
+          "rms": 0.000015862642964035707
+        },
+        {
+          "peak": 0.0317760705947876,
+          "rms": 0.0004711693265071223
+        }
+      ]
+    },
+    {
+      "name": "shoot",
+      "opts": {
+        "seconds": 2.5,
+        "gain": 2,
+        "rate": 0.5,
+        "pan": -1
+      },
+      "duration": 2.5,
+      "channels": 2,
+      "sampleRate": 44100,
+      "peak": 0.3305,
+      "peakDb": -9.62,
+      "rmsDb": -39.43,
+      "headRmsDb": -33.9,
+      "clipped": 0,
+      "nan": 0,
+      "startMs": 26.5,
+      "endMs": 1156.7,
+      "perCh": [
+        {
+          "peak": 0.33047521114349365,
+          "rms": 0.015096234322620443
+        },
+        {
+          "peak": 0.0037242770195007324,
+          "rms": 0.0004832953583351001
+        }
+      ]
+    },
+    {
+      "name": "shoot",
+      "opts": {
+        "seconds": 2.5,
+        "gain": 0.2,
+        "rate": 2,
+        "pan": 1,
+        "delay": 0.3
+      },
+      "duration": 2.5,
+      "channels": 2,
+      "sampleRate": 44100,
+      "peak": 0.0828,
+      "peakDb": -21.64,
+      "rmsDb": -58.73,
+      "headRmsDb": -53.2,
+      "clipped": 0,
+      "nan": 0,
+      "startMs": 340.1,
+      "endMs": 786.2,
+      "perCh": [
+        {
+          "peak": 0.00022494792938232422,
+          "rms": 0.000023799568805463868
+        },
+        {
+          "peak": 0.08280038833618164,
+          "rms": 0.0016366026607236655
+        }
+      ]
+    },
+    {
+      "name": "gunshot",
+      "opts": {
+        "seconds": 2.5,
+        "gain": 2,
+        "rate": 0.5,
+        "pan": -1
+      },
+      "duration": 2.5,
+      "channels": 2,
+      "sampleRate": 44100,
+      "peak": 0.7031,
+      "peakDb": -3.06,
+      "rmsDb": -26.1,
+      "headRmsDb": -20.57,
+      "clipped": 0,
+      "nan": 0,
+      "startMs": 26.5,
+      "endMs": 1496.9,
+      "perCh": [
+        {
+          "peak": 0.703054666519165,
+          "rms": 0.0698837006935054
+        },
+        {
+          "peak": 0.04552590847015381,
+          "rms": 0.004993859685153754
+        }
+      ]
+    },
+    {
+      "name": "gunshot",
+      "opts": {
+        "seconds": 2.5,
+        "gain": 0.2,
+        "rate": 2,
+        "pan": 1,
+        "delay": 0.3
+      },
+      "duration": 2.5,
+      "channels": 2,
+      "sampleRate": 44100,
+      "peak": 0.1378,
+      "peakDb": -17.21,
+      "rmsDb": -48.61,
+      "headRmsDb": -43.09,
+      "clipped": 0,
+      "nan": 0,
+      "startMs": 334.2,
+      "endMs": 1348.7,
+      "perCh": [
+        {
+          "peak": 0.002339959144592285,
+          "rms": 0.00024463555533508444
+        },
+        {
+          "peak": 0.1378270387649536,
+          "rms": 0.005240130076548308
+        }
+      ]
+    }
+  ],
+  "music": {
+    "afterCycle": {
+      "muted": false,
+      "ctxState": "running",
+      "unlocked": true,
+      "hidden": false,
+      "wantedTrack": "hub",
+      "current": "hub",
+      "channels": 1,
+      "channelInfo": [
+        {
+          "track": "hub",
+          "stopping": false,
+          "level": 0.92
+        }
+      ],
+      "buffers": [
+        {
+          "track": "hub",
+          "duration": 20,
+          "channels": 2,
+          "sampleRate": 48000
+        },
+        {
+          "track": "rink",
+          "duration": 15,
+          "channels": 2,
+          "sampleRate": 48000
+        },
+        {
+          "track": "ink",
+          "duration": 17.28,
+          "channels": 2,
+          "sampleRate": 48000
+        },
+        {
+          "track": "duel",
+          "duration": 19.2,
+          "channels": 2,
+          "sampleRate": 48000
+        },
+        {
+          "track": "kitchen",
+          "duration": 20,
+          "channels": 2,
+          "sampleRate": 48000
+        },
+        {
+          "track": "tower",
+          "duration": 16,
+          "channels": 2,
+          "sampleRate": 48000
+        },
+        {
+          "track": "gambit",
+          "duration": 21.6,
+          "channels": 2,
+          "sampleRate": 48000
+        }
+      ],
+      "masterGain": 0.8999999761581421,
+      "masterIn": true,
+      "preloadStarted": true,
+      "voices": []
+    },
+    "gainRampHalf": 0.46,
+    "rapid": {
+      "muted": false,
+      "ctxState": "running",
+      "unlocked": true,
+      "hidden": false,
+      "wantedTrack": "duel",
+      "current": "duel",
+      "channels": 1,
+      "channelInfo": [
+        {
+          "track": "duel",
+          "stopping": false,
+          "level": 0.96
+        }
+      ],
+      "buffers": [
+        {
+          "track": "hub",
+          "duration": 20,
+          "channels": 2,
+          "sampleRate": 48000
+        },
+        {
+          "track": "rink",
+          "duration": 15,
+          "channels": 2,
+          "sampleRate": 48000
+        },
+        {
+          "track": "ink",
+          "duration": 17.28,
+          "channels": 2,
+          "sampleRate": 48000
+        },
+        {
+          "track": "duel",
+          "duration": 19.2,
+          "channels": 2,
+          "sampleRate": 48000
+        },
+        {
+          "track": "kitchen",
+          "duration": 20,
+          "channels": 2,
+          "sampleRate": 48000
+        },
+        {
+          "track": "tower",
+          "duration": 16,
+          "channels": 2,
+          "sampleRate": 48000
+        },
+        {
+          "track": "gambit",
+          "duration": 21.6,
+          "channels": 2,
+          "sampleRate": 48000
+        }
+      ],
+      "masterGain": 0.8999999761581421,
+      "masterIn": true,
+      "preloadStarted": true,
+      "voices": []
+    },
+    "afterStop": {
+      "muted": false,
+      "ctxState": "running",
+      "unlocked": true,
+      "hidden": false,
+      "wantedTrack": null,
+      "current": null,
+      "channels": 0,
+      "channelInfo": [],
+      "buffers": [
+        {
+          "track": "hub",
+          "duration": 20,
+          "channels": 2,
+          "sampleRate": 48000
+        },
+        {
+          "track": "rink",
+          "duration": 15,
+          "channels": 2,
+          "sampleRate": 48000
+        },
+        {
+          "track": "ink",
+          "duration": 17.28,
+          "channels": 2,
+          "sampleRate": 48000
+        },
+        {
+          "track": "duel",
+          "duration": 19.2,
+          "channels": 2,
+          "sampleRate": 48000
+        },
+        {
+          "track": "kitchen",
+          "duration": 20,
+          "channels": 2,
+          "sampleRate": 48000
+        },
+        {
+          "track": "tower",
+          "duration": 16,
+          "channels": 2,
+          "sampleRate": 48000
+        },
+        {
+          "track": "gambit",
+          "duration": 21.6,
+          "channels": 2,
+          "sampleRate": 48000
+        }
+      ],
+      "masterGain": 0.8999999761581421,
+      "masterIn": true,
+      "preloadStarted": true,
+      "voices": []
+    },
+    "hidden": {
+      "muted": false,
+      "ctxState": "running",
+      "unlocked": true,
+      "hidden": true,
+      "wantedTrack": "hub",
+      "current": null,
+      "channels": 0,
+      "channelInfo": [],
+      "buffers": [
+        {
+          "track": "hub",
+          "duration": 20,
+          "channels": 2,
+          "sampleRate": 48000
+        },
+        {
+          "track": "rink",
+          "duration": 15,
+          "channels": 2,
+          "sampleRate": 48000
+        },
+        {
+          "track": "ink",
+          "duration": 17.28,
+          "channels": 2,
+          "sampleRate": 48000
+        },
+        {
+          "track": "duel",
+          "duration": 19.2,
+          "channels": 2,
+          "sampleRate": 48000
+        },
+        {
+          "track": "kitchen",
+          "duration": 20,
+          "channels": 2,
+          "sampleRate": 48000
+        },
+        {
+          "track": "tower",
+          "duration": 16,
+          "channels": 2,
+          "sampleRate": 48000
+        },
+        {
+          "track": "gambit",
+          "duration": 21.6,
+          "channels": 2,
+          "sampleRate": 48000
+        }
+      ],
+      "masterGain": 0.8999999761581421,
+      "masterIn": true,
+      "preloadStarted": true,
+      "voices": []
+    },
+    "muted": {
+      "muted": true,
+      "ctxState": "running",
+      "unlocked": true,
+      "hidden": false,
+      "wantedTrack": "hub",
+      "current": null,
+      "channels": 0,
+      "channelInfo": [],
+      "buffers": [
+        {
+          "track": "hub",
+          "duration": 20,
+          "channels": 2,
+          "sampleRate": 48000
+        },
+        {
+          "track": "rink",
+          "duration": 15,
+          "channels": 2,
+          "sampleRate": 48000
+        },
+        {
+          "track": "ink",
+          "duration": 17.28,
+          "channels": 2,
+          "sampleRate": 48000
+        },
+        {
+          "track": "duel",
+          "duration": 19.2,
+          "channels": 2,
+          "sampleRate": 48000
+        },
+        {
+          "track": "kitchen",
+          "duration": 20,
+          "channels": 2,
+          "sampleRate": 48000
+        },
+        {
+          "track": "tower",
+          "duration": 16,
+          "channels": 2,
+          "sampleRate": 48000
+        },
+        {
+          "track": "gambit",
+          "duration": 21.6,
+          "channels": 2,
+          "sampleRate": 48000
+        }
+      ],
+      "masterGain": 0,
+      "masterIn": true,
+      "preloadStarted": true,
+      "voices": []
+    },
+    "unmuted": {
+      "muted": false,
+      "ctxState": "running",
+      "unlocked": true,
+      "hidden": false,
+      "wantedTrack": "rink",
+      "current": "rink",
+      "channels": 1,
+      "channelInfo": [
+        {
+          "track": "rink",
+          "stopping": false,
+          "level": 1
+        }
+      ],
+      "buffers": [
+        {
+          "track": "hub",
+          "duration": 20,
+          "channels": 2,
+          "sampleRate": 48000
+        },
+        {
+          "track": "rink",
+          "duration": 15,
+          "channels": 2,
+          "sampleRate": 48000
+        },
+        {
+          "track": "ink",
+          "duration": 17.28,
+          "channels": 2,
+          "sampleRate": 48000
+        },
+        {
+          "track": "duel",
+          "duration": 19.2,
+          "channels": 2,
+          "sampleRate": 48000
+        },
+        {
+          "track": "kitchen",
+          "duration": 20,
+          "channels": 2,
+          "sampleRate": 48000
+        },
+        {
+          "track": "tower",
+          "duration": 16,
+          "channels": 2,
+          "sampleRate": 48000
+        },
+        {
+          "track": "gambit",
+          "duration": 21.6,
+          "channels": 2,
+          "sampleRate": 48000
+        }
+      ],
+      "masterGain": 0.8999999761581421,
+      "masterIn": true,
+      "preloadStarted": true,
+      "voices": []
+    }
+  },
+  "voices": {
+    "sayOk": true,
+    "loaded": [
+      "welcome"
+    ],
+    "loadedAfter": [
+      "welcome",
+      "ready",
+      "count3",
+      "count2",
+      "count1",
+      "go",
+      "victory",
+      "defeat",
+      "duel",
+      "ink"
+    ]
+  },
+  "initial": {
+    "ctx": null,
+    "ready": false,
+    "muted": false,
+    "ls": null,
+    "presets": [
+      "ui-click",
+      "ui-hover",
+      "ui-open",
+      "ui-close",
+      "ui-error",
+      "ui-copy",
+      "ui-ready",
+      "ui-unready",
+      "ui-join",
+      "ui-countdown",
+      "ui-go",
+      "ui-victory",
+      "ui-defeat",
+      "ui-tick",
+      "hit",
+      "bounce",
+      "goal",
+      "powerup",
+      "spawn",
+      "shoot",
+      "splat",
+      "dash",
+      "explode",
+      "whoosh",
+      "combo",
+      "fail",
+      "tick",
+      "heartbeat",
+      "alarm",
+      "perfect",
+      "great",
+      "good",
+      "miss",
+      "gunshot",
+      "ricochet",
+      "feint",
+      "chop",
+      "sizzle",
+      "serve",
+      "coin",
+      "build",
+      "upgrade",
+      "portal"
+    ],
+    "types": {
+      "unlock": "function",
+      "sfx": "function",
+      "startMusic": "function",
+      "stopMusic": "function",
+      "isMuted": "function",
+      "setMuted": "function",
+      "toggleMuted": "function",
+      "say": "function"
+    },
+    "hasCtxGetter": true,
+    "defaultSame": true,
+    "masterIn": null,
+    "startupSfx": false,
+    "startupTrack": null
+  },
+  "voiceStats": [
+    {
+      "name": "welcome",
+      "duration": 4.872,
+      "channels": 1,
+      "sampleRate": 48000,
+      "peak": 0.5506,
+      "peakDb": -5.18,
+      "rmsDb": -21.77,
+      "headRmsDb": -19.88,
+      "clipped": 0,
+      "nan": 0,
+      "startMs": 90.4,
+      "endMs": 4206.9,
+      "perCh": [
+        {
+          "peak": 0.5506265163421631,
+          "rms": 0.08153337352276815
+        }
+      ]
+    },
+    {
+      "name": "ready",
+      "duration": 1.872,
+      "channels": 1,
+      "sampleRate": 48000,
+      "peak": 0.3567,
+      "peakDb": -8.95,
+      "rmsDb": -26.25,
+      "headRmsDb": -23.48,
+      "clipped": 0,
+      "nan": 0,
+      "startMs": 92.8,
+      "endMs": 1846,
+      "perCh": [
+        {
+          "peak": 0.3567301034927368,
+          "rms": 0.04871104921582506
+        }
+      ]
+    },
+    {
+      "name": "count3",
+      "duration": 1.872,
+      "channels": 1,
+      "sampleRate": 48000,
+      "peak": 0.6794,
+      "peakDb": -3.36,
+      "rmsDb": -23.08,
+      "headRmsDb": -18.81,
+      "clipped": 0,
+      "nan": 0,
+      "startMs": 97.4,
+      "endMs": 1845.9,
+      "perCh": [
+        {
+          "peak": 0.6794134378433228,
+          "rms": 0.07014577208782731
+        }
+      ]
+    },
+    {
+      "name": "count2",
+      "duration": 1.872,
+      "channels": 1,
+      "sampleRate": 48000,
+      "peak": 0.6018,
+      "peakDb": -4.41,
+      "rmsDb": -26.13,
+      "headRmsDb": -21.86,
+      "clipped": 0,
+      "nan": 0,
+      "startMs": 97.4,
+      "endMs": 1846,
+      "perCh": [
+        {
+          "peak": 0.6017687320709229,
+          "rms": 0.04936311824469918
+        }
+      ]
+    },
+    {
+      "name": "count1",
+      "duration": 1.872,
+      "channels": 1,
+      "sampleRate": 48000,
+      "peak": 0.3656,
+      "peakDb": -8.74,
+      "rmsDb": -26.67,
+      "headRmsDb": -22.39,
+      "clipped": 0,
+      "nan": 0,
+      "startMs": 97.4,
+      "endMs": 1845.9,
+      "perCh": [
+        {
+          "peak": 0.3656221926212311,
+          "rms": 0.04642346200203719
+        }
+      ]
+    },
+    {
+      "name": "go",
+      "duration": 1.872,
+      "channels": 1,
+      "sampleRate": 48000,
+      "peak": 0.5714,
+      "peakDb": -4.86,
+      "rmsDb": -25.27,
+      "headRmsDb": -21,
+      "clipped": 0,
+      "nan": 0,
+      "startMs": 89.8,
+      "endMs": 1845.9,
+      "perCh": [
+        {
+          "peak": 0.5714194178581238,
+          "rms": 0.05451826683908713
+        }
+      ]
+    },
+    {
+      "name": "victory",
+      "duration": 3.072,
+      "channels": 1,
+      "sampleRate": 48000,
+      "peak": 0.517,
+      "peakDb": -5.73,
+      "rmsDb": -24.41,
+      "headRmsDb": -22.91,
+      "clipped": 0,
+      "nan": 0,
+      "startMs": 90.1,
+      "endMs": 2411.8,
+      "perCh": [
+        {
+          "peak": 0.5169631242752075,
+          "rms": 0.06017723578995285
+        }
+      ]
+    },
+    {
+      "name": "defeat",
+      "duration": 2.952,
+      "channels": 1,
+      "sampleRate": 48000,
+      "peak": 0.4294,
+      "peakDb": -7.34,
+      "rmsDb": -23.56,
+      "headRmsDb": -22.18,
+      "clipped": 0,
+      "nan": 0,
+      "startMs": 93.6,
+      "endMs": 2251.7,
+      "perCh": [
+        {
+          "peak": 0.4293977618217468,
+          "rms": 0.06640674702730863
+        }
+      ]
+    },
+    {
+      "name": "duel",
+      "duration": 1.872,
+      "channels": 1,
+      "sampleRate": 48000,
+      "peak": 0.4496,
+      "peakDb": -6.94,
+      "rmsDb": -23.46,
+      "headRmsDb": -19.25,
+      "clipped": 0,
+      "nan": 0,
+      "startMs": 94,
+      "endMs": 1845.6,
+      "perCh": [
+        {
+          "peak": 0.44960805773735046,
+          "rms": 0.06718074558413765
+        }
+      ]
+    },
+    {
+      "name": "ink",
+      "duration": 1.872,
+      "channels": 1,
+      "sampleRate": 48000,
+      "peak": 0.4151,
+      "peakDb": -7.64,
+      "rmsDb": -27.58,
+      "headRmsDb": -23.31,
+      "clipped": 0,
+      "nan": 0,
+      "startMs": 90,
+      "endMs": 1846,
+      "perCh": [
+        {
+          "peak": 0.41510695219039917,
+          "rms": 0.04177105536154256
+        }
+      ]
+    }
+  ],
+  "audioWarns": [],
+  "failures": 0,
+  "consoleAll": []
+}

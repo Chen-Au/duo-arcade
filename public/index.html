@@ -1,0 +1,733 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#07060f" />
+  <title>双人电玩街 · DUO ARCADE — 今晚，只为你俩营业。</title>
+  <meta name="description" content="两台设备，一条街。长线冒险与短线对决，十四种只属于两个人的玩法：星屿奇旅、霓虹双侠、团子小窝，以及霓虹冰球、墨潮对决、心跳节拍、闪电拔枪、霓虹漂移、回声灯阵、霓虹靶场、霓虹衣橱、深夜食堂、星港守卫、霓虹棋局。连上同一个 Wi-Fi，输入 4 位暗号就能开打。" />
+  <link rel="icon" href="/art/favicon.svg" type="image/svg+xml" />
+  <link rel="preload" as="image" href="/art/covers/neon-rink.svg" />
+  <link rel="preload" as="image" href="/art/covers/ink-rush.svg" />
+  <link rel="preload" as="image" href="/art/covers/beat-duel.svg" />
+  <link rel="preload" as="image" href="/art/covers/quick-draw.svg" />
+  <link rel="stylesheet" href="/css/arcade.css" />
+  <link rel="stylesheet" href="/css/zones.css" />
+  <link rel="stylesheet" href="/css/save-kit.css" />
+  <link rel="stylesheet" href="/css/adventure-promo.css" />
+</head>
+<body data-screen="home">
+  <a class="skip-link" href="#screen-home">跳到主要内容</a>
+
+  <!-- 全屏氛围背景（ambient.js 负责绘制） -->
+  <canvas id="ambient-canvas" aria-hidden="true"></canvas>
+  <div class="fx-layer" aria-hidden="true">
+    <i class="fx-layer__grain"></i>
+    <i class="fx-layer__scan"></i>
+    <i class="fx-layer__vignette"></i>
+  </div>
+
+  <!-- 全站顶栏（首页 / 大厅显示；对局中隐藏，由 #game-bar 接管） -->
+  <header class="site-top" id="site-top">
+    <a class="brand" href="/" aria-label="双人电玩街 DUO ARCADE · 回到首页">
+      <span class="brand__coin" aria-hidden="true">
+        <svg viewBox="0 0 64 64" focusable="false">
+          <defs>
+            <linearGradient id="brand-coin-g" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#ff9ab4" />
+              <stop offset=".45" stop-color="#ff5c8a" />
+              <stop offset="1" stop-color="#9b5cff" />
+            </linearGradient>
+          </defs>
+          <circle cx="32" cy="32" r="30" fill="#0c0718" stroke="#ffb547" stroke-width="2" stroke-dasharray="2 5" />
+          <circle cx="32" cy="32" r="24" fill="url(#brand-coin-g)" stroke="#fff4e6" stroke-width="2.5" />
+          <circle cx="32" cy="32" r="17" fill="none" stroke="#1a0b2c" stroke-width="2" stroke-dasharray="3 4" opacity=".7" />
+          <text x="32" y="41" text-anchor="middle" font-family="Bahnschrift, 'Arial Narrow', 'Arial Black', sans-serif" font-weight="900" font-size="25" fill="#fff4e6" stroke="#1a0b2c" stroke-width="1.2" paint-order="stroke">2P</text>
+          <circle cx="12" cy="12" r="2" fill="#d7ff4f" />
+          <circle cx="52" cy="52" r="1.8" fill="#3ee6ff" />
+        </svg>
+      </span>
+      <span class="brand__type">
+        <strong class="brand__cn">双人电玩街</strong>
+        <span class="brand__en">DUO ARCADE <i aria-hidden="true">✦</i> EST. 2026</span>
+      </span>
+    </a>
+
+    <div class="site-top__mid" aria-hidden="true">
+      <span class="site-top__pill"><i class="live-dot"></i> 营业中 <em>OPEN NOW</em></span>
+      <div class="mini-marquee">
+        <div class="mini-marquee__track">
+          <span>OPEN ONLY FOR TWO</span><b>✦</b><span>今晚只为你俩营业</span><b>✦</b><span>两台设备 · 一条街</span><b>✦</b><span>十四台机台 · 长短线分区</span><b>✦</b><span>深水夜街 · SEASON 2 开张</span><b>✦</b>
+          <span>OPEN ONLY FOR TWO</span><b>✦</b><span>今晚只为你俩营业</span><b>✦</b><span>两台设备 · 一条街</span><b>✦</b><span>十四台机台 · 长短线分区</span><b>✦</b><span>深水夜街 · SEASON 2 开张</span><b>✦</b>
+        </div>
+      </div>
+    </div>
+
+    <nav class="site-nav" aria-label="页内导航">
+      <a href="#zone-long">长线区</a>
+      <a href="#zone-short">短线区</a>
+      <a href="#how">怎么开打</a>
+      <a href="/adventure/" style="color:#ffcf6e">3D 冒险 ↗</a>
+    </nav>
+  </header>
+
+  <!-- 全局静音开关（App 绑定并切换 .is-muted / aria-pressed） -->
+  <button id="mute-toggle" type="button" data-action="toggle-mute" aria-pressed="false" aria-label="声音开关" title="声音开关">
+    <svg class="mute-ico mute-ico--on" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+      <path d="M4 9.5v5h3.6L12 18V6L7.6 9.5H4z" fill="currentColor" />
+      <path d="M15.2 8.6a4.8 4.8 0 0 1 0 6.8M17.8 6a8.4 8.4 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+    </svg>
+    <svg class="mute-ico mute-ico--off" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+      <path d="M4 9.5v5h3.6L12 18V6L7.6 9.5H4z" fill="currentColor" />
+      <path d="M16 9.5l5 5M21 9.5l-5 5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" />
+    </svg>
+    <span class="mute-tip" aria-hidden="true">声音</span>
+  </button>
+
+  <div id="app" data-screen="home">
+    <!-- ============================================================
+         首页
+    ============================================================= -->
+    <main id="screen-home" class="screen screen--home">
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero__copy">
+          <p class="hero__eyebrow">
+            <span class="live-pill"><i class="live-dot"></i> 营业中 <em>OPEN NOW</em></span>
+            <span class="season-pill"><i aria-hidden="true">✦</i> SEASON 2 <em>·</em> 深水夜街</span>
+            <span class="hero__eyebrow-text">仅限两位 <i>·</i> 午夜电玩街 <i>·</i> EST. 2026</span>
+          </p>
+
+          <h1 class="hero__title" id="hero-title">
+            <span class="hero__line">今晚，</span>
+            <span class="hero__line hero__line--pop"><span class="hero__word">只为你俩</span><span class="hero__underline" aria-hidden="true"></span></span>
+            <span class="hero__line">营业<span class="hero__dot">。</span></span>
+          </h1>
+
+          <p class="hero__sub">两台设备，一条街。长线冒险与短线对决，十四种只属于两个人的玩法。<span class="hero__sub-em">谢绝第三人。</span></p>
+
+          <!-- 进场控制台：报上名号 → 包场开玩 / 输入暗号 -->
+          <div class="entry" id="entry" aria-label="进场">
+            <div class="entry__name">
+              <label class="entry__label" for="player-name">你的名号 <em>NAME TAG</em></label>
+              <div class="field">
+                <span class="field__icon" aria-hidden="true">✎</span>
+                <input id="player-name" name="player-name" type="text" maxlength="12" autocomplete="nickname" enterkeyhint="done" placeholder="比如：阿电 / 小霓" aria-describedby="name-tip" />
+                <span class="field__hint" id="name-tip">最多 12 字，会显示在大厅座位上</span>
+              </div>
+            </div>
+            <div class="entry__actions">
+              <button class="btn btn--primary btn--create" type="button" data-action="create-room">
+                <span class="btn__spark" aria-hidden="true">★</span>
+                <span class="btn__main">包场开玩</span>
+                <span class="btn__sub" aria-hidden="true">CREATE ROOM</span>
+              </button>
+              <form id="join-form" class="join-form" novalidate>
+                <label class="entry__label" for="join-code">已有暗号 <em>HAVE A CODE?</em></label>
+                <div class="join-form__row">
+                  <input id="join-code" name="join-code" class="entry__code" type="text" maxlength="4" inputmode="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="4 位暗号" aria-label="4 位房间暗号" />
+                  <button class="btn btn--join" type="submit" data-action="join-room"><span>我有暗号</span><i aria-hidden="true">→</i></button>
+                </div>
+              </form>
+            </div>
+            <p class="entry__foot"><i class="dot dot--lime"></i> 免投币 <i>·</i> 不用下载 <i>·</i> 两台设备连同一个 Wi-Fi 就能开打</p>
+          </div>
+
+          <p class="hero__micro">
+            <a href="#machines" class="hero__jump">先看看十四种玩法 <i aria-hidden="true">↓</i></a>
+            <span class="hero__micro-note">长线区 3 款可存档冒险 · 短线区 11 款即开即玩。</span>
+          </p>
+        </div>
+
+        <!-- 主视觉：2P 霓虹代币 + 双人入场券 -->
+        <div class="hero__art" aria-hidden="true">
+          <svg class="hero-art" viewBox="0 0 620 660" focusable="false" role="presentation">
+            <defs>
+              <linearGradient id="ha-coin" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#ffe08a" />
+                <stop offset=".42" stop-color="#ffb547" />
+                <stop offset=".8" stop-color="#ff7a3c" />
+                <stop offset="1" stop-color="#d9442b" />
+              </linearGradient>
+              <radialGradient id="ha-core" cx="42%" cy="36%" r="78%">
+                <stop offset="0" stop-color="#4a2380" />
+                <stop offset=".55" stop-color="#2a114d" />
+                <stop offset="1" stop-color="#150826" />
+              </radialGradient>
+              <linearGradient id="ha-ticket" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#fff7e8" />
+                <stop offset="1" stop-color="#f1d9ad" />
+              </linearGradient>
+              <radialGradient id="ha-glowp" cx="50%" cy="50%" r="50%">
+                <stop offset="0" stop-color="#ff5c8a" stop-opacity=".55" />
+                <stop offset="1" stop-color="#ff5c8a" stop-opacity="0" />
+              </radialGradient>
+              <radialGradient id="ha-glowc" cx="50%" cy="50%" r="50%">
+                <stop offset="0" stop-color="#3ee6ff" stop-opacity=".45" />
+                <stop offset="1" stop-color="#3ee6ff" stop-opacity="0" />
+              </radialGradient>
+              <linearGradient id="ha-stripe" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0" stop-color="#ffb547" />
+                <stop offset="1" stop-color="#ff5c8a" />
+              </linearGradient>
+              <filter id="ha-glow" x="-60%" y="-60%" width="220%" height="220%">
+                <feGaussianBlur stdDeviation="12" result="b" />
+                <feMerge><feMergeNode in="b" /><feMergeNode in="b" /><feMergeNode in="SourceGraphic" /></feMerge>
+              </filter>
+              <filter id="ha-glow-soft" x="-60%" y="-60%" width="220%" height="220%">
+                <feGaussianBlur stdDeviation="6" result="b" />
+                <feMerge><feMergeNode in="b" /><feMergeNode in="SourceGraphic" /></feMerge>
+              </filter>
+              <filter id="ha-blur" x="-50%" y="-50%" width="200%" height="200%">
+                <feGaussianBlur stdDeviation="18" />
+              </filter>
+              <path id="ha-rim-path" d="M 320 300 m -166 0 a 166 166 0 1 1 332 0 a 166 166 0 1 1 -332 0" fill="none" />
+              <path id="ha-arc-bulbs" d="M 20 632 Q 320 700 600 632" fill="none" />
+            </defs>
+
+            <!-- 放射光 -->
+            <g transform="translate(320 300)">
+              <g class="hero-art__rays">
+              <g opacity=".5">
+                <path d="M0 0 L-72 -330 L-26 -330 Z" fill="#ff5c8a" opacity=".35" />
+                <path d="M0 0 L36 -336 L84 -330 Z" fill="#ffb547" opacity=".3" />
+                <path d="M0 0 L140 -308 L184 -290 Z" fill="#3ee6ff" opacity=".28" />
+                <path d="M0 0 L244 -242 L276 -204 Z" fill="#ff5c8a" opacity=".26" />
+                <path d="M0 0 L-140 -308 L-184 -290 Z" fill="#ffb547" opacity=".28" />
+                <path d="M0 0 L-244 -242 L-276 -204 Z" fill="#3ee6ff" opacity=".24" />
+                <path d="M0 0 L-322 -84 L-322 -36 Z" fill="#ff5c8a" opacity=".24" />
+                <path d="M0 0 L322 -84 L322 -36 Z" fill="#ffb547" opacity=".24" />
+                <path d="M0 0 L-300 120 L-322 76 Z" fill="#3ee6ff" opacity=".22" />
+                <path d="M0 0 L300 120 L322 76 Z" fill="#ff5c8a" opacity=".22" />
+                <path d="M0 0 L-200 250 L-244 222 Z" fill="#ffb547" opacity=".22" />
+                <path d="M0 0 L200 250 L244 222 Z" fill="#3ee6ff" opacity=".22" />
+              </g>
+              </g>
+            </g>
+
+            <!-- 霓虹环 -->
+            <circle cx="320" cy="300" r="286" fill="url(#ha-glowp)" opacity=".55" filter="url(#ha-blur)" />
+            <circle cx="320" cy="300" r="252" fill="none" stroke="#fff4e6" stroke-width="2" opacity=".3" stroke-dasharray="2 12" />
+            <circle cx="320" cy="300" r="264" fill="none" stroke="#ffb547" stroke-width="9" stroke-linecap="round" stroke-dasharray="1 28" opacity=".85" />
+            <circle cx="320" cy="300" r="238" fill="none" stroke="#ff5c8a" stroke-width="2" opacity=".45" stroke-dasharray="34 16" />
+
+            <!-- 代币 -->
+            <g class="hero-art__coin">
+              <circle cx="332" cy="318" r="180" fill="#000" opacity=".5" filter="url(#ha-blur)" />
+              <g transform="rotate(-8 320 300)">
+                <circle cx="320" cy="300" r="178" fill="url(#ha-coin)" stroke="#1b0a23" stroke-width="11" />
+                <circle cx="320" cy="300" r="164" fill="none" stroke="#1b0a23" stroke-width="3" opacity=".55" />
+                <circle cx="320" cy="300" r="154" fill="none" stroke="#fff4e6" stroke-width="2" opacity=".6" stroke-dasharray="3 8" />
+                <text font-family="Bahnschrift, 'Arial Narrow', 'Arial Black', sans-serif" font-size="19" font-weight="800" letter-spacing="4.2" fill="#1b0a23">
+                  <textPath href="#ha-rim-path" startOffset="1%">DUO ARCADE ✦ GOOD FOR TWO ✦ NO REFUNDS ON LAUGHS ✦</textPath>
+                </text>
+                <circle cx="320" cy="300" r="142" fill="url(#ha-core)" stroke="#1b0a23" stroke-width="8" />
+                <circle cx="320" cy="300" r="128" fill="none" stroke="#ffb547" stroke-width="2" opacity=".45" stroke-dasharray="10 8" />
+                <!-- 内圈光 -->
+                <ellipse cx="286" cy="262" rx="88" ry="66" fill="#fff" opacity=".08" transform="rotate(-18 286 262)" />
+                <g class="hero-art__spark" transform="translate(210 218)">
+                  <path d="M0 -15 L4 -4 L15 0 L4 4 L0 15 L-4 4 L-15 0 L-4 -4 Z" fill="#d7ff4f" />
+                </g>
+                <g class="hero-art__spark hero-art__spark--late" transform="translate(438 246)">
+                  <path d="M0 -12 L3.4 -3.4 L12 0 L3.4 3.4 L0 12 L-3.4 3.4 L-12 0 L-3.4 -3.4 Z" fill="#3ee6ff" />
+                </g>
+                <g class="hero-art__spark hero-art__spark--late2" transform="translate(420 400)">
+                  <path d="M0 -10 L3 -3 L10 0 L3 3 L0 10 L-3 3 L-10 0 L-3 -3 Z" fill="#fff4e6" />
+                </g>
+                <!-- 2P -->
+                <text x="330" y="346" text-anchor="middle" font-family="Bahnschrift, 'Arial Narrow', 'Arial Black', sans-serif" font-weight="900" font-size="166" fill="#ff2f6e" letter-spacing="-4" opacity=".9">2P</text>
+                <text x="320" y="336" text-anchor="middle" font-family="Bahnschrift, 'Arial Narrow', 'Arial Black', sans-serif" font-weight="900" font-size="166" letter-spacing="-4" fill="#fff4e6" stroke="#1b0a23" stroke-width="9" paint-order="stroke">2<tspan fill="#3ee6ff">P</tspan></text>
+                <!-- 仅限两位标签 -->
+                <g transform="rotate(-3 320 384)">
+                  <rect x="238" y="368" width="164" height="38" rx="19" fill="#000" opacity=".35" transform="translate(4 5)" />
+                  <rect x="238" y="368" width="164" height="38" rx="19" fill="#ff5c8a" stroke="#1b0a23" stroke-width="5" />
+                  <text x="320" y="394" text-anchor="middle" font-family="'Microsoft YaHei UI', 'Microsoft YaHei', sans-serif" font-weight="900" font-size="18" fill="#1b0a23" letter-spacing="2">仅限两位 · ADMIT 2</text>
+                </g>
+                <!-- 高光弧 -->
+                <path d="M 198 238 C 226 184 288 156 348 162" fill="none" stroke="#fff" stroke-width="8" opacity=".6" stroke-linecap="round" />
+                <path d="M 174 398 C 184 424 200 446 222 462" fill="none" stroke="#fff" stroke-width="5" opacity=".3" stroke-linecap="round" />
+                <g fill="#1b0a23">
+                  <circle cx="320" cy="150" r="5" /><circle cx="320" cy="450" r="5" /><circle cx="170" cy="300" r="5" /><circle cx="470" cy="300" r="5" />
+                </g>
+              </g>
+            </g>
+
+            <!-- 入场券 -->
+            <g class="hero-art__ticket">
+              <g transform="translate(148 520) rotate(-11)">
+                <rect x="-118" y="-44" width="252" height="106" rx="10" fill="#000" opacity=".55" transform="translate(10 13)" filter="url(#ha-glow-soft)" />
+                <rect x="-124" y="-52" width="252" height="106" rx="10" fill="url(#ha-ticket)" stroke="#1b0a23" stroke-width="6" />
+                <!-- 左侧票根 -->
+                <path d="M -114 -47 H -68 V 49 H -114 Q -120 49 -120 43 V -41 Q -120 -47 -114 -47 Z" fill="#ff5c8a" stroke="#1b0a23" stroke-width="5" />
+                <circle cx="-94" cy="-52" r="9" fill="#0b0614" /><circle cx="-94" cy="54" r="9" fill="#0b0614" />
+                <text x="-94" y="4" text-anchor="middle" font-family="Bahnschrift, 'Arial Narrow', sans-serif" font-weight="900" font-size="20" fill="#1b0a23" transform="rotate(-90 -94 4)" letter-spacing="0.8">ADMIT 2</text>
+                <g transform="translate(28 -6)">
+                  <text x="0" y="0" text-anchor="middle" font-family="'Microsoft YaHei UI', 'Microsoft YaHei', sans-serif" font-weight="900" font-size="27" fill="#1b0a23" letter-spacing="3">双人入场券</text>
+                  <text x="0" y="23" text-anchor="middle" font-family="Bahnschrift, 'Arial Narrow', sans-serif" font-weight="800" font-size="11.5" fill="#7a3a20" letter-spacing="1.4">TONIGHT ONLY · NO. 0002</text>
+                  <g transform="translate(-96 36)" fill="#1b0a23">
+                    <rect x="0" y="0" width="4" height="18" /><rect x="7" y="0" width="2" height="18" /><rect x="12" y="0" width="6" height="18" /><rect x="22" y="0" width="2" height="18" /><rect x="27" y="0" width="4" height="18" /><rect x="35" y="0" width="7" height="18" /><rect x="46" y="0" width="2" height="18" /><rect x="51" y="0" width="3" height="18" /><rect x="58" y="0" width="6" height="18" /><rect x="68" y="0" width="2" height="18" /><rect x="73" y="0" width="5" height="18" /><rect x="82" y="0" width="2" height="18" /><rect x="87" y="0" width="7" height="18" /><rect x="98" y="0" width="3" height="18" /><rect x="105" y="0" width="5" height="18" /><rect x="114" y="0" width="2" height="18" /><rect x="120" y="0" width="6" height="18" /><rect x="130" y="0" width="2" height="18" /><rect x="136" y="0" width="4" height="18" /><rect x="144" y="0" width="7" height="18" /><rect x="155" y="0" width="2" height="18" /><rect x="160" y="0" width="5" height="18" /><rect x="169" y="0" width="2" height="18" /><rect x="174" y="0" width="6" height="18" /><rect x="184" y="0" width="3" height="18" />
+                  </g>
+                  <g transform="translate(74 -36)" fill="#1b0a23" opacity=".85">
+                    <path d="M0 -12 l3.6 7.4 8.2 1.2 -6 5.8 1.4 8.2 -7.2 -3.8 -7.2 3.8 1.4 -8.2 -6 -5.8 8.2 -1.2 z" />
+                  </g>
+                </g>
+                <!-- 胶带 -->
+                <rect x="-30" y="-66" width="62" height="20" fill="#ffb547" opacity=".92" stroke="#1b0a23" stroke-width="2.5" transform="rotate(-3 0 -56)" />
+              </g>
+            </g>
+
+            <!-- 粉色贴纸 -->
+            <g class="hero-art__badge">
+              <g transform="translate(112 92) rotate(-8)">
+                <rect x="-86" y="-28" width="176" height="56" rx="13" fill="#000" opacity=".45" transform="translate(6 8)" />
+                <rect x="-86" y="-28" width="176" height="56" rx="13" fill="#ff5c8a" stroke="#1b0a23" stroke-width="5" />
+                <rect x="-78" y="-20" width="160" height="40" rx="9" fill="none" stroke="#fff4e6" stroke-width="2" stroke-dasharray="6 5" opacity=".75" />
+                <text x="0" y="8" text-anchor="middle" font-family="'Microsoft YaHei UI', 'Microsoft YaHei', sans-serif" font-weight="900" font-size="24" fill="#1b0a23" letter-spacing="2">谢绝第三人</text>
+                <path d="M 74 -40 l 6 13 13 6 -13 6 -6 13 -6 -13 -13 -6 13 -6 z" fill="#d7ff4f" stroke="#1b0a23" stroke-width="3" />
+              </g>
+            </g>
+
+            <!-- 霓虹灯牌 -->
+            <g class="hero-art__sign">
+              <g transform="translate(506 112) rotate(7)">
+                <path d="M -46 -46 V -78 M 46 -46 V -78" stroke="#fff4e6" stroke-width="3" opacity=".55" />
+                <rect x="-90" y="-50" width="180" height="88" rx="14" fill="#0b0614" stroke="#ffb547" stroke-width="4" filter="url(#ha-glow-soft)" />
+                <rect x="-82" y="-42" width="164" height="72" rx="9" fill="none" stroke="#ffb547" stroke-width="1.6" stroke-dasharray="5 5" opacity=".6" />
+                <text x="0" y="-9" text-anchor="middle" font-family="Bahnschrift, 'Arial Narrow', 'Arial Black', sans-serif" font-weight="900" font-size="27" fill="#ffb547" letter-spacing="2.6" filter="url(#ha-glow-soft)">OPEN LATE</text>
+                <text x="0" y="17" text-anchor="middle" font-family="'Microsoft YaHei UI', 'Microsoft YaHei', sans-serif" font-weight="800" font-size="15" fill="#fff4e6" letter-spacing="5">营业到天亮</text>
+                <circle cx="-90" cy="-50" r="5" fill="#d7ff4f" /><circle cx="90" cy="38" r="5" fill="#3ee6ff" />
+              </g>
+            </g>
+
+            <!-- 小星火与灯泡串 -->
+            <g class="hero-art__spark" transform="translate(552 420)">
+              <path d="M0 -20 L5.5 -5.5 L20 0 L5.5 5.5 L0 20 L-5.5 5.5 L-20 0 L-5.5 -5.5 Z" fill="#fff4e6" />
+            </g>
+            <g class="hero-art__spark hero-art__spark--late" transform="translate(58 396)">
+              <path d="M0 -14 L4 -4 L14 0 L4 4 L0 14 L-4 4 L-14 0 L-4 -4 Z" fill="#d7ff4f" />
+            </g>
+            <g class="hero-art__spark hero-art__spark--late2" transform="translate(70 236)">
+              <path d="M0 -10 L3 -3 L10 0 L3 3 L0 10 L-3 3 L-10 0 L-3 -3 Z" fill="#3ee6ff" />
+            </g>
+            <g fill="#fff4e6" opacity=".8">
+              <circle cx="484" cy="212" r="3.5" /><circle cx="560" cy="300" r="3" /><circle cx="94" cy="330" r="3" /><circle cx="250" cy="76" r="3.5" /><circle cx="460" cy="574" r="3" /><circle cx="62" cy="570" r="2.8" /><circle cx="586" cy="540" r="2.6" />
+            </g>
+            <!-- 灯泡串 -->
+            <use href="#ha-arc-bulbs" stroke="#ffb547" stroke-width="2.5" opacity=".45" />
+            <text font-family="Bahnschrift, 'Arial Narrow', sans-serif" font-size="16" fill="#ffb547" opacity=".9" letter-spacing="2">
+              <textPath href="#ha-arc-bulbs" startOffset="8%">✦ ✦ ✦ ✦ ✦ ✦ ✦ ✦ ✦ ✦ ✦ ✦ ✦ ✦ ✦ ✦ ✦ ✦ ✦ ✦ ✦ ✦ ✦ ✦ ✦ ✦ ✦ ✦</textPath>
+            </text>
+          </svg>
+        </div>
+      </section>
+
+      <!-- 跑马灯 -->
+      <div class="ribbon" aria-hidden="true">
+        <div class="ribbon__track">
+          <div class="ribbon__group">
+            <span>OPEN ONLY FOR TWO</span><b>✦</b><span>今晚只为你俩营业</span><b>✦</b><span>两台设备 · 一条街</span><b>✦</b><span>4 位暗号 · 扫码入座</span><b>✦</b><span>十四台机台 · 长短线分区</span><b>✦</b><span>长线可存档</span><b>✦</b><span>深水夜街 · SEASON 2</span><b>✦</b><span>谢绝第三人</span><b>✦</b><span>新机台 12–14 开张</span><b>✦</b><span>输了洗碗 · 赢了选歌</span><b>✦</b>
+          </div>
+          <div class="ribbon__group">
+            <span>OPEN ONLY FOR TWO</span><b>✦</b><span>今晚只为你俩营业</span><b>✦</b><span>两台设备 · 一条街</span><b>✦</b><span>4 位暗号 · 扫码入座</span><b>✦</b><span>十四台机台 · 长短线分区</span><b>✦</b><span>长线可存档</span><b>✦</b><span>深水夜街 · SEASON 2</span><b>✦</b><span>谢绝第三人</span><b>✦</b><span>新机台 12–14 开张</span><b>✦</b><span>输了洗碗 · 赢了选歌</span><b>✦</b>
+          </div>
+        </div>
+      </div>
+
+      <!-- 冒险剧场：3D 双人冒险（独立入口，不占 14 款 2D 机台目录） -->
+      <section class="adv-promo" id="adventure" aria-labelledby="adv-promo-title">
+        <a class="adv-promo__link" href="/adventure/" aria-label="进入 3D 双人冒险「万物皆可借」">
+          <div class="adv-promo__art">
+            <img src="/adventure/art/cover.svg" alt="小取和小予站在打烊后的借物铺里" width="1280" height="800" loading="lazy" decoding="async" />
+          </div>
+          <div class="adv-promo__body">
+            <p class="adv-promo__kicker"><b>NEW</b> 3D 双人冒险 · 冒险剧场 <span>ADVENTURE THEATER</span></p>
+            <h2 id="adv-promo-title">万物皆可借 <em>BORROWED WONDERS</em></h2>
+            <p class="adv-promo__tag">今晚，借一点星光。</p>
+            <p class="adv-promo__desc">小取负责「借」，小予负责「予」。一个人从气球、弹簧、冰棒、磁石上借来四种物性，另一个人把物性赋予云桥、弹跳板、冰桥和星灯——穿过打烊的借物铺、浮空夜市和星光钟楼，把星光还给圆滚滚的吸吸。</p>
+            <ul class="adv-promo__facts">
+              <li>3 幕 · 约 15–20 分钟</li>
+              <li>本地双手柄分屏 / 局域网各看各的镜头</li>
+              <li>PS4 · PS5 手柄优先</li>
+              <li>接上手柄按 OPTIONS 直达</li>
+              <li>3D 卡通 · 可互相整蛊</li>
+            </ul>
+            <span class="adv-promo__cta">进入冒险剧场 →</span>
+          </div>
+        </a>
+      </section>
+
+      <!-- 长短线机台 -->
+      <section class="machines" id="machines" aria-labelledby="machines-title">
+        <header class="section-head">
+          <div class="section-head__main">
+            <p class="kicker"><span>FOURTEEN MACHINES</span><i aria-hidden="true"></i> 今晚的机台 <b class="kicker__season">SEASON 2 · 深水夜街</b></p>
+            <h2 class="section-title" id="machines-title">长线慢慢玩，<em>短线马上开打。</em></h2>
+          </div>
+          <div class="section-head__side">
+            <p>开房后由房主选台，两个人同时按「准备」就开打。<br />长线区 3 款可存档冒险，短线区 11 款即开即玩。</p>
+            <span class="head-stamp">点开任意海报，先看规则 <i aria-hidden="true">→</i></span>
+          </div>
+        </header>
+
+        <nav class="zone-jump" aria-label="机台分区">
+          <a href="#zone-long"><i>05–07</i><b>长线区</b><span>慢慢玩 · 本地自动存档 · 3 个存档位</span><em>3 款</em></a>
+          <a href="#zone-short"><i>01–04 · 08–14</i><b>短线区</b><span>马上开打 · 即开即玩 · 不用存档</span><em>11 款</em></a>
+        </nav>
+        <div id="home-zones" class="home-zones">
+          <noscript>长线区 3 款、短线区 11 款机台需要启用 JavaScript 后查看。</noscript>
+        </div>
+      </section>
+
+      <!-- 怎么开打 -->
+      <section class="how" id="how" aria-labelledby="how-title">
+        <header class="section-head section-head--how">
+          <div class="section-head__main">
+            <p class="kicker"><span>HOW IT WORKS</span><i aria-hidden="true"></i> 三步开打</p>
+            <h2 class="section-title" id="how-title">像走进街机厅一样<span class="nowrap">简单</span>，<em>只是只招待你俩。</em></h2>
+          </div>
+          <div class="section-head__side">
+            <p>不用注册、不用下载、不用投币。<br />一台电脑开房，另一台电脑或手机输入暗号入座。</p>
+          </div>
+        </header>
+
+        <ol class="steps" role="list">
+          <li class="step" style="--accent:#ff5c8a">
+            <span class="step__no">01</span>
+            <div class="step__body">
+              <span class="step__tag">HOST <i>·</i> 包场</span>
+              <h3 class="step__title">报上名号，<em>包场开玩</em></h3>
+              <p>点下「包场开玩」，4 位暗号和邀请二维码立刻出现在大厅。今晚你就是房主，也是 P1。</p>
+              <span class="step__foot">ROOM FOR TWO <i>✦</i> 只开一间</span>
+            </div>
+          </li>
+          <li class="step" style="--accent:#3ee6ff">
+            <span class="step__no">02</span>
+            <div class="step__body">
+              <span class="step__tag">GUEST <i>·</i> 入座</span>
+              <h3 class="step__title">同一个 Wi-Fi，<em>分开坐好</em></h3>
+              <p>TA 连上同一个 Wi-Fi，打开链接、扫码或输入 4 位暗号，就能坐进 P2 的位子。两台设备，一人一边。</p>
+              <span class="step__foot">TWO SCREENS <i>✦</i> 一人一屏</span>
+            </div>
+          </li>
+          <li class="step" style="--accent:#d7ff4f">
+            <span class="step__no">03</span>
+            <div class="step__body">
+              <span class="step__tag">PLAY <i>·</i> 开打</span>
+              <h3 class="step__title">选台、准备、<em>开战</em></h3>
+              <p>房主翻牌选台，两人都按「准备」，「开战」键才会亮。打完可以再来一局，或者换台机继续。</p>
+              <span class="step__foot">READY? <i>✦</i> GO!</span>
+            </div>
+          </li>
+        </ol>
+      </section>
+
+      <!-- 页脚 -->
+      <footer class="site-foot">
+        <div class="site-foot__marquee" aria-hidden="true">
+          <div class="site-foot__track">
+            <span>OPEN ONLY FOR TWO</span><b>✦</b><span>今晚只为你俩营业</span><b>✦</b><span>十四台机台 · 长短线分区</span><b>✦</b><span>深水夜街 · SEASON 2</span><b>✦</b><span>OPEN ONLY FOR TWO</span><b>✦</b><span>今晚只为你俩营业</span><b>✦</b><span>十四台机台 · 长短线分区</span><b>✦</b><span>深水夜街 · SEASON 2</span><b>✦</b>
+          </div>
+        </div>
+        <div class="site-foot__main">
+          <div class="site-foot__brand">
+            <span class="brand brand--foot">
+              <span class="brand__coin" aria-hidden="true">
+                <svg viewBox="0 0 64 64" focusable="false">
+                  <circle cx="32" cy="32" r="30" fill="#0c0718" stroke="#ffb547" stroke-width="2" stroke-dasharray="2 5" />
+                  <circle cx="32" cy="32" r="24" fill="#ff5c8a" stroke="#fff4e6" stroke-width="2.5" />
+                  <text x="32" y="41" text-anchor="middle" font-family="Bahnschrift, 'Arial Narrow', 'Arial Black', sans-serif" font-weight="900" font-size="25" fill="#fff4e6" stroke="#1a0b2c" stroke-width="1.2" paint-order="stroke">2P</text>
+                </svg>
+              </span>
+              <span class="brand__type">
+                <strong class="brand__cn">双人电玩街</strong>
+                <span class="brand__en">DUO ARCADE</span>
+              </span>
+            </span>
+            <p class="site-foot__slogan">今晚，只为你俩营业。</p>
+            <p class="site-foot__fine">不卖币，只卖今晚。十四台机台，一间只开给两个人的街机厅。</p>
+          </div>
+          <div class="site-foot__cols">
+            <div class="site-foot__col">
+              <strong>同一个 Wi-Fi</strong>
+              <p>两台设备连同一个 Wi-Fi；电脑开房后，把大厅里给出的局域网地址交给手机即可。</p>
+            </div>
+            <div class="site-foot__col">
+              <strong>只招待两位</strong>
+              <p>房间只有两个座位；有人掉线会保留 10 秒，刷新页面能自动回到位子上。</p>
+            </div>
+            <div class="site-foot__col">
+              <strong>没有第三人</strong>
+              <p>4 位暗号只在今晚、只在这间房有效。谢绝围观，谢绝第三者，谢绝抢跑。</p>
+            </div>
+          </div>
+        </div>
+        <div class="site-foot__base">
+          <span>© 2026 双人电玩街 · DUO ARCADE</span>
+          <span class="site-foot__base-mid">两台设备 <i>·</i> 一条街 <i>·</i> 十四种玩法</span>
+          <span>OPEN ONLY FOR TWO</span>
+        </div>
+      </footer>
+    </main>
+
+    <!-- ============================================================
+         大厅
+    ============================================================= -->
+    <section id="screen-lobby" class="screen screen--lobby" hidden aria-label="房间大厅">
+      <div class="lobby">
+        <header class="lobby-head">
+          <div class="lobby-head__main">
+            <p class="kicker"><span class="live-pill live-pill--sm"><i class="live-dot"></i> 营业中</span><i class="kicker__sep" aria-hidden="true"></i><span>TONIGHT'S PRIVATE ROOM</span></p>
+            <h1 class="lobby-title">你俩的包场，<em>已就位。</em></h1>
+          </div>
+          <p class="lobby-head__note">把暗号念给 TA，或者亮出二维码。<br />两台设备连在同一个 Wi-Fi，就能坐进同一条街。</p>
+        </header>
+
+        <div class="lobby-top">
+          <!-- 房间码大屏 -->
+          <section class="room-ticket" aria-labelledby="room-code-label">
+            <div class="room-ticket__inner">
+              <div class="room-ticket__head">
+                <span class="room-ticket__label" id="room-code-label"><i class="dot dot--pink"></i> 今晚暗号 <em>ROOM CODE</em></span>
+                <span class="room-ticket__stamp"><i aria-hidden="true">★</i> 只招待两位 <em>ONLY 2</em></span>
+              </div>
+
+              <div class="room-code-row">
+                <span class="room-code" id="room-code" aria-label="房间码" translate="no">K7X2</span>
+                <button class="copy-code" type="button" data-action="copy-code">
+                  <span class="copy-code__ico" aria-hidden="true">⧉</span>
+                  <span>复制暗号</span>
+                </button>
+              </div>
+              <p class="room-ticket__say"><span class="room-ticket__say-ico" aria-hidden="true">☏</span> 念给 TA 听也行：<b>「暗号四位，街机厅见。」</b></p>
+
+              <div class="invite-row">
+                <div class="invite-link">
+                  <span class="invite-link__label">邀请链接 <em>INVITE LINK</em></span>
+                  <span class="invite-link__url" id="invite-url" translate="no">—</span>
+                </div>
+                <div class="invite-row__btns">
+                  <button class="chip-btn" type="button" data-action="copy-invite"><span class="chip-btn__ico" aria-hidden="true">⧉</span> 复制链接</button>
+                  <button class="chip-btn chip-btn--qr" type="button" data-action="toggle-qr" aria-expanded="false" aria-controls="qr-panel"><span class="chip-btn__ico" aria-hidden="true">▦</span> <span class="chip-btn__txt">亮出二维码</span></button>
+                </div>
+              </div>
+              <span class="copy-hint" id="copy-hint" role="status" aria-live="polite"></span>
+            </div>
+
+            <!-- 二维码（默认 hidden，由 App 切换） -->
+            <div class="qr-panel" id="qr-panel" hidden>
+              <div class="qr-paper">
+                <span class="qr-paper__tape" aria-hidden="true"></span>
+                <img id="qr-image" alt="房间邀请二维码" width="220" height="220" decoding="async" />
+                <span class="qr-paper__cap">扫码入座 <i>·</i> SCAN TO JOIN</span>
+              </div>
+              <div class="qr-panel__side">
+                <span class="qr-panel__kicker">TICKET FOR TWO</span>
+                <h2 class="qr-panel__title">让 TA <em>扫一扫</em></h2>
+                <p>手机和这台设备连同一个 Wi-Fi，用相机扫码就直接坐进 P2 的位子。</p>
+                <p class="qr-panel__lan"><span class="dot dot--lime"></span> 局域网地址：<b id="lan-url" translate="no">—</b></p>
+                <p class="qr-panel__fine">扫不开？确认两台设备在同一个 Wi-Fi，或直接输入上方 4 位暗号。</p>
+                <button class="chip-btn" type="button" data-action="toggle-qr"><span class="chip-btn__ico" aria-hidden="true">▤</span> 收起二维码</button>
+              </div>
+            </div>
+            <span class="room-ticket__perf room-ticket__perf--l" aria-hidden="true"></span>
+            <span class="room-ticket__perf room-ticket__perf--r" aria-hidden="true"></span>
+          </section>
+
+          <!-- 两个座位 -->
+          <div class="seats" aria-label="两个座位">
+            <article class="seat seat--p1" id="seat-0">
+              <span class="seat__glow" aria-hidden="true"></span>
+              <div class="seat__badge">
+                <span class="seat__avatar" data-seat-avatar translate="no">1</span>
+                <span class="seat__slot">P1</span>
+              </div>
+              <div class="seat__main">
+                <div class="seat__top">
+                  <span class="seat__role">PLAYER 1 <i>·</i> 左 / 粉</span>
+                  <span class="seat__status" data-seat-status>等待加入</span>
+                </div>
+                <strong class="seat__name" data-seat-name translate="no">等待加入</strong>
+                <span class="seat__meta">HOST <i>·</i> 选台 / 准备 / 开战</span>
+              </div>
+              <span class="seat__tag" aria-hidden="true">你 <em>YOU</em></span>
+              <span class="seat__ready-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12.5l5.2 5.2L20 6.4" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" /></svg></span>
+              <span class="seat__decor" aria-hidden="true"></span>
+            </article>
+
+            <article class="seat seat--p2" id="seat-1">
+              <span class="seat__glow" aria-hidden="true"></span>
+              <div class="seat__badge">
+                <span class="seat__avatar" data-seat-avatar translate="no">2</span>
+                <span class="seat__slot">P2</span>
+              </div>
+              <div class="seat__main">
+                <div class="seat__top">
+                  <span class="seat__role">PLAYER 2 <i>·</i> 右 / 青</span>
+                  <span class="seat__status" data-seat-status>等待加入</span>
+                </div>
+                <strong class="seat__name" data-seat-name translate="no">等待加入</strong>
+                <span class="seat__meta">GUEST <i>·</i> 入座 / 准备 / 开战</span>
+              </div>
+              <span class="seat__tag" aria-hidden="true">你 <em>YOU</em></span>
+              <span class="seat__ready-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12.5l5.2 5.2L20 6.4" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" /></svg></span>
+              <span class="seat__decor" aria-hidden="true"></span>
+            </article>
+          </div>
+        </div>
+
+        <!-- 选台 -->
+        <section class="pick" aria-labelledby="pick-title">
+          <header class="pick__head">
+            <div>
+              <p class="kicker"><span>PICK A MACHINE</span><i aria-hidden="true"></i> 选台</p>
+              <h2 class="pick__title" id="pick-title">今晚翻哪台的牌？</h2>
+            </div>
+            <p class="pick__note" id="lobby-hint">先选一台机台；两个人按准备，就能开打。长线区会接着上次的本地存档。</p>
+          </header>
+
+          <div class="zone-tabs" id="lobby-zone-tabs" role="tablist" aria-label="机台分区"></div>
+          <div id="lobby-games" class="lobby-groups" role="group" aria-label="选择机台"></div>
+        </section>
+
+        <!-- 操作台 -->
+        <section class="control-deck" aria-label="准备与开战">
+          <div class="control-deck__now">
+            <span class="control-deck__kicker">NOW LOADING <i aria-hidden="true">·</i> 当前机台</span>
+            <strong class="control-deck__name" id="lobby-game-name">霓虹冰球</strong>
+            <span class="control-deck__tagline" id="lobby-game-tagline">会拐弯的冰球，会记仇的球门。</span>
+          </div>
+          <div class="control-deck__actions">
+            <button class="btn btn--ghost btn--leave" type="button" id="leave-btn" data-action="leave-room">离开</button>
+            <button class="btn btn--ready" type="button" id="ready-btn" data-action="ready" aria-pressed="false">准备</button>
+            <button class="btn btn--start" type="button" id="start-btn" data-action="start" disabled>开战</button>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         对局
+    ============================================================= -->
+    <section id="screen-game" class="screen screen--game" hidden aria-label="对局">
+      <header id="game-bar" class="game-bar">
+        <div class="game-bar__left">
+          <span class="game-bar__brand" aria-hidden="true"><i class="game-bar__coin">2P</i><span>双人电玩街</span></span>
+          <span class="game-bar__divider" aria-hidden="true"></span>
+          <strong class="game-bar__title" id="game-bar-title">霓虹冰球</strong>
+          <span class="game-bar__code">暗号 <b id="game-code" translate="no">K7X2</b></span>
+        </div>
+        <div class="game-bar__right">
+          <button class="bar-btn" type="button" data-action="show-rules"><span class="bar-btn__ico" aria-hidden="true">?</span> 规则</button>
+          <button class="bar-btn bar-btn--leave" type="button" id="leave-game-btn" data-action="leave-room">离开</button>
+        </div>
+      </header>
+
+      <!-- 游戏渲染器独占舞台 -->
+      <div id="stage" class="stage"></div>
+
+      <!-- 预卷 / VS 层：绝对定位盖住游戏区，期间 #stage 保持布局 -->
+      <div id="prelude" class="prelude" hidden>
+        <div class="prelude__bg" aria-hidden="true">
+          <span class="prelude__half prelude__half--p1"></span>
+          <span class="prelude__half prelude__half--p2"></span>
+          <span class="prelude__stripes"></span>
+          <span class="prelude__glow prelude__glow--p1"></span>
+          <span class="prelude__glow prelude__glow--p2"></span>
+        </div>
+        <div class="prelude__inner">
+          <p class="prelude__kicker" id="prelude-kicker"><i class="live-dot"></i> NEXT UP <span aria-hidden="true">·</span> 即将开战</p>
+          <h2 class="prelude__game">
+            <span id="prelude-game">霓虹冰球</span>
+            <em id="prelude-en">NEON RINK</em>
+          </h2>
+
+          <div class="prelude__versus">
+            <div class="prelude__player prelude__player--p1">
+              <span class="prelude__slot">P1</span>
+              <strong class="prelude__name" id="prelude-p1" translate="no">玩家一</strong>
+              <span class="prelude__side">PLAYER 1</span>
+            </div>
+            <div class="prelude__vs" id="prelude-vs" aria-hidden="true">
+              <span class="prelude__vs-star">★</span>
+              <span class="prelude__vs-text" id="prelude-vs-text">VS</span>
+            </div>
+            <div class="prelude__player prelude__player--p2">
+              <span class="prelude__slot">P2</span>
+              <strong class="prelude__name" id="prelude-p2" translate="no">玩家二</strong>
+              <span class="prelude__side">PLAYER 2</span>
+            </div>
+          </div>
+
+          <div class="prelude__count-wrap">
+            <span class="prelude__count-label" id="prelude-count-label">HANDS OFF <i>·</i> 手放好</span>
+            <span class="prelude__count" id="prelude-count" aria-live="assertive">3</span>
+          </div>
+          <p class="prelude__hint" id="prelude-hint">三、二、一 —— 别眨眼，也别抢跑。</p>
+        </div>
+      </div>
+
+      <!-- 结算层：覆盖舞台；App 在 canvas.result-confetti 上画彩带，结果卡在上层 -->
+      <div id="result-layer" class="result-layer" hidden>
+        <canvas class="result-confetti" aria-hidden="true"></canvas>
+        <div class="result-card" role="dialog" aria-modal="false" aria-labelledby="result-title">
+          <span class="result-card__tape" id="result-tape" aria-hidden="true">FINAL RESULT <i>·</i> 赛果</span>
+          <span class="result-card__corner result-card__corner--tl" aria-hidden="true"></span>
+          <span class="result-card__corner result-card__corner--tr" aria-hidden="true"></span>
+          <span class="result-card__corner result-card__corner--bl" aria-hidden="true"></span>
+          <span class="result-card__corner result-card__corner--br" aria-hidden="true"></span>
+
+          <div class="result-card__inner">
+            <p class="result-kicker" id="result-kicker">PLAYER 1 WINS</p>
+            <h2 class="result-title" id="result-title">玩家一 获胜</h2>
+            <p class="result-sub" id="result-sub">霓虹冰球 · 7 : 3</p>
+
+            <div class="result-stats" id="result-stats">
+              <div class="stat-row">
+                <div class="stat stat--p1">
+                  <span class="stat__label">玩家一 <em>P1</em></span>
+                  <strong class="stat__value">7</strong>
+                </div>
+                <span class="stat__colon" aria-hidden="true">:</span>
+                <div class="stat stat--p2">
+                  <span class="stat__label">玩家二 <em>P2</em></span>
+                  <strong class="stat__value">3</strong>
+                </div>
+              </div>
+              <div class="stat-notes">
+                <span class="stat-note"><i>✦</i> 进球 7</span>
+                <span class="stat-note"><i>✦</i> 最大连击 4</span>
+              </div>
+            </div>
+
+            <div class="result-actions">
+              <button class="btn btn--primary btn--rematch" type="button" id="result-rematch" data-action="rematch">再来一局 <span aria-hidden="true">↻</span></button>
+              <button class="btn btn--ghost" type="button" id="result-lobby" data-action="to-lobby">回到大厅</button>
+            </div>
+            <p class="result-hint" id="result-hint">再来一局要两个人都点头；想换台也可以回大厅。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Toast 容器（App 往里 append .toast） -->
+  <div id="toast" class="toast-stack" role="status" aria-live="polite" aria-atomic="false"></div>
+
+  <!-- 通用弹窗（规则 / 预览） -->
+  <div id="modal" class="modal" hidden>
+    <div class="modal__scrim" data-action="close-modal"></div>
+    <div class="modal-card" id="modal-card" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <span class="modal-card__bar" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span>
+      <button class="modal-close" type="button" id="modal-close" data-action="close-modal" aria-label="关闭弹窗">×</button>
+      <h2 class="modal-title" id="modal-title">霓虹冰球</h2>
+      <div class="modal-body" id="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- 必需脚本：socket.io → ambient → ui-shell（纯视觉增强）→ app 模块 -->
+  <script src="/socket.io/socket.io.js"></script>
+  <script type="module" src="/js/ambient.js"></script>
+  <script type="module" src="/js/ui-shell.js"></script>
+  <script type="module" src="/js/app.js"></script>
+  <script type="module" src="/js/adventure-entry-gamepad.js"></script>
+</body>
+</html>

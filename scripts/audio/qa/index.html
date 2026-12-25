@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>DUO ARCADE · audio QA</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%230b0718'/%3E%3Ccircle cx='8' cy='8' r='5' fill='%23ff5c8a'/%3E%3C/svg%3E" />
+  <style>
+    body { background: #0b0718; color: #fff4e6; font: 14px/1.5 "Microsoft YaHei UI", system-ui, sans-serif; padding: 24px; }
+    h1 { color: #ff5c8a; margin: 0 0 4px; }
+    p { color: #b9b1cc; margin: 0 0 16px; }
+    .row { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+    button { background: #1d1236; color: #fff4e6; border: 1px solid #48326f; border-radius: 8px; padding: 6px 10px; cursor: pointer; font: inherit; }
+    button:hover { border-color: #3ee6ff; }
+    button.hot { border-color: #ff5c8a; }
+    pre { background: #120b24; border: 1px solid #2c1d4d; border-radius: 10px; padding: 12px; max-height: 45vh; overflow: auto; white-space: pre-wrap; }
+    #state { color: #3ee6ff; white-space: pre-wrap; font-family: Consolas, monospace; margin-bottom: 12px; }
+  </style>
+</head>
+<body>
+  <h1>DUO ARCADE · audio.js QA</h1>
+  <p>本地合成音频引擎自测页（不属于产品页面）。点击任意处即可触发自动解锁；所有按钮都是真实用户手势。</p>
+  <div class="row">
+    <button id="btn-unlock" class="hot">audio.unlock()</button>
+    <button id="btn-mute">toggleMuted()</button>
+    <button id="btn-stop">stopMusic()</button>
+    <button id="btn-play-all">播放全部 SFX（0.5 gain）</button>
+  </div>
+  <div class="row" id="music-row"></div>
+  <div class="row" id="voice-row"></div>
+  <div class="row" id="sfx-row"></div>
+  <div id="state"></div>
+  <pre id="log"></pre>
+  <script type="module">
+    import audio from '/js/audio.js';
+
+    window.__audio = audio;
+    const logEl = document.getElementById('log');
+    const stateEl = document.getElementById('state');
+    const log = (...args) => {
+      const line = args.map((a) => (typeof a === 'string' ? a : JSON.stringify(a))).join(' ');
+      logEl.textContent = `[${(performance.now() / 1000).toFixed(2)}] ${line}\n` + logEl.textContent;
+    };
+    const refresh = () => {
+      stateEl.textContent = JSON.stringify({
+        ctx: audio.ctx ? audio.ctx.state : null,
+        ready: audio.ready,
+        muted: audio.isMuted(),
+        currentTrack: audio.currentTrack,
+        masterIn: !!audio.masterIn,
+        debug: audio._debug(),
+      }, null, 2);
+    };
+    setInterval(refresh, 250);
+
+    audio.__log = log;
+    window.addEventListener('duo:audio-muted', (e) => log('event duo:audio-muted', e.detail));
+    window.addEventListener('error', (e) => log('window error', String(e.message)));
+    window.addEventListener('unhandledrejection', (e) => log('unhandled rejection', String(e.reason)));
+
+    const sfxRow = document.getElementById('sfx-row');
+    for (const name of audio.presets) {
+      const b = document.createElement('button');
+      b.textContent = name;
+      b.dataset.sfx = name;
+      b.addEventListener('click', () => {
+        const ok = audio.sfx(name, { gain: 0.6 });
+        log('sfx', name, ok);
+        refresh();
+      });
+      sfxRow.appendChild(b);
+    }
+    const musicRow = document.getElementById('music-row');
+    for (const track of ['hub', 'rink', 'ink', 'duel', 'kitchen', 'tower', 'gambit']) {
+      const b = document.createElement('button');
+      b.textContent = 'music:' + track;
+      b.dataset.music = track;
+      b.addEventListener('click', () => {
+        audio.startMusic(track);
+        log('startMusic', track);
+        refresh();
+      });
+      musicRow.appendChild(b);
+    }
+    const voiceRow = document.getElementById('voice-row');
+    for (const name of ['welcome', 'ready', 'count3', 'count2', 'count1', 'go', 'victory', 'defeat', 'duel', 'ink']) {
+      const b = document.createElement('button');
+      b.textContent = 'say:' + name;
+      b.dataset.voice = name;
+      b.addEventListener('click', () => {
+        const ok = audio.say(name);
+        log('say', name, ok);
+      });
+      voiceRow.appendChild(b);
+    }
+    document.getElementById('btn-unlock').addEventListener('click', async () => {
+      const c = await audio.unlock();
+      log('unlock ->', c ? c.state : null);
+      refresh();
+    });
+    document.getElementById('btn-mute').addEventListener('click', () => {
+      const m = audio.toggleMuted();
+      log('toggleMuted ->', m);
+      refresh();
+    });
+    document.getElementById('btn-stop').addEventListener('click', () => {
+      audio.stopMusic();
+      log('stopMusic');
+      refresh();
+    });
+    document.getElementById('btn-play-all').addEventListener('click', () => {
+      audio.presets.forEach((name, i) => {
+        setTimeout(() => audio.sfx(name, { gain: 0.5 }), i * 130);
+      });
+      log('play all SFX scheduled');
+    });
+
+    // ---------- QA helpers (called from Playwright) ----------
+    function bufferStats(buf) {
+      const ch = buf.numberOfChannels;
+      const n = buf.length;
+      let peak = 0;
+      let sum2 = 0;
+      let clipped = 0;
+      let nan = 0;
+      let firstNonSilent = -1;
+      let lastAbove = -1;
+      const perCh = [];
+      for (let c = 0; c < ch; c++) {
+        const d = buf.getChannelData(c);
+        let p = 0;
+        let s2 = 0;
+        for (let i = 0; i < n; i++) {
+          const v = d[i];
+          if (!Number.isFinite(v)) { nan++; continue; }
+          const a = Math.abs(v);
+          if (a > p) p = a;
+          s2 += v * v;
+          if (a > peak) peak = a;
+          if (a >= 0.985) clipped++;
+          if (a > 1e-4) { if (firstNonSilent < 0) firstNonSilent = i; lastAbove = i; }
+        }
+        perCh.push({ peak: p, rms: Math.sqrt(s2 / Math.max(1, n)) });
+        sum2 += s2;
+      }
+      // RMS of first 700ms for a loudness feel
+      let s2head = 0;
+      let nHead = 0;
+      for (let c = 0; c < ch; c++) {
+        const d = buf.getChannelData(c);
+        const m = Math.min(n, Math.floor(buf.sampleRate * 0.7));
+        for (let i = 0; i < m; i++) { const v = d[i]; s2head += v * v; nHead++; }
+      }
+      const db = (x) => (x > 0 ? 20 * Math.log10(x) : -999);
+      return {
+        duration: +buf.duration.toFixed(3),
+        channels: ch,
+        sampleRate: buf.sampleRate,
+        peak: +peak.toFixed(4),
+        peakDb: +db(peak).toFixed(2),
+        rmsDb: +db(Math.sqrt(sum2 / Math.max(1, n * ch))).toFixed(2),
+        headRmsDb: +db(Math.sqrt(s2head / Math.max(1, nHead))).toFixed(2),
+        clipped,
+        nan,
+        startMs: firstNonSilent >= 0 ? +((firstNonSilent / buf.sampleRate) * 1000).toFixed(1) : null,
+        endMs: lastAbove >= 0 ? +(((lastAbove + 1) / buf.sampleRate) * 1000).toFixed(1) : null,
+        perCh,
+      };
+    }
+
+    window.qa = {
+      bufferStats,
+      async render(name, opts) {
+        const buf = await audio._renderOffline(name, opts || { seconds: 3 });
+        if (!buf) return { name, error: 'null buffer' };
+        return { name, opts: opts || {}, ...bufferStats(buf) };
+      },
+      async renderAll(optsMap) {
+        const out = [];
+        for (const name of audio.presets) {
+          const o = Object.assign({ seconds: 3.2 }, (optsMap && optsMap[name]) || {});
+          try {
+            out.push(await this.render(name, o));
+          } catch (e) {
+            out.push({ name, error: String(e && e.stack || e) });
+          }
+        }
+        return out;
+      },
+      async renderEdgeCases() {
+        const out = [];
+        for (const name of ['hit', 'goal', 'ui-click', 'ui-hover', 'shoot', 'gunshot']) {
+          out.push(await this.render(name, { seconds: 2.5, gain: 2, rate: 0.5, pan: -1 }));
+          out.push(await this.render(name, { seconds: 2.5, gain: 0.2, rate: 2, pan: 1, delay: 0.3 }));
+        }
+        return out;
+      },
+      async renderWavB64(name, opts) {
+        const buf = await audio._renderOffline(name, opts || { seconds: 2.6, sampleRate: 32000 });
+        if (!buf) return null;
+        const ch = buf.numberOfChannels;
+        const n = buf.length;
+        const bytes = 44 + n * ch * 2;
+        const dv = new DataView(new ArrayBuffer(bytes));
+        const wstr = (o, s) => { for (let i = 0; i < s.length; i++) dv.setUint8(o + i, s.charCodeAt(i)); };
+        wstr(0, 'RIFF'); dv.setUint32(4, bytes - 8, true); wstr(8, 'WAVE'); wstr(12, 'fmt ');
+        dv.setUint32(16, 16, true); dv.setUint16(20, 1, true); dv.setUint16(22, ch, true);
+        dv.setUint32(24, buf.sampleRate, true); dv.setUint32(28, buf.sampleRate * ch * 2, true);
+        dv.setUint16(32, ch * 2, true); dv.setUint16(34, 16, true); wstr(36, 'data'); dv.setUint32(40, n * ch * 2, true);
+        let o = 44;
+        const chans = [];
+        for (let c = 0; c < ch; c++) chans.push(buf.getChannelData(c));
+        for (let i = 0; i < n; i++) {
+          for (let c = 0; c < ch; c++) {
+            const v = Math.max(-1, Math.min(1, chans[c][i]));
+            dv.setInt16(o, Math.round(v * 32767), true);
+            o += 2;
+          }
+        }
+        const u8 = new Uint8Array(dv.buffer);
+        let bin = '';
+        const step = 0x8000;
+        for (let i = 0; i < u8.length; i += step) bin += String.fromCharCode.apply(null, u8.subarray(i, i + step));
+        return btoa(bin);
+      },
+      async decodeVoice(name) {
+        try {
+          const res = await fetch('/audio/voices/' + name + '.mp3');
+          if (!res.ok) return { name, error: 'HTTP ' + res.status };
+          const ab = await res.arrayBuffer();
+          const buf = await audio.ctx.decodeAudioData(ab);
+          return { name, ...bufferStats(buf) };
+        } catch (e) {
+          return { name, error: String(e && e.message || e) };
+        }
+      },
+      async voiceStats(names) {
+        const out = [];
+        for (const n of names) out.push(await this.decodeVoice(n));
+        return out;
+      },
+    };
+    refresh();
+    log('qa page ready; presets=' + audio.presets.length);
+  </script>
+</body>
+</html>

@@ -1,0 +1,460 @@
+{
+  "url": "http://127.0.0.1:3889/",
+  "at": "2026-12-24T18:39:13.647Z",
+  "checks": [
+    {
+      "name": "home: audio locked before gesture",
+      "pass": true,
+      "detail": {
+        "ctxState": null,
+        "channels": 0
+      }
+    },
+    {
+      "name": "home: ctx running after first click",
+      "pass": true,
+      "detail": "running"
+    },
+    {
+      "name": "home: hub music playing",
+      "pass": true,
+      "detail": {
+        "current": "hub",
+        "wanted": "hub"
+      }
+    },
+    {
+      "name": "home: exactly one music channel",
+      "pass": true,
+      "detail": [
+        {
+          "track": "hub",
+          "stopping": false,
+          "level": 0.92
+        }
+      ]
+    },
+    {
+      "name": "home: hub buffer decoded",
+      "pass": true,
+      "detail": [
+        {
+          "track": "hub",
+          "duration": 20,
+          "channels": 2,
+          "sampleRate": 48000
+        },
+        {
+          "track": "rink",
+          "duration": 15,
+          "channels": 2,
+          "sampleRate": 48000
+        },
+        {
+          "track": "ink",
+          "duration": 17.28,
+          "channels": 2,
+          "sampleRate": 48000
+        },
+        {
+          "track": "duel",
+          "duration": 19.2,
+          "channels": 2,
+          "sampleRate": 48000
+        }
+      ]
+    },
+    {
+      "name": "mute button: audio.isMuted() true",
+      "pass": true,
+      "detail": true
+    },
+    {
+      "name": "mute button: persisted to localStorage",
+      "pass": true,
+      "detail": "1"
+    },
+    {
+      "name": "mute button: App UI reflects muted",
+      "pass": true,
+      "detail": {
+        "pressed": "true",
+        "cls": "is-muted"
+      }
+    },
+    {
+      "name": "mute button: music channels stopped",
+      "pass": true,
+      "detail": 0
+    },
+    {
+      "name": "mute button: master gain ~0",
+      "pass": true,
+      "detail": 0
+    },
+    {
+      "name": "unmute button: audio unmuted & persisted",
+      "pass": true,
+      "detail": {
+        "muted": false,
+        "ls": "0"
+      }
+    },
+    {
+      "name": "unmute button: hub resumes automatically",
+      "pass": true,
+      "detail": {
+        "current": "hub",
+        "channels": 1
+      }
+    },
+    {
+      "name": "unmute button: App UI cleared",
+      "pass": true,
+      "detail": {
+        "pressed": "false",
+        "cls": ""
+      }
+    },
+    {
+      "name": "reload: muted preference restored from localStorage",
+      "pass": true,
+      "detail": {
+        "muted": true,
+        "ls": "1"
+      }
+    },
+    {
+      "name": "reload: mute button shows muted",
+      "pass": true,
+      "detail": {
+        "pressed": "true",
+        "cls": "is-muted"
+      }
+    },
+    {
+      "name": "reload muted: ctx still unlocks on gesture",
+      "pass": true,
+      "detail": "running"
+    },
+    {
+      "name": "reload muted: no music channels while muted",
+      "pass": true,
+      "detail": 0
+    },
+    {
+      "name": "reload: unmute -> hub starts",
+      "pass": true,
+      "detail": {
+        "current": "hub",
+        "wanted": "hub",
+        "channels": 1
+      }
+    },
+    {
+      "name": "no page errors",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "no audio-related console errors",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "no [audio] warnings",
+      "pass": true,
+      "detail": []
+    }
+  ],
+  "consoleErrors": [
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "Failed to load resource: the server responded with a status of 404 (Not Found)"
+  ],
+  "pageErrors": [],
+  "consoleAudio": [],
+  "initial": {
+    "ctxState": null,
+    "muted": false,
+    "currentTrack": null,
+    "debug": {
+      "muted": false,
+      "ctxState": null,
+      "unlocked": false,
+      "hidden": false,
+      "wantedTrack": null,
+      "current": null,
+      "channels": 0,
+      "channelInfo": [],
+      "buffers": [],
+      "masterGain": null,
+      "masterIn": false,
+      "preloadStarted": false,
+      "voices": []
+    },
+    "muteBtn": {
+      "pressed": "false",
+      "cls": ""
+    },
+    "ls": null
+  },
+  "afterGesture": {
+    "ctxState": "running",
+    "muted": false,
+    "currentTrack": "hub",
+    "debug": {
+      "muted": false,
+      "ctxState": "running",
+      "unlocked": true,
+      "hidden": false,
+      "wantedTrack": "hub",
+      "current": "hub",
+      "channels": 1,
+      "channelInfo": [
+        {
+          "track": "hub",
+          "stopping": false,
+          "level": 0.92
+        }
+      ],
+      "buffers": [
+        {
+          "track": "hub",
+          "duration": 20,
+          "channels": 2,
+          "sampleRate": 48000
+        },
+        {
+          "track": "rink",
+          "duration": 15,
+          "channels": 2,
+          "sampleRate": 48000
+        },
+        {
+          "track": "ink",
+          "duration": 17.28,
+          "channels": 2,
+          "sampleRate": 48000
+        },
+        {
+          "track": "duel",
+          "duration": 19.2,
+          "channels": 2,
+          "sampleRate": 48000
+        }
+      ],
+      "masterGain": 0.8999999761581421,
+      "masterIn": true,
+      "preloadStarted": true,
+      "voices": []
+    },
+    "muteBtn": {
+      "pressed": "false",
+      "cls": ""
+    },
+    "ls": null
+  },
+  "afterMute": {
+    "ctxState": "running",
+    "muted": true,
+    "currentTrack": "hub",
+    "debug": {
+      "muted": true,
+      "ctxState": "running",
+      "unlocked": true,
+      "hidden": false,
+      "wantedTrack": "hub",
+      "current": null,
+      "channels": 0,
+      "channelInfo": [],
+      "buffers": [
+        {
+          "track": "hub",
+          "duration": 20,
+          "channels": 2,
+          "sampleRate": 48000
+        },
+        {
+          "track": "rink",
+          "duration": 15,
+          "channels": 2,
+          "sampleRate": 48000
+        },
+        {
+          "track": "ink",
+          "duration": 17.28,
+          "channels": 2,
+          "sampleRate": 48000
+        },
+        {
+          "track": "duel",
+          "duration": 19.2,
+          "channels": 2,
+          "sampleRate": 48000
+        }
+      ],
+      "masterGain": 0,
+      "masterIn": true,
+      "preloadStarted": true,
+      "voices": []
+    },
+    "muteBtn": {
+      "pressed": "true",
+      "cls": "is-muted"
+    },
+    "ls": "1"
+  },
+  "afterUnmute": {
+    "ctxState": "running",
+    "muted": false,
+    "currentTrack": "hub",
+    "debug": {
+      "muted": false,
+      "ctxState": "running",
+      "unlocked": true,
+      "hidden": false,
+      "wantedTrack": "hub",
+      "current": "hub",
+      "channels": 1,
+      "channelInfo": [
+        {
+          "track": "hub",
+          "stopping": false,
+          "level": 0.92
+        }
+      ],
+      "buffers": [
+        {
+          "track": "hub",
+          "duration": 20,
+          "channels": 2,
+          "sampleRate": 48000
+        },
+        {
+          "track": "rink",
+          "duration": 15,
+          "channels": 2,
+          "sampleRate": 48000
+        },
+        {
+          "track": "ink",
+          "duration": 17.28,
+          "channels": 2,
+          "sampleRate": 48000
+        },
+        {
+          "track": "duel",
+          "duration": 19.2,
+          "channels": 2,
+          "sampleRate": 48000
+        }
+      ],
+      "masterGain": 0.8999999761581421,
+      "masterIn": true,
+      "preloadStarted": true,
+      "voices": []
+    },
+    "muteBtn": {
+      "pressed": "false",
+      "cls": ""
+    },
+    "ls": "0"
+  },
+  "afterReloadMuted": {
+    "ctxState": null,
+    "muted": true,
+    "currentTrack": null,
+    "debug": {
+      "muted": true,
+      "ctxState": null,
+      "unlocked": false,
+      "hidden": false,
+      "wantedTrack": null,
+      "current": null,
+      "channels": 0,
+      "channelInfo": [],
+      "buffers": [],
+      "masterGain": null,
+      "masterIn": false,
+      "preloadStarted": false,
+      "voices": []
+    },
+    "muteBtn": {
+      "pressed": "true",
+      "cls": "is-muted"
+    },
+    "ls": "1"
+  },
+  "afterReloadGesture": {
+    "ctxState": "running",
+    "muted": true,
+    "currentTrack": "hub",
+    "debug": {
+      "muted": true,
+      "ctxState": "running",
+      "unlocked": true,
+      "hidden": false,
+      "wantedTrack": "hub",
+      "current": null,
+      "channels": 0,
+      "channelInfo": [],
+      "buffers": [],
+      "masterGain": 0,
+      "masterIn": true,
+      "preloadStarted": true,
+      "voices": []
+    },
+    "muteBtn": {
+      "pressed": "true",
+      "cls": "is-muted"
+    },
+    "ls": "1"
+  },
+  "afterReloadUnmute": {
+    "ctxState": "running",
+    "muted": false,
+    "currentTrack": "hub",
+    "debug": {
+      "muted": false,
+      "ctxState": "running",
+      "unlocked": true,
+      "hidden": false,
+      "wantedTrack": "hub",
+      "current": "hub",
+      "channels": 1,
+      "channelInfo": [
+        {
+          "track": "hub",
+          "stopping": false,
+          "level": 0.92
+        }
+      ],
+      "buffers": [
+        {
+          "track": "hub",
+          "duration": 20,
+          "channels": 2,
+          "sampleRate": 48000
+        }
+      ],
+      "masterGain": 0.8999999761581421,
+      "masterIn": true,
+      "preloadStarted": true,
+      "voices": []
+    },
+    "muteBtn": {
+      "pressed": "false",
+      "cls": ""
+    },
+    "ls": "0"
+  },
+  "otherConsoleErrors": [
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "Failed to load resource: the server responded with a status of 404 (Not Found)"
+  ],
+  "failures": 0
+}

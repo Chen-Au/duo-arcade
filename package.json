@@ -1,0 +1,22 @@
+{
+  "name": "duo-arcade",
+  "version": "1.0.0",
+  "private": true,
+  "description": "双人电玩街 DUO ARCADE — 局域网双人游戏合集：3 款可存档长线冒险 + 8 款短线对决，十一种只属于两个人的玩法",
+  "type": "module",
+  "scripts": {
+    "start": "node server/index.js",
+    "dev": "node --watch server/index.js",
+    "test": "node --test \"tests/*.test.js\"",
+    "test:e2e": "node scripts/e2e.mjs"
+  },
+  "dependencies": {
+    "express": "^4.21.2",
+    "qrcode": "^1.5.4",
+    "socket.io": "^4.8.4"
+  },
+  "devDependencies": {
+    "playwright-core": "^1.55.0",
+    "socket.io-client": "^4.8.4"
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "version": 2,
+  "gameId": "beat-duel",
+  "defaultSong": "heartbeat",
+  "pickMs": 5000,
+  "countdownMs": 2000,
+  "fever": {
+    "durationMs": 8000,
+    "mult": 1.5,
+    "maxGauge": 100
+  },
+  "songs": [
+    {
+      "id": "heartbeat",
+      "title": "Heartbeat Overdrive",
+      "titleZh": "心跳失速",
+      "difficulty": "标准",
+      "difficultyEn": "STANDARD",
+      "level": 4,
+      "bpm": 126,
+      "duration": 80.0,
+      "chart": "chart.json",
+      "audio": "song.wav",
+      "noteCount": 179,
+      "holdCount": 0,
+      "doubleCount": 16,
+      "tagline": "126 BPM · Synthwave",
+      "desc": "Am–F–C–G 的复古 synthwave：霓虹 pad、16 分琶音与一段会钻进脑子里的领奏。适合第一次踩准心跳的人。",
+      "mood": [
+        "synthwave",
+        "126 BPM",
+        "A 小调"
+      ],
+      "accent": "#ff5c8a",
+      "accent2": "#b07cff"
+    },
+    {
+      "id": "neon-pulse",
+      "title": "Neon Pulse",
+      "titleZh": "霓虹脉冲",
+      "difficulty": "进阶",
+      "difficultyEn": "EXPERT",
+      "level": 6,
+      "bpm": 152,
+      "duration": 72.6316,
+      "chart": "chart-neon-pulse.json",
+      "audio": "song-neon-pulse.wav",
+      "noteCount": 247,
+      "holdCount": 14,
+      "doubleCount": 30,
+      "tagline": "152 BPM · Drum & Bass / Hyperpop",
+      "desc": "152 BPM 碎拍 + supersaw 和弦 + 超流行 pluck 领奏。14 个长按音符与 30 组双押，按住那条发烫的琴弦，再把 FEVER 留到最终副歌。",
+      "mood": [
+        "drum & bass",
+        "152 BPM",
+        "D 小调",
+        "14 HOLD"
+      ],
+      "accent": "#3ee6ff",
+      "accent2": "#ff5ca8"
+    }
+  ]
+}

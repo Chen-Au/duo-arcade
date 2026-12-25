@@ -1,0 +1,629 @@
+/* 双人电玩街 · 长线游戏本地存档菜单（save-kit.js 专用） */
+
+.save-menu {
+  --save-accent: #ffcb6b;
+  --save-accent-2: #7c5cff;
+  position: absolute;
+  inset: 0;
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(12px, 2.8vw, 34px);
+  overflow: auto;
+  font-family: var(--font-cn, "Microsoft YaHei UI", "Microsoft YaHei", "PingFang SC", sans-serif);
+  color: var(--cream, #fff4e6);
+  -webkit-overflow-scrolling: touch;
+}
+
+.save-menu__scrim {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(900px 500px at 50% 10%, color-mix(in srgb, var(--save-accent) 18%, transparent), transparent 68%),
+    radial-gradient(720px 480px at 82% 88%, color-mix(in srgb, var(--save-accent-2) 22%, transparent), transparent 70%),
+    rgba(5, 3, 12, 0.86);
+  backdrop-filter: blur(7px) saturate(1.05);
+}
+
+.save-menu__card {
+  position: relative;
+  z-index: 1;
+  width: min(1040px, 100%);
+  margin: auto;
+  padding: clamp(20px, 3.2vw, 40px);
+  border-radius: 26px;
+  border: 2.5px solid rgba(255, 244, 230, 0.22);
+  background:
+    linear-gradient(145deg, rgba(34, 20, 64, 0.98) 0%, rgba(13, 8, 27, 0.985) 56%, rgba(19, 11, 39, 0.99) 100%);
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.62), 0 0 0 1px rgba(0, 0, 0, 0.45),
+    0 0 70px -22px color-mix(in srgb, var(--save-accent) 55%, transparent);
+  overflow: auto;
+  max-height: 100%;
+}
+
+.save-menu__card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: radial-gradient(rgba(255, 244, 230, 0.09) 1px, transparent 1px);
+  background-size: 7px 7px;
+  opacity: 0.28;
+  mix-blend-mode: screen;
+}
+
+.save-menu__card::after {
+  content: "";
+  position: absolute;
+  inset: 10px;
+  border: 1px dashed rgba(255, 244, 230, 0.15);
+  border-radius: 18px;
+  pointer-events: none;
+}
+
+.save-menu__top,
+.save-menu__title,
+.save-menu__tagline,
+.save-menu__intro,
+.save-menu__slots,
+.save-menu__foot {
+  position: relative;
+  z-index: 1;
+}
+
+.save-menu__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+
+.save-menu__kicker {
+  margin: 0;
+  font-family: var(--font-display, "Bahnschrift", "Arial Narrow", sans-serif);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.18em;
+  color: var(--save-accent);
+  text-transform: uppercase;
+}
+.save-menu__kicker i {
+  font-style: normal;
+  margin: 0 4px;
+  color: rgba(255, 244, 230, 0.4);
+}
+
+.save-menu__tech {
+  display: flex;
+  align-items: baseline;
+  gap: 7px;
+  margin: 0;
+  font-family: var(--font-display, "Bahnschrift", "Arial Narrow", sans-serif);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  color: rgba(255, 244, 230, 0.5);
+}
+.save-menu__tech b {
+  font-family: var(--font-cn, "Microsoft YaHei UI", sans-serif);
+  font-size: 14px;
+  letter-spacing: 0;
+  color: var(--cream, #fff4e6);
+}
+
+.save-menu__title {
+  margin: 0 0 7px;
+  font-family: var(--font-cn, "Microsoft YaHei UI", "Microsoft YaHei", sans-serif);
+  font-weight: 900;
+  line-height: 1.14;
+  font-size: clamp(26px, 3.2vw, 44px);
+  letter-spacing: -0.01em;
+}
+.save-menu__title em {
+  font-style: normal;
+  color: var(--save-accent);
+  text-shadow: 3px 3px 0 rgba(0, 0, 0, 0.35);
+}
+
+.save-menu__tagline {
+  margin: 0 0 8px;
+  font-size: 14px;
+  line-height: 1.6;
+  color: rgba(255, 244, 230, 0.78);
+}
+
+.save-menu__intro {
+  margin: 0 0 18px;
+  font-size: 12.5px;
+  line-height: 1.7;
+  color: rgba(255, 244, 230, 0.54);
+}
+
+/* ---------- 存档主人：双人昵称 + 玩家 ID ---------- */
+.save-menu__owners {
+  margin: 0 0 15px;
+  padding: 10px 12px;
+  border-radius: 14px;
+  border: 1px solid rgba(255, 244, 230, 0.13);
+  background:
+    linear-gradient(180deg, rgba(31, 18, 58, 0.72) 0%, rgba(12, 7, 24, 0.68) 100%);
+}
+.save-menu__owners-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 12px;
+  flex-wrap: wrap;
+  margin-bottom: 8px;
+}
+.save-menu__owners-kicker {
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  font-family: var(--font-cn, "Microsoft YaHei UI", sans-serif);
+  font-size: 11px;
+  line-height: 1.5;
+  color: rgba(255, 244, 230, 0.6);
+}
+.save-menu__owners-kicker span {
+  font-family: var(--font-display, "Bahnschrift", "Arial Narrow", sans-serif);
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  color: var(--save-accent);
+}
+.save-menu__owners-kicker i {
+  font-style: normal;
+  color: rgba(255, 244, 230, 0.28);
+}
+.save-menu__copy {
+  padding: 3px 9px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 244, 230, 0.16);
+  background: rgba(255, 244, 230, 0.045);
+  font-family: var(--font-cn, "Microsoft YaHei UI", sans-serif);
+  font-size: 10.5px;
+  font-weight: 700;
+  line-height: 1.4;
+  color: rgba(255, 244, 230, 0.7);
+  transition: color 0.18s, border-color 0.18s, background 0.18s;
+  -webkit-tap-highlight-color: transparent;
+}
+.save-menu__copy:hover,
+.save-menu__copy:focus-visible {
+  color: var(--cream, #fff4e6);
+  border-color: color-mix(in srgb, var(--save-accent) 65%, transparent);
+  background: color-mix(in srgb, var(--save-accent) 14%, transparent);
+}
+.save-menu__owners-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+.save-menu__owner {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  padding: 7px 9px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 244, 230, 0.1);
+  background: rgba(255, 244, 230, 0.035);
+}
+.save-menu__owner-slot {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 27px;
+  height: 27px;
+  padding: 0 5px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 92, 138, 0.52);
+  background: rgba(255, 92, 138, 0.12);
+  font-family: var(--font-display, "Bahnschrift", "Arial Narrow", sans-serif);
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 0.03em;
+  color: #ffb0c4;
+}
+.save-menu__owner:nth-child(2) .save-menu__owner-slot {
+  border-color: rgba(62, 230, 255, 0.5);
+  background: rgba(62, 230, 255, 0.1);
+  color: #9af3ff;
+}
+.save-menu__owner-main {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+}
+.save-menu__owner-main b {
+  font-family: var(--font-cn, "Microsoft YaHei UI", sans-serif);
+  font-size: 12.5px;
+  font-weight: 800;
+  line-height: 1.35;
+  color: var(--cream, #fff4e6);
+  overflow-wrap: anywhere;
+}
+.save-menu__owner-main code {
+  font-family: var(--font-mono, Consolas, "Cascadia Mono", monospace);
+  font-size: 9.5px;
+  line-height: 1.4;
+  letter-spacing: 0.01em;
+  color: rgba(255, 244, 230, 0.46);
+  word-break: break-all;
+  overflow-wrap: anywhere;
+  user-select: all;
+}
+.save-menu__owner-main code::selection {
+  background: color-mix(in srgb, var(--save-accent) 45%, transparent);
+}
+.save-menu__owners-note {
+  margin: 8px 0 0;
+  font-size: 10px;
+  line-height: 1.55;
+  color: rgba(255, 244, 230, 0.38);
+}
+.save-menu__owners-note i {
+  margin-right: 4px;
+  font-style: normal;
+  color: var(--save-accent);
+  opacity: 0.75;
+}
+
+.save-menu__slots {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.save-slot {
+  position: relative;
+  display: grid;
+  grid-template-columns: 74px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 14px;
+  min-height: 92px;
+  padding: 13px 15px;
+  border-radius: 17px;
+  border: 1.5px solid rgba(255, 244, 230, 0.14);
+  background:
+    linear-gradient(180deg, rgba(30, 17, 58, 0.9) 0%, rgba(11, 7, 22, 0.94) 100%);
+  transition: border-color 0.2s, transform 0.2s, box-shadow 0.2s;
+}
+.save-slot:hover {
+  border-color: color-mix(in srgb, var(--save-accent) 58%, transparent);
+  transform: translateY(-1px);
+}
+.save-slot.is-empty {
+  border-style: dashed;
+  background: rgba(14, 9, 28, 0.6);
+}
+.save-slot.is-active {
+  border-color: color-mix(in srgb, var(--save-accent) 72%, transparent);
+  box-shadow: 0 0 30px -12px color-mix(in srgb, var(--save-accent) 80%, transparent);
+}
+
+.save-slot__num {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1px;
+  min-height: 60px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 244, 230, 0.16);
+  background: rgba(255, 244, 230, 0.045);
+}
+.save-slot__num span {
+  font-family: var(--font-display, "Bahnschrift", "Arial Narrow", sans-serif);
+  font-size: 8.5px;
+  letter-spacing: 0.18em;
+  color: rgba(255, 244, 230, 0.44);
+}
+.save-slot__num b {
+  font-family: var(--font-display, "Bahnschrift", "Arial Narrow", sans-serif);
+  font-size: 27px;
+  line-height: 1;
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  color: var(--save-accent);
+}
+.save-slot.is-empty .save-slot__num b {
+  color: rgba(255, 244, 230, 0.35);
+}
+
+.save-slot__body {
+  min-width: 0;
+}
+.save-slot__title {
+  margin: 0 0 3px;
+  font-family: var(--font-cn, "Microsoft YaHei UI", sans-serif);
+  font-weight: 900;
+  font-size: clamp(17px, 1.9vw, 22px);
+  line-height: 1.25;
+  color: var(--cream, #fff4e6);
+  overflow-wrap: anywhere;
+}
+.save-slot.is-empty .save-slot__title {
+  color: rgba(255, 244, 230, 0.62);
+  font-weight: 800;
+}
+.save-slot__sub {
+  margin: 0 0 5px;
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: rgba(255, 244, 230, 0.62);
+  overflow-wrap: anywhere;
+}
+.save-slot__meta {
+  margin: 0;
+  font-family: var(--font-display, "Bahnschrift", "Arial Narrow", sans-serif);
+  font-size: 10.5px;
+  letter-spacing: 0.05em;
+  color: rgba(255, 244, 230, 0.38);
+}
+
+.save-slot__actions {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 7px;
+}
+.save-slot__sub-actions {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+}
+.save-slot__mini {
+  padding: 2px 1px;
+  font-size: 11px;
+  line-height: 1.4;
+  color: rgba(255, 244, 230, 0.44);
+  border-bottom: 1px dashed rgba(255, 244, 230, 0.2);
+  transition: color 0.18s, border-color 0.18s;
+}
+.save-slot__mini:hover,
+.save-slot__mini:focus-visible {
+  color: var(--cream, #fff4e6);
+  border-color: var(--cream, #fff4e6);
+}
+.save-slot__mini--danger:hover,
+.save-slot__mini--danger:focus-visible {
+  color: #ff8f9b;
+  border-color: #ff8f9b;
+}
+
+.save-slot__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 40px;
+  padding: 9px 16px;
+  border-radius: 11px;
+  border: 1.5px solid rgba(255, 244, 230, 0.24);
+  background: rgba(255, 244, 230, 0.06);
+  font-family: var(--font-cn, "Microsoft YaHei UI", sans-serif);
+  font-weight: 800;
+  font-size: 13px;
+  color: var(--cream, #fff4e6);
+  white-space: nowrap;
+  transition: transform 0.16s, background 0.16s, border-color 0.16s;
+  -webkit-tap-highlight-color: transparent;
+}
+.save-slot__btn:hover {
+  transform: translateY(-1px);
+  border-color: rgba(255, 244, 230, 0.48);
+}
+.save-slot__btn:active {
+  transform: translateY(0);
+}
+.save-slot__btn--primary {
+  border-color: color-mix(in srgb, var(--save-accent) 68%, #000);
+  background: linear-gradient(180deg, color-mix(in srgb, var(--save-accent) 95%, #fff) 0%, var(--save-accent) 100%);
+  color: #1b0a23;
+  box-shadow: 0 5px 0 color-mix(in srgb, var(--save-accent) 45%, #000), 0 12px 24px -12px color-mix(in srgb, var(--save-accent) 70%, transparent);
+}
+.save-slot__btn--primary:hover {
+  filter: brightness(1.06);
+}
+.save-slot__btn--primary i {
+  font-style: normal;
+  font-size: 15px;
+  line-height: 1;
+}
+.save-slot__btn--danger {
+  border-color: rgba(255, 115, 128, 0.6);
+  background: rgba(255, 92, 107, 0.16);
+  color: #ffb8c0;
+}
+
+.save-slot__confirm-title {
+  margin: 0 0 3px;
+  font-size: 14px;
+  font-weight: 800;
+  color: #ffd7dc;
+  overflow-wrap: anywhere;
+}
+.save-slot__confirm-tip {
+  margin: 0 0 8px;
+  font-size: 11.5px;
+  color: rgba(255, 244, 230, 0.5);
+}
+.save-slot__confirm-actions {
+  display: flex;
+  gap: 7px;
+  flex-wrap: wrap;
+}
+
+.save-menu__confirm {
+  display: none;
+}
+
+.save-menu__foot {
+  margin-top: 16px;
+  padding-top: 12px;
+  border-top: 1px dashed rgba(255, 244, 230, 0.14);
+}
+.save-menu__hint {
+  margin: 0 0 8px;
+  font-size: 11.5px;
+  line-height: 1.65;
+  color: rgba(255, 244, 230, 0.5);
+}
+.save-menu__hint i {
+  display: inline-block;
+  margin-right: 5px;
+  font-style: normal;
+  font-size: 8px;
+  color: #8fe3b0;
+  animation: savePulse 2.4s ease-in-out infinite;
+}
+.save-menu__tips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0 0 8px;
+  padding: 0;
+  list-style: none;
+}
+.save-menu__tips li {
+  padding: 4px 9px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 244, 230, 0.13);
+  background: rgba(255, 244, 230, 0.04);
+  font-size: 10.5px;
+  line-height: 1.4;
+  color: rgba(255, 244, 230, 0.58);
+}
+.save-menu__leave {
+  margin: 0;
+  font-size: 11px;
+  line-height: 1.6;
+  color: rgba(255, 244, 230, 0.36);
+}
+
+@keyframes savePulse {
+  0%, 100% { opacity: 0.4; }
+  50% { opacity: 1; }
+}
+
+/* 游戏进行中右上角的自动存档小标签 */
+.save-pill {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 25;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  max-width: min(260px, 62vw);
+  padding: 5px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 244, 230, 0.16);
+  background: rgba(9, 5, 19, 0.72);
+  backdrop-filter: blur(8px);
+  font-family: var(--font-cn, "Microsoft YaHei UI", sans-serif);
+  font-size: 10.5px;
+  line-height: 1.4;
+  color: rgba(255, 244, 230, 0.68);
+  pointer-events: none;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.save-pill i {
+  flex: 0 0 auto;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--save-accent, #ffcb6b);
+  box-shadow: 0 0 8px var(--save-accent, #ffcb6b);
+}
+
+@media (max-width: 720px) {
+  .save-menu {
+    align-items: flex-start;
+    padding: 10px;
+  }
+  .save-menu__card {
+    margin: 8px 0;
+    padding: 18px 14px 16px;
+    border-radius: 20px;
+    max-height: none;
+  }
+  .save-menu__title {
+    font-size: clamp(23px, 7vw, 31px);
+  }
+  .save-menu__tagline {
+    font-size: 12.5px;
+  }
+  .save-menu__owners {
+    padding: 9px 10px;
+    margin-bottom: 12px;
+  }
+  .save-menu__owners-list {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 6px;
+  }
+  .save-menu__owner {
+    padding: 6px 8px;
+  }
+  .save-menu__owner-main code {
+    font-size: 9px;
+  }
+  .save-slot {
+    grid-template-columns: 54px minmax(0, 1fr);
+    gap: 10px;
+    padding: 11px;
+    min-height: 84px;
+  }
+  .save-slot__num {
+    min-height: 54px;
+    border-radius: 10px;
+  }
+  .save-slot__num b {
+    font-size: 22px;
+  }
+  .save-slot__actions,
+  .save-slot > .save-slot__btn {
+    grid-column: 1 / -1;
+    width: 100%;
+  }
+  .save-slot__actions {
+    flex-direction: row;
+    align-items: center;
+    gap: 8px;
+  }
+  .save-slot__actions .save-slot__btn {
+    flex: 1;
+  }
+  .save-slot__sub-actions {
+    flex: 0 0 auto;
+    flex-direction: column;
+    gap: 1px;
+  }
+  .save-slot[data-slot] > .save-slot__body {
+    min-width: 0;
+  }
+  .save-slot .save-slot__confirm-actions {
+    grid-column: 1 / -1;
+  }
+  .save-slot:has(.save-slot__confirm-title) {
+    grid-template-columns: 54px minmax(0, 1fr);
+  }
+  .save-slot:has(.save-slot__confirm-title) .save-slot__body {
+    grid-column: 1 / -1;
+  }
+  .save-pill {
+    top: 8px;
+    right: 8px;
+    font-size: 10px;
+  }
+}

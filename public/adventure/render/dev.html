@@ -1,0 +1,343 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>BORROWED WONDERS · Render Dev Harness</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231b1550'/%3E%3Cpath d='M32 10l6.5 14.5L54 27l-11 10 3 15.5L32 45 18 52.5 21 37 10 27l15.5-2.5z' fill='%23ffcf6e'/%3E%3C/svg%3E">
+<style>
+  html, body { margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden; background: #0d0a2c; color: #ffe9c4;
+    font-family: "Microsoft YaHei", "PingFang SC", system-ui, sans-serif; }
+  #stage { position: fixed; inset: 0; background: #0d0a2c; }
+  #hud { position: fixed; left: 12px; top: 12px; z-index: 5; padding: 8px 12px; border-radius: 10px;
+    background: rgba(18, 12, 48, 0.72); border: 1px solid rgba(255, 207, 110, 0.45); font-size: 13px; line-height: 1.5;
+    pointer-events: none; white-space: pre; text-shadow: 0 1px 2px #000; max-width: 70vw; }
+  #hud b { color: #ffcf6e; }
+  #help { position: fixed; right: 12px; bottom: 12px; z-index: 5; padding: 6px 10px; border-radius: 8px; font-size: 12px;
+    background: rgba(18, 12, 48, 0.66); border: 1px solid rgba(201, 162, 255, 0.3); pointer-events: none; }
+  #err { position: fixed; left: 12px; bottom: 12px; z-index: 6; padding: 8px 12px; border-radius: 8px; font-size: 13px;
+    background: rgba(120, 20, 40, 0.9); color: #fff; display: none; max-width: 70vw; white-space: pre-wrap; }
+</style>
+</head>
+<body>
+<div id="stage"></div>
+<div id="hud">loading…</div>
+<div id="help"></div>
+<div id="err"></div>
+<script type="module">
+import { createRenderView } from './renderer.js';
+import { createSimulation } from '../shared/sim.js';
+import { FALLBACK_LEVELS } from './fallback-levels.js';
+
+const qp = new URLSearchParams(location.search);
+const fake = qp.get('fake') === '1';
+const mode = qp.get('mode') === 'local' ? 'local' : 'lan';
+const mySlot = qp.get('slot') === '1' ? 1 : 0;
+const quality = qp.get('quality') === 'low' ? 'low' : 'high';
+const wantAct = Math.max(0, Math.min(2, Number(qp.get('act') ?? 0) || 0));
+const useBot = qp.get('bot') !== '0';
+const withFx = qp.get('fx') === '1';
+const withMini = qp.get('mini') === '1';
+const withEnding = qp.get('ending') === '1';
+const withActive = qp.get('active') === '1';
+const withDoor = qp.get('door') === '1';
+const starsN = qp.get('stars') != null ? Number(qp.get('stars')) || 0 : 0;
+const hudOn = qp.get('hud') !== '0';
+const pxO = qp.get('px') != null ? Number(qp.get('px')) : null;
+const pzO = qp.get('pz') != null ? Number(qp.get('pz')) : null;
+const pyO = qp.get('py') != null ? Number(qp.get('py')) : null;
+const tScale = Number(qp.get('speed') ?? 1) || 1;
+
+const stage = document.getElementById('stage');
+const hud = document.getElementById('hud');
+const help = document.getElementById('help');
+const errEl = document.getElementById('err');
+if (!hudOn) hud.style.display = 'none';
+
+let lv = FALLBACK_LEVELS;
+let lvSource = 'fallback';
+try {
+  const m = await import('../shared/levels.js');
+  if (m && Array.isArray(m.ACTS) && m.ACTS.length) {
+    lv = { ACTS: m.ACTS, MINIGAME: m.MINIGAME ?? null };
+    lvSource = 'levels.js';
+  }
+} catch (e) { /* fallback */ }
+
+function showErr(msg) {
+  errEl.style.display = 'block';
+  errEl.textContent = String(msg);
+}
+
+const view = createRenderView({ container: stage, mode, mySlot, quality, levels: lv });
+window.__view = view;
+
+help.textContent = fake ? 'dev harness: fake snapshot模式（仅视觉自测）' : (mode === 'local'
+  ? 'P1 键盘：WASD 移动 · Space 跳 · E 借/予 · Q 互动 · ←→ 旋转镜头 · C 回正（其余由 bot 驱动）'
+  : '键盘：WASD 移动 · Space 跳 · E 借/予 · R 切换 · Q 互动 · ←→ 镜头 · C 回正（未按键时 bot 驱动）');
+
+/* ============================ 模拟模式 ============================ */
+let sim = null;
+if (!fake) {
+  sim = createSimulation({
+    mode: mode === 'local' ? 'local' : 'lan',
+    players: [{ slot: 0, name: '小取' }, { slot: 1, name: '小予' }],
+    levels: lv,
+  });
+}
+
+/* ============================ 假快照模式 ============================ */
+const fakeState = { t0: performance.now() / 1000 };
+
+function fakeSnapshot(now) {
+  const tt = (now / 1000 - fakeState.t0) * tScale;
+  const actIdx = wantAct;
+  const act = lv.ACTS[actIdx] || lv.ACTS[0];
+  const b = act.bounds || { xMin: -3, xMax: 60, zMin: -10, zMax: 10 };
+  const sp = act.spawns?.[0] || { x: b.xMin + 5, y: 0, z: 0 };
+  const bx = pxO != null ? pxO : sp.x + 4;
+  const bz = pzO != null ? pzO : sp.z;
+  const by = pyO != null ? pyO : (sp.y || 0);
+  const props = ['float', 'bounce', 'slick', 'magnet'];
+
+  const mkPlayer = (slot, ph) => {
+    const r = 2.4;
+    const a = tt * 0.85 + ph;
+    const moving = true;
+    const x = bx + Math.sin(a) * r + slot * 0.7;
+    const z = bz + Math.cos(a * 0.8 + ph) * 1.5 + slot * 0.9;
+    const vx = Math.cos(a) * r * 0.85;
+    const vz = -Math.sin(a * 0.8 + ph) * 1.5 * 0.68;
+    const hop = Math.abs(Math.sin(tt * 2.1 + ph * 1.3));
+    const airborne = hop > 0.72;
+    const jy = airborne ? Math.sin(((hop - 0.72) / 0.28) * Math.PI) * 1.15 : 0;
+    const y = by + jy;
+    const yaw = moving ? Math.atan2(vz, vx) : 0;
+    const effect = withFx ? { prop: props[(Math.floor(tt / 3.5) + slot * 2) % 4], remainingMs: 12000 } : null;
+    return { slot, x, y, z, yaw, vx, vy: airborne ? 2 : 0, vz, onGround: !airborne, effect, respawning: false };
+  };
+
+  const receivers = (act.receivers || []).map((r, i) => {
+    const active = withActive ? true : i % 2 === 1;
+    const mv = active && i % 2 === 1 && r.move ? r.move : { x: 0, y: 0, z: 0 };
+    return { id: r.id, kind: r.kind, accepts: r.accepts, active, x: r.x + mv.x, y: r.y + mv.y, z: r.z + mv.z, moving: false, solid: r.solid !== false };
+  });
+
+  let phase = 'playing';
+  let mini = null;
+  let ending = null;
+  if (withMini && actIdx === 1) {
+    phase = 'minigame';
+    const mg = act.minigame || lv.MINIGAME;
+    if (mg && mg.arena) {
+      const a = mg.arena;
+      const cx = (a.xMin + a.xMax) / 2, cz = (a.zMin + a.zMax) / 2;
+      const aw = a.xMax - a.xMin, ad = a.zMax - a.zMin;
+      const bs = mg.ballStart || { x: cx, z: cz };
+      mini = {
+        active: true, phase: 'play', scores: [Math.floor(tt / 5) % 2, 0], timeLeftMs: Math.max(0, 50000 - tt * 1000),
+        countdownMs: 0, ball: { x: bs.x + Math.sin(tt * 1.25) * aw * 0.26, z: bs.z + Math.sin(tt * 2.05) * ad * 0.22, vx: 3, vz: 2 },
+        winner: null, resultShown: false,
+      };
+    }
+  }
+  if (withEnding && actIdx === 2) {
+    if (tt > 1.0) {
+      phase = tt > 4.2 ? 'complete' : 'ending';
+      ending = { elapsedMs: Math.max(0, Math.round((tt - 1.0) * 1000)), durationMs: 3600, stars: [] };
+      for (const r of receivers) if (r.kind === 'star') r.active = true;
+    }
+  }
+  const collected = (act.collectibles || []).slice(0, starsN).map((c) => c.id);
+  return {
+    v: 1, t: Math.round(tt * 1000), phase, pausedBy: null, act: actIdx, theme: act.theme,
+    players: [mkPlayer(0, 0), mkPlayer(1, 2.2)],
+    bag: [], selected: null, receivers, stars: collected.length, starsTotal: 9, collected,
+    prompts: null,
+    door: act.doors && act.doors[0] ? { id: act.doors[0].id, inside: [true, true], pressed: [true, withDoor] } : null,
+    mini, ending, miniWinner: null, miniDone: false,
+  };
+}
+
+/* ============================ 键盘（P1） ============================ */
+const keys = new Set();
+const GAME_KEYS = ['KeyW', 'KeyA', 'KeyS', 'KeyD', 'Space', 'KeyE', 'KeyQ', 'KeyR', 'KeyC', 'ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown'];
+const camInput = { x: 0, y: 0, reset: false };
+const keyEdge = new Set();
+window.addEventListener('keydown', (e) => {
+  if (GAME_KEYS.includes(e.code)) e.preventDefault();
+  if (!keys.has(e.code)) keyEdge.add(e.code);
+  keys.add(e.code);
+});
+window.addEventListener('keyup', (e) => keys.delete(e.code));
+window.addEventListener('blur', () => keys.clear());
+
+/* ============================ 主循环 ============================ */
+let last = performance.now();
+let frame = 0;
+let jumpHeldUntil = 0;
+let lastBtn = { p1Ability: 0, p2Ability: 0, p1Interact: 0, p2Interact: 0, p1Jump: 0, p2Jump: 0, cycle: 0 };
+let fpsAcc = 0, fpsN = 0, fps = 0, lastHud = 0;
+let fakeEventsDone = { miniStarted: false, endingStarted: false, ended: false };
+
+function send(slot, p) { try { sim.input(slot, p); } catch (e) { /* ignore */ } }
+
+function moveWorld(slot, wx, wz, len) {
+  const yaw = view.getCameraYaw(slot);
+  // wx,wz 为相机空间（前/右）；转世界方向
+  const L = Math.min(1, len || 1);
+  const x = Math.cos(yaw) * wx - Math.sin(yaw) * wz;
+  const z = Math.sin(yaw) * wx + Math.cos(yaw) * wz;
+  send(slot, { type: 'move', x: x * L, z: z * L });
+}
+
+function driveSim(dt, now) {
+  const snap = sim.snapshot();
+  const t = now / 1000;
+  const phase = snap.phase;
+  const mini = snap.mini;
+  const playing = phase === 'playing' || phase === 'minigame';
+  for (const slot of [0, 1]) {
+    const p = snap.players[slot];
+    if (!p) continue;
+    // ---- 键盘 P1 ----
+    if (slot === 0 && !fake) {
+      let kx = 0, kz = 0;
+      if (keys.has('KeyW')) kz += 1;
+      if (keys.has('KeyS')) kz -= 1;
+      if (keys.has('KeyD')) kx += 1;
+      if (keys.has('KeyA')) kx -= 1;
+      if (kx || kz) {
+        moveWorld(0, kz, kx, 1);
+        if (keys.has('Space') && now > lastBtn.p1Jump + 140) { send(0, { type: 'jump' }); lastBtn.p1Jump = now; jumpHeldUntil = now + 260; }
+        else if (!keys.has('Space') && jumpHeldUntil > 0 && now > jumpHeldUntil) { send(0, { type: 'jump-release' }); jumpHeldUntil = 0; }
+        if (keyEdge.has('KeyE')) { send(0, { type: 'ability' }); }
+        if (keyEdge.has('KeyQ')) { send(0, { type: 'interact' }); }
+      }
+      camInput.x = (keys.has('ArrowRight') ? 1 : 0) + (keys.has('ArrowLeft') ? -1 : 0);
+      camInput.y = (keys.has('ArrowUp') ? 1 : 0) + (keys.has('ArrowDown') ? -1 : 0);
+      if (keyEdge.has('KeyC')) camInput.reset = true;
+      view.setCameraInput(0, camInput);
+      camInput.reset = false;
+      for (const k of ['KeyE', 'KeyQ', 'KeyC']) keyEdge.delete(k);
+    }
+    if (!useBot || !playing) continue;
+    // ---- 小游戏：撞球 ----
+    if (phase === 'minigame' && mini && mini.active) {
+      const bx = mini.ball.x - p.x, bz = mini.ball.z - p.z;
+      const d = Math.hypot(bx, bz) || 1;
+      // 目标：球后方（朝对手球门方向推）
+      const toward = slot === 0 ? 1 : -1;
+      const aimX = mini.ball.x + toward * 0.9;
+      const aimZ = mini.ball.z + Math.sin(t * 1.3 + slot) * 0.7;
+      const dx = aimX - p.x, dz = aimZ - p.z;
+      const dd = Math.hypot(dx, dz) || 1;
+      send(slot, { type: 'move', x: (dx / dd) * 0.95, z: (dz / dd) * 0.95 });
+      if (t > lastBtn.p1Jump + 1.0 && p.onGround) { send(slot, { type: 'jump' }); lastBtn.p1Jump = t; }
+      continue;
+    }
+    // ---- 主线：沿 +X 走 + 跳 + 借/予 ----
+    const restOfX = (snap.act === 2 ? 57 : 78) - p.x;
+    let mx = 0.8, mz = 0;
+    if (slot === 0) {
+      mx = restOfX > 2 ? 0.92 : 0.1;
+      mz = Math.sin(t * 0.7) * 0.5;
+    } else {
+      // 跟随 P1 并蛇形
+      const p0 = snap.players[0];
+      mx = restOfX > 2 ? 0.82 : 0.15;
+      mz = Math.cos(t * 0.9) * 0.6 + Math.max(-0.6, Math.min(0.6, (p0.z - p.z) * 0.5));
+    }
+    send(slot, { type: 'move', x: mx, z: mz });
+    const jGap = slot === 0 ? 1.15 : 1.45;
+    if (p.onGround && t > (slot === 0 ? lastBtn.p1Jump : lastBtn.p2Jump) + jGap && restOfX > 2) {
+      send(slot, { type: 'jump' });
+      if (slot === 0) lastBtn.p1Jump = t; else lastBtn.p2Jump = t;
+    }
+    // 能力
+    if (slot === 0 && t > lastBtn.p1Ability + 1.9) { send(0, { type: 'ability' }); lastBtn.p1Ability = t; }
+    if (slot === 1) {
+      if (t > lastBtn.p2Ability + 1.3) { send(1, { type: 'ability' }); lastBtn.p2Ability = t; }
+      if (t > lastBtn.cycle + 4.5) { send(1, { type: 'cycle' }); lastBtn.cycle = t; }
+    }
+    // 互动（门）
+    if (t > (slot === 0 ? lastBtn.p1Interact : lastBtn.p2Interact) + 0.5) {
+      if (slot === 0) lastBtn.p1Interact = t; else lastBtn.p2Interact = t;
+      send(slot, { type: 'interact' });
+    }
+  }
+}
+
+function driveFake(now) {
+  const snap = fakeSnapshot(now);
+  for (const p of snap.players) {
+    // 让镜头稍微有点变化，测试环绕
+    if (withFx && p.slot === 0) view.setCameraInput(0, { x: 0.25, y: 0, reset: false });
+  }
+  if (snap.phase === 'minigame' && !fakeEventsDone.miniStarted) { fakeEventsDone.miniStarted = true; view.onEvent({ type: 'minigame-start' }); }
+  if (snap.phase === 'ending' && !fakeEventsDone.endingStarted) {
+    fakeEventsDone.endingStarted = true;
+    view.onEvent({ type: 'ending-start', act: 2, stars: [], durationMs: 3600 });
+  }
+  if (snap.phase === 'complete' && !fakeEventsDone.ended) { fakeEventsDone.ended = true; view.onEvent({ type: 'complete' }); }
+  if (snap.phase === 'minigame' && snap.mini && !fakeEventsDone.goal1 && now / 1000 - fakeState.t0 > 2.2 * 1) {
+    fakeEventsDone.goal1 = true;
+    view.onEvent({ type: 'minigame-goal', scorer: 0, side: 'right', scores: [1, 0], timeLeftMs: 40000 });
+  }
+  // 周期性事件，验证 VFX
+  if (withFx && now > (fakeState.lastFx || 0) + 1600) {
+    fakeState.lastFx = now;
+    const evs = [
+      { type: 'borrow', slot: 0, prop: 'float', sourceId: (lv.ACTS[snap.act].sources || [])[0]?.id },
+      { type: 'apply', slot: 1, prop: 'bounce', target: 'player', targetSlot: 0 },
+      { type: 'bounce', slot: 0, x: snap.players[0].x, z: snap.players[0].z },
+      { type: 'star', slot: 0, x: snap.players[0].x, y: snap.players[0].y + 1, z: snap.players[0].z },
+      { type: 'checkpoint', slot: 1, x: snap.players[1].x, y: snap.players[1].y, z: snap.players[1].z },
+      { type: 'fizzle', slot: 0 },
+    ];
+    view.onEvent(evs[Math.floor((now / 1600) % evs.length)]);
+  }
+}
+
+function loop(now) {
+  const rawDt = now - last;
+  last = now;
+  const dt = Math.min(60, Math.max(1, rawDt));
+  frame++;
+  let snap;
+  if (fake) {
+    driveFake(now);
+    snap = fakeSnapshot(now);
+  } else {
+    if (sim) {
+      driveSim(dt, now);
+      try { sim.tick(dt * tScale); } catch (e) { showErr('sim.tick: ' + (e && e.stack || e)); }
+      const evs = sim.events();
+      snap = sim.snapshot();
+      view.setSnapshot(snap);
+      for (const evt of evs) { try { view.onEvent(evt); } catch (e) { showErr('onEvent: ' + (e && e.stack || e)); } }
+      snap = sim.snapshot();
+    }
+  }
+  if (fake) view.setSnapshot(snap);
+  try { view.render(dt); } catch (e) { showErr('render: ' + (e && e.stack || e)); }
+
+  fpsAcc += rawDt; fpsN++;
+  if (now - lastHud > 250) {
+    fps = fpsN / Math.max(0.001, fpsAcc / 1000); fpsAcc = 0; fpsN = 0; lastHud = now;
+    const d = view.getDebugState();
+    const p0 = snap.players?.[0] || {}, p1 = snap.players?.[1] || {};
+    hud.innerHTML = `<b>${fake ? 'FAKE' : 'SIM'} · ${lvSource}</b> · ${mode}${mode === 'local' ? ' 分屏' : ' 单屏'} · q=${quality}\n`
+      + `act ${snap.act} · ${d.theme || '-'} · phase <b>${snap.phase}</b> · ${fps.toFixed(0)} fps · calls ${d.drawCalls} · tris ${(d.triangles / 1000).toFixed(0)}k\n`
+      + `P1 (${p0.x?.toFixed?.(1)}, ${p0.y?.toFixed?.(1)}, ${p0.z?.toFixed?.(1)}) · P2 (${p1.x?.toFixed?.(1)}, ${p1.y?.toFixed?.(1)}, ${p1.z?.toFixed?.(1)}) · yaw ${d.cameraYaw.map((v) => v.toFixed(2)).join('/')}${d.arena ? ' · ARENA' : ''}`;
+  }
+  requestAnimationFrame(loop);
+}
+requestAnimationFrame(loop);
+
+window.__debug = () => ({ ...view.getDebugState(), snap: (fake ? fakeSnapshot(performance.now()) : sim && sim.snapshot()) });
+window.__sim = () => sim;
+window.__fake = fake;
+</script>
+</body>
+</html>

@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 112" width="520" height="112" role="img" aria-label="双人电玩街 DUO ARCADE">
+  <defs>
+    <linearGradient id="lg-coin" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ff9ab4" />
+      <stop offset=".45" stop-color="#ff5c8a" />
+      <stop offset="1" stop-color="#9b5cff" />
+    </linearGradient>
+    <linearGradient id="lg-en" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#ffb547" />
+      <stop offset=".5" stop-color="#ff5c8a" />
+      <stop offset="1" stop-color="#3ee6ff" />
+    </linearGradient>
+  </defs>
+
+  <!-- 2P coin -->
+  <g transform="translate(56 56)">
+    <circle r="46" fill="#0c0718" stroke="#ffb547" stroke-width="2.5" stroke-dasharray="3 7" opacity=".85" />
+    <circle r="36" fill="url(#lg-coin)" stroke="#fff4e6" stroke-width="3.5" />
+    <circle r="26" fill="none" stroke="#1a0b2c" stroke-width="3" stroke-dasharray="4 5" opacity=".7" />
+    <text y="13" text-anchor="middle" font-family="Bahnschrift, 'Arial Narrow', 'Arial Black', sans-serif" font-weight="900" font-size="36" fill="#fff4e6" stroke="#1a0b2c" stroke-width="1.8" paint-order="stroke">2P</text>
+    <circle cx="-28" cy="-27" r="3.2" fill="#d7ff4f" />
+    <circle cx="29" cy="29" r="2.8" fill="#3ee6ff" />
+    <path d="M34 -34 l2 5.8 5.8 2 -5.8 2 -2 5.8 -2 -5.8 -5.8 -2 5.8 -2 z" fill="#fff4e6" />
+  </g>
+
+  <!-- 双人电玩街 -->
+  <g font-family="'Microsoft YaHei UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', sans-serif" font-weight="900" font-size="44" letter-spacing="2">
+    <text x="118" y="60" fill="#8c1d41">双人电玩街</text>
+    <text x="113" y="55" fill="#ff5c8a" opacity=".95">双人电玩街</text>
+    <text x="109" y="51" fill="#fff4e6">双人电玩街</text>
+  </g>
+
+  <!-- DUO ARCADE · OPEN ONLY FOR TWO -->
+  <g font-family="Bahnschrift, 'Arial Narrow', 'Arial Black', sans-serif" font-weight="800">
+    <text x="115" y="88" font-size="21" letter-spacing="7" fill="url(#lg-en)">DUO ARCADE</text>
+    <path d="M303 74v14" stroke="#ffb547" stroke-width="2" opacity=".7" />
+    <text x="316" y="87" font-size="12" letter-spacing="3.2" fill="#fff4e6" opacity=".74">OPEN ONLY FOR TWO</text>
+  </g>
+  <path d="M113 98 H292" stroke="#ffb547" stroke-width="2" opacity=".45" stroke-dasharray="2 7" stroke-linecap="round" />
+</svg>

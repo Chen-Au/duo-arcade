@@ -1,0 +1,1404 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>万物皆可借 · 手柄 / 导航验收 Demo</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%23ff5c8a'/%3E%3Cpath d='M11 11 L21 21 M21 11 L11 21' stroke='%23fff4e6' stroke-width='3.4' stroke-linecap='round'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="./gamepad.css" />
+  <style>
+    :root {
+      --ink: #070612;
+      --ink2: #120d28;
+      --cream: #fff4e6;
+      --muted: rgba(255, 244, 230, 0.62);
+      --pink: #ff5c8a;
+      --cyan: #3ee6ff;
+      --mint: #7cf7d4;
+      --violet: #b388ff;
+      --amber: #ffd76a;
+      --line: rgba(255, 244, 230, 0.16);
+      --display: "Bahnschrift", "Arial Narrow", "Arial Black", "Microsoft YaHei UI", sans-serif;
+      --cn: "Microsoft YaHei UI", "Microsoft YaHei", "PingFang SC", "Noto Sans SC", "Hiragino Sans GB", sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html, body { height: 100%; }
+    body {
+      margin: 0;
+      min-height: 100%;
+      color: var(--cream);
+      font-family: var(--cn);
+      background:
+        radial-gradient(110% 80% at 12% -8%, rgba(62, 230, 255, 0.16) 0%, transparent 58%),
+        radial-gradient(100% 90% at 90% 106%, rgba(179, 136, 255, 0.24) 0%, transparent 60%),
+        radial-gradient(70% 60% at 50% 42%, rgba(255, 92, 138, 0.08) 0%, transparent 70%),
+        linear-gradient(180deg, #0a0718 0%, #0a0718 45%, #06040f 100%);
+      overflow-x: hidden;
+    }
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background-image:
+        radial-gradient(1.4px 1.4px at 12% 22%, rgba(255, 244, 230, 0.55) 50%, transparent 52%),
+        radial-gradient(1.2px 1.2px at 28% 68%, rgba(124, 247, 212, 0.5) 50%, transparent 52%),
+        radial-gradient(1.6px 1.6px at 46% 14%, rgba(255, 244, 230, 0.38) 50%, transparent 52%),
+        radial-gradient(1.3px 1.3px at 64% 82%, rgba(179, 136, 255, 0.5) 50%, transparent 52%),
+        radial-gradient(1.5px 1.5px at 82% 30%, rgba(255, 244, 230, 0.4) 50%, transparent 52%),
+        radial-gradient(1.2px 1.2px at 92% 66%, rgba(124, 247, 212, 0.45) 50%, transparent 52%);
+      opacity: 0.7;
+      z-index: 0;
+    }
+    [hidden] { display: none !important; }
+    button { font: inherit; color: inherit; }
+    a { color: inherit; }
+
+    #app { position: relative; z-index: 1; min-height: 100dvh; display: flex; flex-direction: column; }
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 14px clamp(16px, 3vw, 38px);
+      border-bottom: 1px solid var(--line);
+      background: rgba(8, 6, 20, 0.72);
+      backdrop-filter: blur(8px);
+    }
+    .brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .brand__coin {
+      display: grid; place-items: center; flex: 0 0 auto;
+      width: 34px; height: 34px; border-radius: 50%;
+      background: conic-gradient(from 210deg, #ff5c8a, #ffb547, #7cf7d4, #b388ff, #ff5c8a);
+      border: 2px solid var(--cream); color: #150b28;
+      font-family: var(--display); font-weight: 900; font-size: 11px;
+      box-shadow: 2px 2px 0 rgba(0, 0, 0, 0.5);
+    }
+    .brand__name { font-weight: 900; letter-spacing: 0.06em; font-size: 16px; white-space: nowrap; }
+    .brand__sub { font-family: var(--display); font-size: 10px; letter-spacing: 0.18em; color: var(--muted); white-space: nowrap; }
+    .topbar__right { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; justify-content: flex-end; }
+    .pill {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 7px 13px; border-radius: 999px;
+      border: 1.5px solid var(--line); background: rgba(255, 244, 230, 0.05);
+      font-size: 12px; font-weight: 800; color: rgba(255, 244, 230, 0.86); white-space: nowrap;
+    }
+    .pill i { width: 8px; height: 8px; border-radius: 50%; background: var(--mint); box-shadow: 0 0 10px var(--mint); }
+    .pill.is-off i { background: #ff8fa0; box-shadow: 0 0 10px #ff8fa0; }
+    .pill--demo { border-style: dashed; color: var(--amber); }
+
+    .screens { flex: 1 1 auto; display: flex; flex-direction: column; }
+    .screen {
+      flex: 1 1 auto;
+      width: min(1180px, 100%);
+      margin: 0 auto;
+      padding: clamp(18px, 3.4vh, 44px) clamp(16px, 3vw, 38px) 26px;
+      display: flex; flex-direction: column; justify-content: center; gap: clamp(14px, 2.2vh, 26px);
+    }
+    .screen--game { width: min(1360px, 100%); justify-content: flex-start; gap: 12px; padding-top: 14px; }
+    .screen--result { align-items: center; text-align: center; }
+    .kicker { font-family: var(--display); font-weight: 800; font-size: 12px; letter-spacing: 0.22em; color: var(--mint); }
+    .hero h1 {
+      margin: 8px 0 10px;
+      font-size: clamp(44px, 7.2vw, 88px);
+      line-height: 1.02; letter-spacing: 0.04em; font-weight: 900;
+      text-shadow: 0 0 38px rgba(124, 247, 212, 0.25), 0 4px 0 rgba(0, 0, 0, 0.35);
+    }
+    .hero h1 em { font-style: normal; color: var(--pink); }
+    .hero p { margin: 0; font-size: clamp(15px, 1.8vw, 20px); line-height: 1.7; color: rgba(255, 244, 230, 0.78); max-width: 46em; }
+    .menu { display: flex; flex-direction: column; gap: 12px; max-width: 620px; width: 100%; }
+    .menu--row { flex-direction: row; flex-wrap: wrap; max-width: none; }
+    .btn {
+      --btn-bg: rgba(255, 244, 230, 0.06);
+      position: relative;
+      display: flex; align-items: center; justify-content: space-between; gap: 14px;
+      width: 100%;
+      min-height: 62px;
+      padding: 12px 20px;
+      border-radius: 16px;
+      border: 2px solid rgba(255, 244, 230, 0.24);
+      background: var(--btn-bg);
+      color: var(--cream);
+      font-size: clamp(17px, 2vw, 22px);
+      font-weight: 900;
+      letter-spacing: 0.03em;
+      text-align: left;
+      cursor: pointer;
+      transition: background 0.18s, border-color 0.18s, color 0.18s, translate 0.16s;
+    }
+    .btn small { display: block; margin-top: 3px; font-size: 12px; font-weight: 700; letter-spacing: 0.02em; color: var(--muted); opacity: 0.95; }
+    .btn:hover:not(:disabled) { background: rgba(255, 244, 230, 0.12); border-color: rgba(255, 244, 230, 0.5); }
+    .btn:active:not(:disabled) { translate: 0 2px; }
+    .btn--primary {
+      background: linear-gradient(150deg, #fff4e6 0%, #ffe4b5 55%, #ffd08a 100%);
+      color: #1b102d; border-color: #1b102d;
+      box-shadow: 0 7px 0 rgba(0, 0, 0, 0.5), 0 0 34px rgba(255, 215, 106, 0.2);
+    }
+    .btn--primary small { color: rgba(27, 16, 45, 0.66); }
+    .btn--primary:hover:not(:disabled) { background: linear-gradient(150deg, #ffffff 0%, #ffedc9 55%, #ffdcae 100%); border-color: var(--amber); }
+    .btn--pink { background: linear-gradient(150deg, #ff8fb0 0%, #ff5c8a 55%, #d33263 100%); color: #1b0a15; border-color: #2a0c1b; box-shadow: 0 7px 0 rgba(0, 0, 0, 0.5); }
+    .btn--pink small { color: rgba(27, 10, 21, 0.68); }
+    .btn--cyan { background: linear-gradient(150deg, #a8f8ff 0%, #3ee6ff 55%, #1a9fca 100%); color: #081a22; border-color: #081a22; box-shadow: 0 7px 0 rgba(0, 0, 0, 0.5); }
+    .btn--cyan small { color: rgba(8, 26, 34, 0.68); }
+    .btn--ghost { min-height: 52px; font-size: 16px; }
+    .btn--compact { width: auto; min-height: 46px; padding: 8px 16px; font-size: 15px; border-radius: 12px; }
+    .btn:disabled { opacity: 0.42; cursor: not-allowed; box-shadow: none; filter: grayscale(0.4); }
+    .btn__arrow { flex: 0 0 auto; font-family: var(--display); font-size: 0.8em; opacity: 0.55; }
+
+    .panel {
+      border-radius: 20px;
+      border: 1.5px solid var(--line);
+      background: linear-gradient(180deg, rgba(24, 16, 46, 0.86), rgba(10, 7, 22, 0.86));
+      box-shadow: 0 20px 54px rgba(0, 0, 0, 0.38), inset 0 1px 0 rgba(255, 244, 230, 0.09);
+      padding: clamp(16px, 2.4vw, 26px);
+    }
+    .panel h2 { margin: 0 0 8px; font-size: clamp(26px, 3.2vw, 36px); font-weight: 900; letter-spacing: 0.03em; }
+    .panel p { margin: 0; color: rgba(255, 244, 230, 0.76); line-height: 1.7; font-size: clamp(13px, 1.5vw, 15px); }
+    .panel--narrow { width: min(720px, 100%); }
+    .padline { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-top: 14px; font-size: 14px; font-weight: 800; }
+    .padline .ok { color: var(--mint); }
+    .padline .warn { color: #ffb1bb; }
+    .badge {
+      display: inline-grid; place-items: center; min-width: 28px; height: 28px; padding: 0 8px;
+      border-radius: 8px; border: 1.5px solid rgba(255, 244, 230, 0.3);
+      font-family: var(--display); font-weight: 900; font-size: 13px; color: var(--cream);
+    }
+    .actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 18px; align-items: center; }
+    .screen-actions { margin-top: 6px; }
+    .hint { font-size: 13px; color: var(--muted); line-height: 1.7; display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: center; }
+    .hint .gp-hint { color: rgba(255, 244, 230, 0.9); }
+    .footnote { color: rgba(255, 244, 230, 0.42); font-size: 12px; line-height: 1.7; }
+    .footnote a { color: var(--mint); text-decoration: none; border-bottom: 1px dashed rgba(124, 247, 212, 0.5); }
+    .screen-foot { margin-top: auto; padding-top: 8px; }
+
+    /* join keypad */
+    .digits { display: flex; gap: 10px; margin: 14px 0 8px; }
+    .digit {
+      display: grid; place-items: center; width: clamp(48px, 7vw, 64px); height: clamp(54px, 8vw, 72px);
+      border-radius: 14px; border: 2px solid rgba(255, 244, 230, 0.26); background: rgba(255, 244, 230, 0.05);
+      font-family: var(--display); font-weight: 900; font-size: clamp(26px, 4vw, 38px); color: var(--cream);
+    }
+    .digit.is-filled { border-color: var(--mint); box-shadow: inset 0 0 20px rgba(124, 247, 212, 0.14); }
+    .keypad { display: grid; grid-template-columns: repeat(3, minmax(64px, 96px)); gap: 10px; margin: 14px 0 16px; }
+    .keypad button {
+      min-height: 54px; border-radius: 14px; border: 2px solid rgba(255, 244, 230, 0.28);
+      background: rgba(255, 244, 230, 0.06); color: var(--cream);
+      font-family: var(--display); font-size: 22px; font-weight: 900; cursor: pointer;
+      transition: background 0.15s, border-color 0.15s, translate 0.12s;
+    }
+    .keypad button:hover { background: rgba(255, 244, 230, 0.14); border-color: rgba(255, 244, 230, 0.55); }
+    .keypad button:active { translate: 0 2px; }
+    .keypad button.is-wide { font-size: 14px; font-family: var(--cn); letter-spacing: 0.06em; }
+    .join-display { font-family: var(--display); font-weight: 900; font-size: 22px; letter-spacing: 0.18em; color: var(--mint); }
+
+    /* game */
+    .game-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    .game-title { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+    .game-title b { font-size: clamp(18px, 2vw, 24px); font-weight: 900; letter-spacing: 0.03em; }
+    .game-title .kicker { font-size: 10px; }
+    .game-meta { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .timer { font-family: var(--display); font-weight: 900; font-size: clamp(24px, 3vw, 36px); letter-spacing: 0.05em; font-variant-numeric: tabular-nums; }
+    .hud-pill { font-size: 12px; font-weight: 800; padding: 6px 11px; border-radius: 999px; border: 1.5px solid var(--line); background: rgba(255, 244, 230, 0.05); display: inline-flex; align-items: center; gap: 6px; }
+    .hud-pill i { width: 8px; height: 8px; border-radius: 50%; }
+    .hud-pill--p1 i { background: var(--pink); box-shadow: 0 0 8px var(--pink); }
+    .hud-pill--p2 i { background: var(--cyan); box-shadow: 0 0 8px var(--cyan); }
+    .chips { display: flex; gap: 10px; flex-wrap: wrap; }
+    .chip { flex: 1 1 260px; min-width: 0; display: flex; align-items: center; gap: 10px; padding: 8px 12px; border-radius: 14px; border: 1.5px solid var(--line); background: rgba(255, 244, 230, 0.04); font-size: 13px; font-weight: 700; color: rgba(255, 244, 230, 0.8); }
+    .chip b { font-weight: 900; color: var(--cream); white-space: nowrap; }
+    .chip--p1 { border-left: 4px solid var(--pink); }
+    .chip--p2 { border-left: 4px solid var(--cyan); }
+    .chip span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .arena-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      max-height: 62vh;
+      border-radius: 22px;
+      overflow: hidden;
+      border: 2px solid rgba(255, 244, 230, 0.26);
+      background: #070612;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5), 0 0 40px rgba(124, 247, 212, 0.08);
+    }
+    #arena { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; cursor: grab; }
+    #arena:active { cursor: grabbing; }
+    .game-hints { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 16px; font-size: 12.5px; font-weight: 700; color: rgba(255, 244, 230, 0.72); line-height: 1.5; }
+    .game-hints .gp-hint { color: var(--cream); }
+    .game-hints .sep { opacity: 0.3; }
+
+    .overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 5;
+      display: grid;
+      place-items: center;
+      padding: 16px;
+      background: rgba(4, 3, 10, 0.72);
+      backdrop-filter: blur(5px);
+    }
+    .overlay-card {
+      width: min(460px, 100%);
+      border-radius: 22px;
+      border: 2px solid var(--cream);
+      background: linear-gradient(170deg, #201743 0%, #0e0922 68%, #080513 100%);
+      box-shadow: 8px 9px 0 rgba(0, 0, 0, 0.5), 0 0 50px rgba(255, 215, 106, 0.22);
+      padding: 22px 22px 20px;
+      text-align: center;
+    }
+    .overlay-card h2 { margin: 4px 0 6px; font-size: 34px; font-weight: 900; letter-spacing: 0.08em; }
+    .overlay-card > p { margin: 0 0 14px; color: var(--muted); font-size: 13px; line-height: 1.6; }
+    .overlay-card .menu { gap: 10px; max-width: none; }
+    .overlay-card .btn { justify-content: center; min-height: 54px; font-size: 18px; }
+    .overlay-card .overlay-hint { margin: 14px 0 0; font-size: 12px; color: var(--muted); display: flex; justify-content: center; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+    .result-card { width: min(680px, 100%); padding: clamp(22px, 4vw, 42px); border-radius: 26px; border: 2px solid var(--mint); background: linear-gradient(170deg, #1e1740 0%, #0d0820 66%, #080513 100%); box-shadow: 9px 10px 0 rgba(0, 0, 0, 0.5), 0 0 70px rgba(124, 247, 212, 0.26); }
+    .result-card .kicker { color: var(--mint); }
+    .result-card h1 { margin: 8px 0 6px; font-size: clamp(44px, 6vw, 72px); font-weight: 900; letter-spacing: 0.08em; line-height: 1.05; text-shadow: 0 0 34px rgba(124, 247, 212, 0.35); }
+    .result-card p { margin: 0 auto; max-width: 34em; color: rgba(255, 244, 230, 0.78); line-height: 1.7; font-size: 15px; }
+    .result-stats { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 16px 0 20px; }
+    .result-stats span { padding: 6px 12px; border-radius: 999px; border: 1.5px solid rgba(255, 244, 230, 0.22); background: rgba(255, 244, 230, 0.06); font-size: 13px; font-weight: 800; }
+    .result-card .menu { margin: 0 auto; max-width: 420px; }
+    .result-card .btn { justify-content: center; }
+
+    .control-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 12px; margin-top: 14px; }
+    .control-card { border-radius: 16px; border: 1.5px solid var(--line); background: rgba(255, 244, 230, 0.04); padding: 14px 16px; display: flex; flex-direction: column; gap: 8px; }
+    .control-card h3 { margin: 0; font-size: 14px; font-weight: 900; letter-spacing: 0.04em; color: var(--mint); }
+    .control-row { display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 700; color: rgba(255, 244, 230, 0.82); flex-wrap: wrap; }
+    .control-row .gp-hint { min-width: 2.2em; }
+    .keys { font-family: var(--display); font-size: 12px; font-weight: 800; letter-spacing: 0.04em; color: var(--cream); background: rgba(255, 244, 230, 0.08); border: 1px solid var(--line); border-radius: 6px; padding: 2px 7px; white-space: nowrap; }
+
+    .nav-debug { position: fixed; right: 12px; bottom: 10px; z-index: 20; font-family: var(--display); font-size: 10px; letter-spacing: 0.08em; color: rgba(255, 244, 230, 0.35); pointer-events: none; text-align: right; line-height: 1.5; }
+    @media (max-width: 720px) {
+      .screen { padding-top: 16px; justify-content: flex-start; }
+      .hero h1 { font-size: clamp(38px, 11vw, 54px); }
+      .topbar { padding: 10px 14px; }
+      .brand__sub { display: none; }
+      .arena-wrap { aspect-ratio: 4 / 3; max-height: 52vh; }
+      .screen--game { padding-top: 10px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      * { transition-duration: 0.001ms !important; animation-duration: 0.001ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <div id="app">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand__coin" aria-hidden="true">BW</span>
+        <div>
+          <div class="brand__name">万物皆可借 <span style="color: var(--mint)">· 输入验收 Demo</span></div>
+          <div class="brand__sub">BORROWED WONDERS · GAMEPAD / NAV DEMO</div>
+        </div>
+      </div>
+      <div class="topbar__right">
+        <span class="pill pill--demo">DEMO · 不是正式壳层</span>
+        <span class="pill" id="pad-status"><i></i><span>手柄 0 / 2</span></span>
+      </div>
+    </header>
+
+    <main class="screens">
+      <!-- ============ 标题 ============ -->
+      <section class="screen" id="screen-title" aria-label="标题">
+        <div class="hero">
+          <p class="kicker">CHAPTER ONE · 借物镇的星光 · INPUT DEMO</p>
+          <h1>万物皆可<em>借</em></h1>
+          <p>
+            手柄优先的双人冒险输入验收页：PS4 / PS5 标准手柄（Xbox 等标准手柄同样可用）+ 键盘 / 鼠标备用。
+            这一页只验证输入、菜单导航、震动与提示图标；正式入口与 3D 世界由 shell / renderer 提供。
+          </p>
+        </div>
+        <div class="menu" id="title-menu">
+          <button class="btn btn--primary" type="button" id="btn-local" data-nav data-nav-initial>
+            <span>本地同屏（双手柄）<small>手柄 0 → P1 小取 · 手柄 1 → P2 小予 · 键盘可作 P1 备用</small></span>
+            <span class="btn__arrow" aria-hidden="true">▸</span>
+          </button>
+          <button class="btn" type="button" id="btn-lan" data-nav>
+            <span>局域网双人（演示）<small>单机模拟房间 / 屏幕键盘 / 单人控制本机角色</small></span>
+            <span class="btn__arrow" aria-hidden="true">▸</span>
+          </button>
+          <button class="btn" type="button" id="btn-help" data-nav>
+            <span>操作说明 <small>手柄映射 · 键鼠备用 · 菜单导航</small></span>
+            <span class="btn__arrow" aria-hidden="true">▸</span>
+          </button>
+          <a class="btn btn--ghost" href="/" data-nav>
+            <span>返回电玩街</span>
+            <span class="btn__arrow" aria-hidden="true">↗</span>
+          </a>
+        </div>
+        <div class="hint">
+          <span data-gp="dpad" data-gp-label="移动焦点"></span>
+          <span data-gp="cross" data-gp-label="确认"></span>
+          <span data-gp="circle" data-gp-label="返回"></span>
+          <span data-gp="options" data-gp-label="暂停/继续"></span>
+          <span class="hint-sep">·</span>
+          <span>没检测到手柄？按一下手柄任意键 / 检查蓝牙与 USB，顶部状态会更新。</span>
+        </div>
+        <p class="footnote screen-foot">Demo 仅用于输入与菜单导航验收；不包含真实模拟、3D 场景与联机。真实 PS 手柄按键位映射与标准 Gamepad API 一致（mapping === 'standard'）。</p>
+      </section>
+
+      <!-- ============ 本地同屏 ============ -->
+      <section class="screen" id="screen-local" aria-label="本地同屏" hidden>
+        <div class="panel panel--narrow">
+          <p class="kicker">LOCAL CO-OP · 本地同屏</p>
+          <h2>需要两个手柄</h2>
+          <p>
+            本地同屏由同一台电脑驱动两位玩家：<b>手柄 0 → P1 小取</b>，<b>手柄 1 → P2 小予</b>；键盘 / 鼠标只作为 P1 备用。
+            两位玩家各用各的镜头，画面左右分屏（Demo 里用一块画布演示输入）。
+          </p>
+          <div class="padline" id="local-pads" aria-live="polite"></div>
+          <div class="hint" style="margin-top: 14px">
+            <span data-gp="left-stick" data-gp-label="移动"></span>
+            <span data-gp="cross" data-gp-label="跳过 / 确认"></span>
+            <span data-gp="circle" data-gp-label="返回"></span>
+          </div>
+          <p class="footnote" id="local-hint" style="margin-top: 12px">检测手柄中…</p>
+          <div class="actions">
+            <button class="btn btn--primary btn--compact" type="button" id="btn-local-start" data-nav data-nav-initial disabled>
+              <span>开始冒险</span><span class="btn__arrow" aria-hidden="true">▸</span>
+            </button>
+            <button class="btn btn--ghost btn--compact" type="button" id="btn-local-back" data-nav data-nav-back>
+              <span>返回</span>
+            </button>
+          </div>
+          <p class="footnote" style="margin-top: 14px">单手柄时开始按钮不可用；请再接一个手柄（或用浏览器控制台注入虚拟手柄验收，见 docs/adventure/GAMEPAD.md）。</p>
+        </div>
+      </section>
+
+      <!-- ============ 局域网（演示） ============ -->
+      <section class="screen" id="screen-lan" aria-label="局域网双人（演示）" hidden>
+        <div class="panel panel--narrow">
+          <p class="kicker">LAN CO-OP · 局域网双人（演示）</p>
+          <h2>本机用第一个手柄</h2>
+          <p>
+            正式版会复用房间码 / 二维码 / Socket.IO 房间；本 Demo 用假房间演示纯手柄流程：
+            创建房间 → 出发 → 游戏（本机只控制 P1 小取）→ 暂停 → 重开 / 结束 → 返回。
+            局域网模式下第一个手柄与键鼠都归本机角色（slot 0）。
+          </p>
+          <div class="hint" style="margin: 14px 0">
+            <span data-gp="dpad" data-gp-label="选择"></span>
+            <span data-gp="cross" data-gp-label="确认"></span>
+            <span data-gp="circle" data-gp-label="返回"></span>
+            <span class="hint-sep">·</span>
+            <span>键盘：WASD / 方向键、Space、E、R、Q、Shift+E、C、Esc；鼠标拖动 / 滚轮控制相机。</span>
+          </div>
+          <div class="menu menu--row">
+            <button class="btn btn--cyan btn--compact" type="button" id="btn-lan-create" data-nav data-nav-initial>
+              <span>创建演示房间</span><span class="btn__arrow" aria-hidden="true">▸</span>
+            </button>
+            <button class="btn btn--ghost btn--compact" type="button" id="btn-lan-join" data-nav>
+              <span>加入房间（屏幕键盘）</span><span class="btn__arrow" aria-hidden="true">▸</span>
+            </button>
+            <button class="btn btn--ghost btn--compact" type="button" id="btn-lan-back" data-nav data-nav-back>
+              <span>返回</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ 屏幕键盘 ============ -->
+      <section class="screen" id="screen-join" aria-label="屏幕键盘" hidden>
+        <div class="panel panel--narrow">
+          <p class="kicker">JOIN ROOM · 输入 4 位暗号（演示）</p>
+          <h2>用方向键 + ✕ 输入</h2>
+          <p>屏幕键盘验证「网格空间导航 + 动态启用按钮」：输入满 4 位后「加入房间」才会启用。</p>
+          <div class="digits" id="join-digits" aria-live="polite">
+            <span class="digit"></span><span class="digit"></span><span class="digit"></span><span class="digit"></span>
+          </div>
+          <div class="keypad" id="keypad" data-nav-wrap>
+            <button type="button" data-nav data-nav-initial data-key="1">1</button>
+            <button type="button" data-nav data-key="2">2</button>
+            <button type="button" data-nav data-key="3">3</button>
+            <button type="button" data-nav data-key="4">4</button>
+            <button type="button" data-nav data-key="5">5</button>
+            <button type="button" data-nav data-key="6">6</button>
+            <button type="button" data-nav data-key="7">7</button>
+            <button type="button" data-nav data-key="8">8</button>
+            <button type="button" data-nav data-key="9">9</button>
+            <button type="button" data-nav data-key="clear" class="is-wide">清除</button>
+            <button type="button" data-nav data-key="0">0</button>
+            <button type="button" data-nav data-key="del" class="is-wide">删除</button>
+          </div>
+          <div class="actions">
+            <button class="btn btn--cyan btn--compact" type="button" id="btn-join-submit" data-nav disabled>
+              <span>加入房间</span><span class="btn__arrow" aria-hidden="true">▸</span>
+            </button>
+            <button class="btn btn--ghost btn--compact" type="button" id="btn-join-back" data-nav data-nav-back>
+              <span>返回</span>
+            </button>
+            <span class="join-display" id="join-state">已输入 0 / 4</span>
+          </div>
+          <p class="footnote" style="margin-top: 12px">这只是演示用屏幕键盘；正式版按 brief 用 roomManager 房间协议。</p>
+        </div>
+      </section>
+
+      <!-- ============ 房间（演示） ============ -->
+      <section class="screen" id="screen-room" aria-label="演示房间" hidden>
+        <div class="panel panel--narrow" style="text-align: center">
+          <p class="kicker">ROOM READY · 双人已就绪（演示）</p>
+          <h2 id="room-title">房间暗号</h2>
+          <p style="font-family: var(--display); font-size: clamp(44px, 7vw, 76px); font-weight: 900; letter-spacing: 0.22em; color: var(--mint); margin: 10px 0 4px" id="room-code">STAR</p>
+          <p id="room-desc">小取 &amp; 小予 已入座，自动 ready。房主按 ✕「出发」。</p>
+          <div class="menu" style="max-width: 380px; margin: 18px auto 0">
+            <button class="btn btn--pink" type="button" id="btn-room-start" data-nav data-nav-initial>
+              <span>出发！<small>进入输入验收关卡（本机 = P1 小取）</small></span><span class="btn__arrow" aria-hidden="true">▸</span>
+            </button>
+            <button class="btn btn--ghost btn--compact" type="button" id="btn-room-back" data-nav data-nav-back>
+              <span>返回</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ 操作说明 ============ -->
+      <section class="screen" id="screen-help" aria-label="操作说明" hidden>
+        <div class="panel">
+          <p class="kicker">HOW TO PLAY · 手柄优先 · 键鼠备用</p>
+          <h2>操作说明</h2>
+          <div class="control-grid">
+            <div class="control-card">
+              <h3>游戏内 · 手柄</h3>
+              <div class="control-row"><span data-gp="left-stick"></span> 移动（P1 / P2 各用自己手柄）</div>
+              <div class="control-row"><span data-gp="right-stick"></span> 视角 · <span data-gp="r3"></span> 重置相机</div>
+              <div class="control-row"><span data-gp="cross"></span> 跳跃（按住更高） · <span data-gp="square"></span> 借 / 予</div>
+              <div class="control-row"><span data-gp="triangle"></span> 切换物性 · <span data-gp="circle"></span> 互动（星门）</div>
+              <div class="control-row"><span data-gp="l1+square" data-gp-label="强制给自己"></span>（P2：即使附近有接收器 / 队友）</div>
+              <div class="control-row"><span data-gp="options"></span> 暂停 / 继续</div>
+            </div>
+            <div class="control-card">
+              <h3>游戏内 · 键盘 / 鼠标（P1 / LAN 本机）</h3>
+              <div class="control-row"><span class="keys">W A S D</span> / <span class="keys">↑ ↓ ← →</span> 移动</div>
+              <div class="control-row"><span class="keys">Space</span> 跳跃 · <span class="keys">E</span> 借 / 予 · <span class="keys">R</span> 切换</div>
+              <div class="control-row"><span class="keys">Q</span> 互动 · <span class="keys">Shift + E</span> 强制给自己</div>
+              <div class="control-row"><span class="keys">C</span> 重置相机 · <span class="keys">Esc</span> 暂停</div>
+              <div class="control-row">鼠标在画布上拖动 / 滚轮 = 相机；点菜单 = 鼠标原生操作。</div>
+            </div>
+            <div class="control-card">
+              <h3>菜单 · 手柄</h3>
+              <div class="control-row"><span data-gp="dpad"></span> / <span data-gp="left-stick"></span> 移动焦点（空间 + 列表 + 网格）</div>
+              <div class="control-row"><span data-gp="cross"></span> 确认 · <span data-gp="circle"></span> 返回 / 关闭</div>
+              <div class="control-row"><span data-gp="l1"></span> / <span data-gp="r1"></span> 切换页签（如页面支持）</div>
+              <div class="control-row"><span data-gp="options"></span> 暂停 / 返回（暂停菜单里 = 继续）</div>
+              <div class="control-row">焦点样式：粗描边 + 放大 + 暖金光；自动滚动到可见。</div>
+            </div>
+            <div class="control-card">
+              <h3>菜单 · 键盘</h3>
+              <div class="control-row"><span class="keys">↑ ↓ ← →</span> / <span class="keys">W A S D</span> 移动焦点</div>
+              <div class="control-row"><span class="keys">Enter</span> / <span class="keys">Space</span> 确认</div>
+              <div class="control-row"><span class="keys">Esc</span> / <span class="keys">Backspace</span> 返回</div>
+              <div class="control-row"><span class="keys">Q</span> / <span class="keys">PageUp</span>、<span class="keys">E</span> / <span class="keys">PageDown</span> 切换页签</div>
+              <div class="control-row">鼠标点击原生可用；Tab 保持系统焦点顺序。</div>
+            </div>
+          </div>
+          <div class="actions">
+            <button class="btn btn--primary btn--compact" type="button" id="btn-help-back" data-nav data-nav-back data-nav-initial>
+              <span>返回</span><span class="btn__arrow" aria-hidden="true">◂</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ 游戏（Demo） ============ -->
+      <section class="screen screen--game" id="screen-game" aria-label="游戏（演示）" hidden>
+        <div class="game-top">
+          <div class="game-title">
+            <span class="kicker">DEMO STAGE</span>
+            <b>借物镇 · 星光（输入验收）</b>
+          </div>
+          <div class="game-meta">
+            <span class="hud-pill" id="hud-mode"><i style="background: var(--mint); box-shadow: 0 0 8px var(--mint)"></i>本地同屏</span>
+            <span class="hud-pill" id="hud-pads">手柄 0</span>
+            <span class="timer" id="hud-timer">00:00</span>
+          </div>
+        </div>
+        <div class="chips">
+          <div class="chip chip--p1"><b>P1 小取</b><span id="hud-p1">物性袋：空 · 选中：—</span></div>
+          <div class="chip chip--p2" id="hud-p2-chip"><b>P2 小予</b><span id="hud-p2">物性袋：空 · 选中：—</span></div>
+        </div>
+        <div class="arena-wrap">
+          <canvas id="arena" width="1280" height="720" aria-label="演示场地：两只毛球精灵走到右侧的大星星处即可完成演示"></canvas>
+          <div class="overlay" id="pause-layer" hidden>
+            <div class="overlay-card" role="dialog" aria-modal="true" aria-labelledby="pause-title">
+              <p class="kicker">PAUSED · 已暂停</p>
+              <h2 id="pause-title">暂停</h2>
+              <p>游戏已暂停，计时停止。选择继续 / 重开本章 / 回到借物铺。</p>
+              <div class="menu">
+                <button class="btn btn--primary" type="button" id="pause-resume" data-nav data-nav-initial data-nav-back data-nav-pause>
+                  <span>继续游戏</span>
+                </button>
+                <button class="btn" type="button" id="pause-restart" data-nav>
+                  <span>重开本章</span>
+                </button>
+                <button class="btn" type="button" id="pause-quit" data-nav>
+                  <span>回到借物铺</span>
+                </button>
+              </div>
+              <p class="overlay-hint">
+                <span data-gp="options" data-gp-label="继续"></span>
+                <span data-gp="circle" data-gp-label="继续"></span>
+                <span data-gp="cross" data-gp-label="选择"></span>
+              </p>
+            </div>
+          </div>
+        </div>
+        <div class="game-hints">
+          <span><span data-gp="left-stick"></span> 移动</span>
+          <span><span data-gp="cross"></span> 跳跃</span>
+          <span><span data-gp="square"></span> 借/予</span>
+          <span><span data-gp="triangle"></span> 切换物性</span>
+          <span><span data-gp="circle"></span> 互动</span>
+          <span><span data-gp="l1+square" data-gp-label="强制给自己"></span></span>
+          <span><span data-gp="right-stick"></span> 相机 · <span data-gp="r3"></span> 回正</span>
+          <span><span data-gp="options"></span> 暂停</span>
+          <span class="sep">|</span>
+          <span>键盘 W A S D / Space / E / R / Q / Shift+E / C / Esc</span>
+          <span class="sep">|</span>
+          <span>目标：走到右侧大星星处（本地需两人都到）</span>
+        </div>
+      </section>
+
+      <!-- ============ 结算（Demo） ============ -->
+      <section class="screen screen--result" id="screen-result" aria-label="结算（演示）" hidden>
+        <div class="result-card">
+          <p class="kicker">DEMO COMPLETE · 验收完成</p>
+          <h1>星光重聚</h1>
+          <p id="result-desc">两只小毛球摸到了今晚的星星。这只是输入 Demo 的结算页；正式版的用时 / 星屑 / 弹弹王由 sim 提供。</p>
+          <div class="result-stats" id="result-stats"></div>
+          <div class="menu">
+            <button class="btn btn--primary" type="button" id="btn-result-again" data-nav data-nav-initial>
+              <span>再玩一次 <small>本地同屏需要 2 个手柄；键盘可作 P1 备用</small></span>
+            </button>
+            <button class="btn btn--ghost" type="button" id="btn-result-home" data-nav data-nav-back data-nav-pause>
+              <span>回到借物铺</span>
+            </button>
+          </div>
+          <p class="overlay-hint" style="margin-top: 14px">
+            <span data-gp="cross" data-gp-label="选择"></span>
+            <span data-gp="circle" data-gp-label="回到借物铺"></span>
+            <span data-gp="options" data-gp-label="回到借物铺"></span>
+          </p>
+        </div>
+      </section>
+    </main>
+    <div class="nav-debug" id="nav-debug" aria-hidden="true"></div>
+  </div>
+
+  <script type="module">
+    import { createInputManager } from './input.js';
+    import { createNav } from './nav.js';
+    import { upgradeGlyphs, glyphSvg } from './ps-glyphs.js';
+
+    /* ------------------------------------------------------------------ *
+     *  基础工具
+     * ------------------------------------------------------------------ */
+    const $ = (sel, root = document) => root.querySelector(sel);
+    const screens = {
+      title: $('#screen-title'),
+      local: $('#screen-local'),
+      lan: $('#screen-lan'),
+      join: $('#screen-join'),
+      room: $('#screen-room'),
+      help: $('#screen-help'),
+      game: $('#screen-game'),
+      result: $('#screen-result'),
+    };
+    const PROPS = ['float', 'bounce', 'slick', 'magnet'];
+    const PROP_NAMES = { float: '浮力', bounce: '弹力', slick: '滑力', magnet: '磁力' };
+    const PLAYER_NAMES = { 0: 'P1 小取', 1: 'P2 小予' };
+    const ARENA = { w: 1000, h: 560 };
+    const STAR = { x: 790, y: 400, r: 46 };
+    const STARTS = [{ x: 170, y: 430 }, { x: 310, y: 430 }];
+
+    /* ------------------------------------------------------------------ *
+     *  input / nav
+     * ------------------------------------------------------------------ */
+    const input = createInputManager({ mode: 'lan', mySlot: 0 });
+    const nav = createNav({ input });
+
+    // 提升 [data-gp] 提示为 PS 图标（幂等；动态插入的提示也可再次调用）
+    upgradeGlyphs(document);
+
+    const app = {
+      screen: 'title',
+      mode: 'lan',
+      connected: 0,
+      lastScreenBeforeGame: 'title',
+      lastNav: null,
+      localPads: 2,
+    };
+
+    function setDebug() {
+      const el = $('#nav-debug');
+      if (!el) return;
+      const focused = nav.getFocused && nav.getFocused();
+      const fid = focused && focused.id ? `#${focused.id}` : focused && focused.dataset && focused.dataset.gp ? `[data-gp=${focused.dataset.gp}]` : focused ? focused.tagName.toLowerCase() : '—';
+      el.textContent = `screen=${app.screen} · mode=${app.mode} · nav=${nav.isEnabled() ? 'on' : 'off'} · focus=${fid} · last=${app.lastNav || '—'}`;
+    }
+    document.addEventListener('adventure:nav', (e) => {
+      const d = (e && e.detail) || {};
+      app.lastNav = d.action || '?';
+      setDebug();
+    });
+
+    /* ------------------------------------------------------------------ *
+     *  顶部连接状态 / 本地同屏按钮
+     * ------------------------------------------------------------------ */
+    function updateConnectionUi() {
+      const count = input.getConnectedCount();
+      app.connected = count;
+      const chip = $('#pad-status');
+      if (chip) {
+        chip.classList.toggle('is-off', count === 0);
+        const txt = chip.querySelector('span');
+        if (txt) txt.textContent = `手柄 ${count} / 2`;
+      }
+      const localPads = $('#local-pads');
+      const startBtn = $('#btn-local-start');
+      if (localPads) {
+        const ok = count >= 2;
+        localPads.innerHTML = '';
+        const badge1 = document.createElement('span');
+        badge1.className = 'badge';
+        badge1.textContent = 'P1';
+        const b1 = document.createElement('span');
+        b1.className = count >= 1 ? 'ok' : 'warn';
+        b1.textContent = count >= 1 ? `手柄 0 已连接（共 ${count} 个手柄）` : '未检测到手柄 0';
+        const badge2 = document.createElement('span');
+        badge2.className = 'badge';
+        badge2.textContent = 'P2';
+        const b2 = document.createElement('span');
+        b2.className = count >= 2 ? 'ok' : 'warn';
+        b2.textContent = count >= 2 ? '手柄 1 已连接' : '未检测到手柄 1（本地同屏需要 2 个手柄）';
+        localPads.append(badge1, b1, badge2, b2);
+        if (startBtn) startBtn.disabled = !ok;
+        const hint = $('#local-hint');
+        if (hint) hint.textContent = ok ? '两个手柄就位！按 ✕ 开始冒险（键盘也可作为 P1 备用）。' : '再接一个手柄即可开始；键盘可作 P1 备用，但 P2 必须有手柄 1。';
+      }
+      const hudPads = $('#hud-pads');
+      if (hudPads) hudPads.textContent = `手柄 ${count}`;
+    }
+
+    input.on('connection', () => {
+      const before = app.connected;
+      updateConnectionUi();
+      if (app.screen === 'local' && before < 2 && app.connected >= 2) {
+        // 第二个手柄接入：若还在本地准备页，把焦点放到「开始冒险」
+        nav.refocus();
+      }
+      setDebug();
+    });
+    updateConnectionUi();
+
+    /* ------------------------------------------------------------------ *
+     *  界面切换
+     * ------------------------------------------------------------------ */
+    function showOnly(name) {
+      for (const [key, el] of Object.entries(screens)) el.hidden = key !== name;
+      app.screen = name;
+      setDebug();
+    }
+    function enterMenuScreen(name) {
+      showOnly(name);
+      if (!nav.isEnabled()) nav.setEnabled(true);
+      // 等布局/按钮状态稳定后再聚焦初始项
+      requestAnimationFrame(() => {
+        nav.refocus();
+        setDebug();
+      });
+    }
+    function goTitle() {
+      closeGame();
+      app.mode = 'lan';
+      input.setMode('lan', 0);
+      enterMenuScreen('title');
+    }
+
+    /* ------------------------------------------------------------------ *
+     *  Demo 游戏状态
+     * ------------------------------------------------------------------ */
+    let game = null;
+    let gameRaf = 0;
+    let lastTs = 0;
+    const counters = { jump: 0, jumpRelease: 0, ability: 0, selfAbility: 0, cycle: 0, interact: 0, pause: 0, cameraReset: 0 };
+
+    function makePlayerState(slot) {
+      return {
+        slot,
+        x: STARTS[slot].x,
+        y: STARTS[slot].y,
+        jumpY: 0,
+        vy: 0,
+        onGround: true,
+        camX: 0,
+        camY: 0,
+        interactPulse: 0,
+      };
+    }
+
+    function newGame(mode) {
+      const slots = mode === 'local' ? [0, 1] : [0];
+      return {
+        mode,
+        active: true,
+        paused: false,
+        elapsed: 0,
+        players: slots.map(makePlayerState),
+        bags: [[], []],
+        selected: [null, null],
+        nearStar: 0,
+        doorPulse: 0,
+        lastShot: 0,
+      };
+    }
+
+    function propText(slot) {
+      const bag = game.bags[slot] || [];
+      const sel = game.selected[slot];
+      const bagTxt = bag.length ? bag.map((p) => PROP_NAMES[p] || p).join(' · ') : '空';
+      return `物性袋：${bagTxt} · 选中：${sel ? PROP_NAMES[sel] || sel : '—'}`;
+    }
+    function updateHud() {
+      if (!game) return;
+      const t = Math.max(0, game.elapsed);
+      const sec = Math.floor(t);
+      const timer = $('#hud-timer');
+      if (timer) timer.textContent = `${String(Math.floor(sec / 60)).padStart(2, '0')}:${String(sec % 60).padStart(2, '0')}`;
+      const p1 = $('#hud-p1');
+      if (p1) p1.textContent = propText(0);
+      const p2 = $('#hud-p2');
+      if (p2) p2.textContent = propText(1);
+      const chip2 = $('#hud-p2-chip');
+      if (chip2) chip2.hidden = game.mode !== 'local';
+      const modePill = $('#hud-mode');
+      if (modePill) modePill.innerHTML = `<i style="background: var(--mint); box-shadow: 0 0 8px var(--mint)"></i>${game.mode === 'local' ? '本地同屏 · 双手柄' : '局域网（演示）· 本机 P1'}`;
+      const pads = $('#hud-pads');
+      if (pads) pads.textContent = `手柄 ${input.getConnectedCount()}`;
+    }
+
+    /* ------------------------------ 画布绘制 ------------------------------ */
+    const canvas = $('#arena');
+    const ctx = canvas && canvas.getContext ? canvas.getContext('2d') : null;
+    const BG_STARS = (() => {
+      let s = 20261225;
+      const rnd = () => {
+        s = (s * 1664525 + 1013904223) >>> 0;
+        return s / 4294967296;
+      };
+      return Array.from({ length: 90 }, () => ({ x: rnd() * 1200 - 100, y: rnd() * 620 - 60, r: 0.7 + rnd() * 1.8, tw: rnd() * 6.28 }));
+    })();
+
+    function starPath(c, cx, cy, outer, inner, points = 5, rot = -Math.PI / 2) {
+      c.beginPath();
+      for (let i = 0; i < points * 2; i += 1) {
+        const r = i % 2 === 0 ? outer : inner;
+        const a = rot + (i * Math.PI) / points;
+        const x = cx + Math.cos(a) * r;
+        const y = cy + Math.sin(a) * r;
+        if (i === 0) c.moveTo(x, y);
+        else c.lineTo(x, y);
+      }
+      c.closePath();
+    }
+
+    function drawArena(now) {
+      if (!ctx || !canvas) return;
+      const dpr = Math.min(2, window.devicePixelRatio || 1);
+      const cw = canvas.clientWidth || 960;
+      const ch = canvas.clientHeight || 540;
+      if (canvas.width !== Math.round(cw * dpr) || canvas.height !== Math.round(ch * dpr)) {
+        canvas.width = Math.round(cw * dpr);
+        canvas.height = Math.round(ch * dpr);
+      }
+      const t = now / 1000;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      // 背景
+      const bg = ctx.createLinearGradient(0, 0, 0, ch);
+      bg.addColorStop(0, '#0c1130');
+      bg.addColorStop(0.55, '#120d2a');
+      bg.addColorStop(1, '#070612');
+      ctx.fillStyle = bg;
+      ctx.fillRect(0, 0, cw, ch);
+
+      const scale = Math.min(cw / ARENA.w, ch / ARENA.h);
+      const ox = (cw - ARENA.w * scale) / 2;
+      const oy = (ch - ARENA.h * scale) / 2;
+      ctx.save();
+      ctx.translate(ox, oy);
+      ctx.scale(scale, scale);
+
+      // 相机视差（右摇杆 / 鼠标 / C 回正）
+      const cam = game && game.players[0] ? game.players[0] : { camX: 0, camY: 0 };
+      const camX = cam.camX || 0;
+      const camY = cam.camY || 0;
+      ctx.save();
+      ctx.translate(-camX * 26, -camY * 18);
+
+      // 夜空星星
+      for (const s of BG_STARS) {
+        const tw = 0.55 + 0.35 * Math.sin(t * 1.5 + s.tw);
+        ctx.globalAlpha = tw;
+        ctx.fillStyle = s.r > 1.8 ? '#ffd7a0' : s.r > 1.3 ? '#9ff7ea' : '#fff4e6';
+        ctx.beginPath();
+        ctx.arc(s.x + camX * 8, s.y + camY * 8, s.r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.globalAlpha = 1;
+
+      // 月亮光晕
+      const moon = ctx.createRadialGradient(840, 90, 10, 840, 90, 190);
+      moon.addColorStop(0, 'rgba(255, 226, 168, 0.5)');
+      moon.addColorStop(0.4, 'rgba(255, 205, 140, 0.16)');
+      moon.addColorStop(1, 'rgba(255, 205, 140, 0)');
+      ctx.fillStyle = moon;
+      ctx.fillRect(600, -120, 500, 450);
+      ctx.fillStyle = '#ffe7b8';
+      ctx.beginPath();
+      ctx.arc(840, 90, 32, 0, Math.PI * 2);
+      ctx.fill();
+
+      // 远处云海 / 平台
+      ctx.fillStyle = 'rgba(46, 36, 96, 0.55)';
+      ctx.beginPath();
+      ctx.moveTo(-60, 470);
+      ctx.bezierCurveTo(160, 420, 280, 470, 420, 455);
+      ctx.bezierCurveTo(600, 435, 720, 480, 920, 452);
+      ctx.bezierCurveTo(1020, 438, 1120, 450, 1200, 470);
+      ctx.lineTo(1200, 640);
+      ctx.lineTo(-60, 640);
+      ctx.closePath();
+      ctx.fill();
+
+      // 地面
+      const ground = ctx.createLinearGradient(0, 470, 0, 580);
+      ground.addColorStop(0, '#1b1740');
+      ground.addColorStop(0.16, '#13102c');
+      ground.addColorStop(1, '#090716');
+      ctx.fillStyle = ground;
+      ctx.fillRect(-80, 486, 1200, 120);
+      ctx.strokeStyle = 'rgba(124, 247, 212, 0.22)';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(-80, 486);
+      ctx.lineTo(1120, 486);
+      ctx.stroke();
+      // 地砖透视线
+      ctx.strokeStyle = 'rgba(255, 244, 230, 0.06)';
+      ctx.lineWidth = 1.5;
+      for (let i = 0; i < 12; i += 1) {
+        const x = 80 + i * 80;
+        ctx.beginPath();
+        ctx.moveTo(x, 486);
+        ctx.lineTo(x + (x - 520) * 0.4, 640);
+        ctx.stroke();
+      }
+
+      // 星门（互动装饰）
+      const doorPulse = game ? game.doorPulse : 0;
+      for (let i = 0; i < 3; i += 1) {
+        ctx.strokeStyle = `rgba(179, 136, 255, ${0.34 - i * 0.08 + doorPulse * 0.35})`;
+        ctx.lineWidth = 3 - i * 0.6;
+        ctx.beginPath();
+        ctx.arc(520, 420, 44 + i * 16 + Math.sin(t * 2 + i) * 3 + doorPulse * 10, 0, Math.PI * 2);
+        ctx.stroke();
+      }
+      ctx.fillStyle = 'rgba(255, 244, 230, 0.5)';
+      ctx.font = "700 15px 'Microsoft YaHei UI', sans-serif";
+      ctx.textAlign = 'center';
+      ctx.fillText('星门（演示装饰）', 520, 386);
+
+      // 目标大星星
+      const near = game && game.nearStar > 0 ? 1 : 0;
+      const pulse = 1 + Math.sin(t * 3.2) * 0.05 + near * 0.06;
+      const sglow = ctx.createRadialGradient(STAR.x, STAR.y - 26, 4, STAR.x, STAR.y - 26, 110);
+      sglow.addColorStop(0, 'rgba(255, 226, 150, 0.6)');
+      sglow.addColorStop(0.45, 'rgba(255, 190, 90, 0.2)');
+      sglow.addColorStop(1, 'rgba(255, 190, 90, 0)');
+      ctx.fillStyle = sglow;
+      ctx.beginPath();
+      ctx.arc(STAR.x, STAR.y - 26, 120, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.save();
+      ctx.translate(STAR.x, STAR.y - 26);
+      ctx.scale(pulse, pulse);
+      ctx.rotate(Math.sin(t * 1.4) * 0.07);
+      starPath(ctx, 0, 0, 52, 23);
+      const sfill = ctx.createLinearGradient(0, -50, 0, 50);
+      sfill.addColorStop(0, '#fff7d6');
+      sfill.addColorStop(0.5, '#ffd76a');
+      sfill.addColorStop(1, '#ffab3d');
+      ctx.fillStyle = sfill;
+      ctx.fill();
+      ctx.strokeStyle = '#2a1430';
+      ctx.lineWidth = 5;
+      ctx.lineJoin = 'round';
+      ctx.stroke();
+      ctx.restore();
+      ctx.fillStyle = 'rgba(255, 244, 230, 0.72)';
+      ctx.font = "800 16px 'Microsoft YaHei UI', sans-serif";
+      ctx.fillText('星光（两人都到这里）', STAR.x, STAR.y + 52);
+
+      // 玩家
+      if (game) {
+        for (const p of game.players) {
+          const col = p.slot === 0 ? { a: '#ff9ab8', b: '#ff5c8a', c: '#8f163e', glow: 'rgba(255,92,138,.5)' } : { a: '#b8fbff', b: '#3ee6ff', c: '#0a5f78', glow: 'rgba(62,230,255,.5)' };
+          // 影子
+          ctx.fillStyle = 'rgba(0,0,0,0.42)';
+          ctx.beginPath();
+          ctx.ellipse(p.x, p.y + 8, 30 - p.jumpY * 0.05, 10 - p.jumpY * 0.02, 0, 0, Math.PI * 2);
+          ctx.fill();
+          const by = p.y - 32 - p.jumpY;
+          // 交互脉冲
+          if (p.interactPulse > 0) {
+            ctx.strokeStyle = `rgba(255, 244, 230, ${p.interactPulse * 0.8})`;
+            ctx.lineWidth = 3;
+            ctx.beginPath();
+            ctx.arc(p.x, by, 44 + (0.5 - p.interactPulse) * 60, 0, Math.PI * 2);
+            ctx.stroke();
+          }
+          // 光环
+          const glow = ctx.createRadialGradient(p.x, by, 8, p.x, by, 62);
+          glow.addColorStop(0, col.glow);
+          glow.addColorStop(1, 'rgba(0,0,0,0)');
+          ctx.fillStyle = glow;
+          ctx.beginPath();
+          ctx.arc(p.x, by, 64, 0, Math.PI * 2);
+          ctx.fill();
+          // 耳朵
+          ctx.fillStyle = col.b;
+          ctx.strokeStyle = '#160c28';
+          ctx.lineWidth = 4;
+          ctx.beginPath();
+          ctx.ellipse(p.x - 16, by - 32, 9, 17, -0.35, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.stroke();
+          ctx.beginPath();
+          ctx.ellipse(p.x + 16, by - 32, 9, 17, 0.35, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.stroke();
+          // 身体
+          const body = ctx.createLinearGradient(p.x - 28, by - 28, p.x + 26, by + 30);
+          body.addColorStop(0, col.a);
+          body.addColorStop(0.55, col.b);
+          body.addColorStop(1, col.c);
+          ctx.fillStyle = body;
+          ctx.beginPath();
+          ctx.arc(p.x, by, 30, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.lineWidth = 4.5;
+          ctx.strokeStyle = '#160c28';
+          ctx.stroke();
+          // 高光
+          ctx.fillStyle = 'rgba(255,255,255,0.35)';
+          ctx.beginPath();
+          ctx.ellipse(p.x - 11, by - 15, 10, 6, -0.5, 0, Math.PI * 2);
+          ctx.fill();
+          // 眼睛 / 嘴
+          ctx.fillStyle = '#160c28';
+          ctx.beginPath();
+          ctx.ellipse(p.x - 10, by - 2, 4.5, 5.5, 0, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.beginPath();
+          ctx.ellipse(p.x + 10, by - 2, 4.5, 5.5, 0, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.fillStyle = '#fff4e6';
+          ctx.beginPath();
+          ctx.arc(p.x - 8.5, by - 4, 1.5, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.beginPath();
+          ctx.arc(p.x + 11.5, by - 4, 1.5, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.strokeStyle = '#160c28';
+          ctx.lineWidth = 2.6;
+          ctx.lineCap = 'round';
+          ctx.beginPath();
+          ctx.arc(p.x, by + 4, 7, 0.15 * Math.PI, 0.85 * Math.PI);
+          ctx.stroke();
+          // 名牌
+          ctx.font = "900 15px 'Microsoft YaHei UI', sans-serif";
+          ctx.textAlign = 'center';
+          const label = PLAYER_NAMES[p.slot] || `P${p.slot + 1}`;
+          const tw = ctx.measureText(label).width + 20;
+          ctx.fillStyle = 'rgba(8, 6, 20, 0.82)';
+          ctx.beginPath();
+          ctx.roundRect(p.x - tw / 2, p.y + 16, tw, 24, 12);
+          ctx.fill();
+          ctx.strokeStyle = col.b;
+          ctx.lineWidth = 1.5;
+          ctx.stroke();
+          ctx.fillStyle = '#fff4e6';
+          ctx.fillText(label, p.x, p.y + 33);
+        }
+      }
+
+      ctx.restore();
+      ctx.restore();
+    }
+
+    /* ------------------------------ 游戏逻辑 ------------------------------ */
+    function addProp(slot) {
+      const bag = game.bags[slot];
+      const next = PROPS.find((p) => !bag.includes(p));
+      if (!next) return false;
+      bag.push(next);
+      game.selected[slot] = next;
+      return true;
+    }
+    function cycleProp(slot) {
+      const bag = game.bags[slot];
+      if (!bag.length) return;
+      const idx = bag.indexOf(game.selected[slot]);
+      game.selected[slot] = bag[(idx + 1 + bag.length) % bag.length];
+    }
+
+    function updateGame(dt) {
+      if (!game || !game.active || game.paused) return;
+      game.elapsed += dt;
+      if (game.doorPulse > 0) game.doorPulse = Math.max(0, game.doorPulse - dt);
+      for (const p of game.players) {
+        if (p.interactPulse > 0) p.interactPulse = Math.max(0, p.interactPulse - dt);
+      }
+      const slotList = game.mode === 'local' ? [0, 1] : [0];
+      for (const slot of slotList) {
+        const g = input.getGameplay(slot);
+        const p = game.players.find((x) => x.slot === slot);
+        if (!p) continue;
+
+        // 移动：摇杆 / 键盘 / D-pad（Demo 里直接对应画面右/上）
+        p.x = Math.max(52, Math.min(ARENA.w - 52, p.x + g.moveX * 250 * dt));
+        p.y = Math.max(150, Math.min(ARENA.h - 40, p.y - g.moveY * 250 * dt));
+
+        // 跳（按住更高，松开截断）
+        if (g.jumpPressed) {
+          counters.jump += 1;
+          if (p.onGround) {
+            p.vy = 560;
+            p.onGround = false;
+          }
+        }
+        if (g.jumpReleased) {
+          counters.jumpRelease += 1;
+          if (p.vy > 0) p.vy *= 0.42;
+        }
+        if (!p.onGround) {
+          p.jumpY += p.vy * dt;
+          p.vy -= 1500 * dt;
+          if (p.jumpY <= 0) {
+            p.jumpY = 0;
+            p.vy = 0;
+            p.onGround = true;
+          }
+        }
+
+        // 借/予、强制给自己、切换物性、互动
+        if (g.abilityPressed) {
+          counters.ability += 1;
+          if (g.selfAbilityPressed) counters.selfAbility += 1;
+          addProp(slot);
+        }
+        if (g.cyclePressed) {
+          counters.cycle += 1;
+          cycleProp(slot);
+        }
+        if (g.interactPressed) {
+          counters.interact += 1;
+          p.interactPulse = 0.5;
+          game.doorPulse = 0.6;
+        }
+        if (g.cameraResetPressed) {
+          counters.cameraReset += 1;
+          p.camX = 0;
+          p.camY = 0;
+        }
+        // 相机（右摇杆 / 鼠标脉冲）
+        p.camX = Math.max(-1.4, Math.min(1.4, p.camX + g.cameraX * 1.5 * dt));
+        p.camY = Math.max(-1.4, Math.min(1.4, p.camY + g.cameraY * 1.1 * dt));
+
+        // 暂停：Options / Esc（任意玩家）
+        if (g.pausePressed) {
+          counters.pause += 1;
+          enterPause();
+          return;
+        }
+      }
+
+      // 本地：两位都要到星星；LAN 演示：本机 P1 到即可
+      const allNear = game.players.every((p) => Math.hypot(p.x - STAR.x, p.y - STAR.y) <= STAR.r + 8);
+      if (allNear) {
+        game.nearStar += dt;
+        if (game.nearStar >= 0.4) finishDemo();
+      } else {
+        game.nearStar = 0;
+      }
+    }
+
+    function gameFrame(ts) {
+      gameRaf = 0;
+      if (!game || !game.active) return;
+      const dt = Math.min(0.05, Math.max(0, (ts - lastTs) / 1000));
+      lastTs = ts;
+      updateGame(dt);
+      if (!game || !game.active) return; // finishDemo 可能已结束
+      drawArena(ts);
+      updateHud();
+      gameRaf = requestAnimationFrame(gameFrame);
+    }
+
+    /* ------------------------------------------------------------------ *
+     *  进入 / 暂停 / 重开 / 结束 / 返回
+     * ------------------------------------------------------------------ */
+    function closeGame() {
+      if (gameRaf) cancelAnimationFrame(gameRaf);
+      gameRaf = 0;
+      if (game) {
+        game.active = false;
+        game.paused = false;
+      }
+      game = null;
+      const pause = $('#pause-layer');
+      if (pause) pause.hidden = true;
+    }
+
+    function startGame(mode) {
+      app.mode = mode;
+      app.lastGameMode = mode;
+      input.setMode(mode, 0);
+      closeGame();
+      counters.jump = 0;
+      counters.jumpRelease = 0;
+      counters.ability = 0;
+      counters.selfAbility = 0;
+      counters.cycle = 0;
+      counters.interact = 0;
+      counters.pause = 0;
+      counters.cameraReset = 0;
+      game = newGame(mode);
+      showOnly('game');
+      const pause = $('#pause-layer');
+      if (pause) pause.hidden = true;
+      if (nav.isEnabled()) nav.setEnabled(false);
+      else input.setGameplayEnabled(true);
+      input.flushEdges();
+      updateHud();
+      lastTs = performance.now();
+      gameRaf = requestAnimationFrame(gameFrame);
+      setDebug();
+    }
+
+    function enterPause() {
+      if (!game || !game.active || game.paused) return;
+      game.paused = true;
+      const pause = $('#pause-layer');
+      if (pause) pause.hidden = false;
+      nav.setEnabled(true);
+      requestAnimationFrame(() => {
+        nav.refocus();
+        setDebug();
+      });
+    }
+
+    function resumeGame() {
+      if (!game || !game.active || !game.paused) return;
+      game.paused = false;
+      const pause = $('#pause-layer');
+      if (pause) pause.hidden = true;
+      nav.setEnabled(false);
+      input.flushEdges();
+      lastTs = performance.now();
+      setDebug();
+    }
+
+    function restartAct() {
+      if (!game) return;
+      const mode = game.mode;
+      game = newGame(mode);
+      counters.jump = 0;
+      counters.jumpRelease = 0;
+      counters.ability = 0;
+      counters.selfAbility = 0;
+      counters.cycle = 0;
+      counters.interact = 0;
+      counters.pause = 0;
+      counters.cameraReset = 0;
+      const pause = $('#pause-layer');
+      if (pause) pause.hidden = true;
+      nav.setEnabled(false); // 自动重新启用 gameplay input
+      input.flushEdges();
+      updateHud();
+      lastTs = performance.now();
+      setDebug();
+    }
+
+    function finishDemo() {
+      if (!game || !game.active) return;
+      const result = {
+        mode: game.mode,
+        timeMs: Math.round(game.elapsed * 1000),
+        bags: game.bags.map((b) => b.slice()),
+        counts: { ...counters },
+      };
+      app.lastResult = result;
+      closeGame();
+      const sec = Math.round(result.timeMs / 1000);
+      const stats = $('#result-stats');
+      if (stats) {
+        stats.innerHTML = '';
+        const items = [
+          `用时 ${String(Math.floor(sec / 60)).padStart(2, '0')}:${String(sec % 60).padStart(2, '0')}`,
+          result.mode === 'local' ? '本地同屏 · 2P' : '局域网演示 · P1',
+          `借到物性 ${result.bags.flat().length} 种`,
+          `跳跃 ${result.counts.jump} 次`,
+          `暂停 ${result.counts.pause} 次`,
+        ];
+        for (const text of items) {
+          const s = document.createElement('span');
+          s.textContent = text;
+          stats.appendChild(s);
+        }
+      }
+      const desc = $('#result-desc');
+      if (desc) {
+        desc.textContent =
+          result.mode === 'local'
+            ? '两只小毛球一起摸到了今晚的星星。正式版会由 sim 提供用时 / 星屑 / 弹弹王数据。'
+            : '本机的小取先摸到了星星（局域网演示只有本机 P1）。正式版会等两位玩家合作完成。';
+      }
+      enterMenuScreen('result');
+    }
+
+    /* ------------------------------------------------------------------ *
+     *  屏幕键盘（演示）
+     * ------------------------------------------------------------------ */
+    let joinDigits = '';
+    let roomCode = 'STAR';
+    function refreshJoin() {
+      const digits = Array.from(document.querySelectorAll('#join-digits .digit'));
+      digits.forEach((el, i) => {
+        el.textContent = joinDigits[i] || '';
+        el.classList.toggle('is-filled', !!joinDigits[i]);
+      });
+      const submit = $('#btn-join-submit');
+      if (submit) submit.disabled = joinDigits.length !== 4;
+      const st = $('#join-state');
+      if (st) st.textContent = `已输入 ${joinDigits.length} / 4`;
+    }
+    function joinKey(key) {
+      if (key === 'clear') joinDigits = '';
+      else if (key === 'del') joinDigits = joinDigits.slice(0, -1);
+      else if (/^[0-9]$/.test(key) && joinDigits.length < 4) joinDigits += key;
+      refreshJoin();
+    }
+    function openRoom(byJoin) {
+      roomCode = byJoin && joinDigits.length === 4 ? joinDigits : 'STAR';
+      const codeEl = $('#room-code');
+      if (codeEl) codeEl.textContent = roomCode;
+      const titleEl = $('#room-title');
+      if (titleEl) titleEl.textContent = byJoin ? '已加入房间（演示）' : '房间已创建（演示）';
+      enterMenuScreen('room');
+    }
+
+    /* ------------------------------------------------------------------ *
+     *  按钮绑定（鼠标 / 触摸 / 手柄确认 click 都走这里）
+     * ------------------------------------------------------------------ */
+    $('#btn-local').addEventListener('click', () => {
+      updateConnectionUi();
+      enterMenuScreen('local');
+    });
+    $('#btn-local-back').addEventListener('click', () => enterMenuScreen('title'));
+    $('#btn-local-start').addEventListener('click', () => {
+      if (input.getConnectedCount() < 2) return;
+      startGame('local');
+    });
+    $('#btn-lan').addEventListener('click', () => enterMenuScreen('lan'));
+    $('#btn-lan-back').addEventListener('click', () => enterMenuScreen('title'));
+    $('#btn-lan-create').addEventListener('click', () => openRoom(false));
+    $('#btn-lan-join').addEventListener('click', () => {
+      joinDigits = '';
+      refreshJoin();
+      enterMenuScreen('join');
+    });
+    $('#btn-help').addEventListener('click', () => enterMenuScreen('help'));
+    $('#btn-help-back').addEventListener('click', () => enterMenuScreen('title'));
+    $('#keypad').addEventListener('click', (e) => {
+      const b = e.target && e.target.closest ? e.target.closest('button[data-key]') : null;
+      if (b) joinKey(b.dataset.key);
+    });
+    $('#btn-join-submit').addEventListener('click', () => {
+      if (joinDigits.length === 4) openRoom(true);
+    });
+    $('#btn-join-back').addEventListener('click', () => enterMenuScreen('lan'));
+    $('#btn-room-start').addEventListener('click', () => startGame('lan'));
+    $('#btn-room-back').addEventListener('click', () => enterMenuScreen('lan'));
+    $('#pause-resume').addEventListener('click', () => resumeGame());
+    $('#pause-restart').addEventListener('click', () => restartAct());
+    $('#pause-quit').addEventListener('click', () => goTitle());
+    $('#btn-result-again').addEventListener('click', () => {
+      if (app.lastGameMode === 'local' && input.getConnectedCount() < 2) {
+        updateConnectionUi();
+        enterMenuScreen('local');
+        return;
+      }
+      startGame(app.lastGameMode || 'lan');
+    });
+    $('#btn-result-home').addEventListener('click', () => goTitle());
+
+    // 结果页的 Options 也应「回到借物铺」（与 data-nav-pause 的语义一致）
+    const resultScreen = $('#screen-result');
+    resultScreen.addEventListener('click', (e) => {
+      // no-op，占位：结果页按钮由各自 handler 处理
+    });
+
+    /* ------------------------------------------------------------------ *
+     *  调试句柄（只读；E2E / QA 用）
+     * ------------------------------------------------------------------ */
+    window.__gamepadDemo = {
+      version: 1,
+      input,
+      nav,
+      getState() {
+        const focused = nav.getFocused && nav.getFocused();
+        return {
+          screen: app.screen,
+          mode: app.mode,
+          connected: input.getConnectedCount(),
+          connectedGamepads: input.getConnectedGamepads(),
+          navEnabled: nav.isEnabled(),
+          gameplayEnabled: input.isGameplayEnabled(),
+          focusedId: focused && focused.id ? focused.id : null,
+          focusedText: focused ? (focused.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 40) : null,
+          lastNav: app.lastNav,
+          joinDigits,
+          game: game
+            ? {
+                mode: game.mode,
+                active: game.active,
+                paused: game.paused,
+                elapsed: +game.elapsed.toFixed(3),
+                players: game.players.map((p) => ({ slot: p.slot, x: +p.x.toFixed(2), y: +p.y.toFixed(2), jumpY: +p.jumpY.toFixed(2), onGround: p.onGround, camX: +p.camX.toFixed(3), camY: +p.camY.toFixed(3) })),
+                bags: game.bags.map((b) => b.slice()),
+                selected: game.selected.slice(),
+                nearStar: +game.nearStar.toFixed(3),
+              }
+            : null,
+          lastResult: app.lastResult || null,
+          counters: { ...counters },
+          debugLine: ($('#nav-debug') && $('#nav-debug').textContent) || '',
+        };
+      },
+    };
+
+    /* ------------------------------------------------------------------ *
+     *  启动：显示标题并使能 nav（会同步禁用 input 的 gameplay 输入）
+     * ------------------------------------------------------------------ */
+    refreshJoin();
+    showOnly('title');
+    nav.setEnabled(true);
+    requestAnimationFrame(() => {
+      nav.refocus();
+      setDebug();
+    });
+    // 页面隐藏时若正在游戏，不会自动暂停（交给 shell 的暂停策略）；Demo 里只做输入清理。
+    window.addEventListener('pagehide', () => {
+      closeGame();
+    });
+  </script>
+</body>
+</html>

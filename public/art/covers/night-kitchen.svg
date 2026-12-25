@@ -1,0 +1,582 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 800" width="1280" height="800" role="img" aria-labelledby="nk-title nk-desc">
+  <title id="nk-title">深夜食堂 NIGHT KITCHEN 机台封面</title>
+  <desc id="nk-desc">午夜街角亮着暖橙灯光的深夜食堂：条纹雨棚与暖帘下，戴厨师帽的橘猫掌勺、小团子探头，一大碗热气腾腾的拉面端上木台，筷子挑起面条，蒸汽与纸灯笼一起发亮。</desc>
+  <defs>
+    <linearGradient id="nk-bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0d0618" />
+      <stop offset=".34" stop-color="#1d0c2a" />
+      <stop offset=".62" stop-color="#3a1530" />
+      <stop offset=".86" stop-color="#67242e" />
+      <stop offset="1" stop-color="#2a0f1c" />
+    </linearGradient>
+    <radialGradient id="nk-warm-bg" cx="52%" cy="56%" r="62%">
+      <stop offset="0" stop-color="#ffd28a" stop-opacity=".52" />
+      <stop offset=".45" stop-color="#ff8a4a" stop-opacity=".24" />
+      <stop offset="1" stop-color="#ff6a3c" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="nk-interior" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffd58f" />
+      <stop offset=".45" stop-color="#ffab5c" />
+      <stop offset=".82" stop-color="#d3653a" />
+      <stop offset="1" stop-color="#7e3326" />
+    </linearGradient>
+    <linearGradient id="nk-wood" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#4a2420" />
+      <stop offset=".45" stop-color="#8a4a30" />
+      <stop offset="1" stop-color="#3c1c1c" />
+    </linearGradient>
+    <linearGradient id="nk-counter-top" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#d18a50" />
+      <stop offset="1" stop-color="#8f4a2e" />
+    </linearGradient>
+    <linearGradient id="nk-counter-front" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#663026" />
+      <stop offset=".5" stop-color="#43201d" />
+      <stop offset="1" stop-color="#220f14" />
+    </linearGradient>
+    <linearGradient id="nk-bowl" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ec5a48" />
+      <stop offset=".42" stop-color="#c2323a" />
+      <stop offset="1" stop-color="#761a28" />
+    </linearGradient>
+    <radialGradient id="nk-broth" cx="46%" cy="38%" r="68%">
+      <stop offset="0" stop-color="#ffe7a6" />
+      <stop offset=".42" stop-color="#ffc164" />
+      <stop offset=".8" stop-color="#f2933f" />
+      <stop offset="1" stop-color="#d96c2a" />
+    </radialGradient>
+    <radialGradient id="nk-lantern" cx="42%" cy="36%" r="70%">
+      <stop offset="0" stop-color="#fff0b8" />
+      <stop offset=".4" stop-color="#ffb85c" />
+      <stop offset=".8" stop-color="#ff6a4a" />
+      <stop offset="1" stop-color="#c2332e" />
+    </radialGradient>
+    <linearGradient id="nk-egg-white" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fffaf0" />
+      <stop offset="1" stop-color="#f2dcb8" />
+    </linearGradient>
+    <linearGradient id="nk-pork" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#e28a58" />
+      <stop offset=".5" stop-color="#c9683f" />
+      <stop offset="1" stop-color="#9a422a" />
+    </linearGradient>
+    <linearGradient id="nk-title-veil" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0a0513" stop-opacity="0" />
+      <stop offset=".16" stop-color="#0a0513" stop-opacity=".62" />
+      <stop offset=".42" stop-color="#080410" stop-opacity=".92" />
+      <stop offset="1" stop-color="#06030c" stop-opacity=".98" />
+    </linearGradient>
+    <linearGradient id="nk-side-veil" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#07040f" stop-opacity=".8" />
+      <stop offset=".52" stop-color="#07040f" stop-opacity=".34" />
+      <stop offset="1" stop-color="#07040f" stop-opacity="0" />
+    </linearGradient>
+    <linearGradient id="nk-gold" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#fff4e6" />
+      <stop offset=".5" stop-color="#ffd38a" />
+      <stop offset="1" stop-color="#ffb85c" />
+    </linearGradient>
+    <radialGradient id="nk-vig" cx="50%" cy="46%" r="72%">
+      <stop offset=".55" stop-color="#000" stop-opacity="0" />
+      <stop offset="1" stop-color="#000" stop-opacity=".62" />
+    </radialGradient>
+
+    <pattern id="nk-stripes" width="96" height="12" patternUnits="userSpaceOnUse">
+      <rect width="96" height="12" fill="#c8423a" />
+      <rect x="48" width="48" height="12" fill="#ffe1bd" />
+    </pattern>
+    <pattern id="nk-woodgrain" width="120" height="26" patternUnits="userSpaceOnUse">
+      <path d="M0 7 C 30 3 60 10 120 6 M0 17 C 40 21 80 13 120 18" fill="none" stroke="#2a1016" stroke-width="2" opacity=".5" />
+      <path d="M20 22 C 50 19 80 24 110 22" fill="none" stroke="#ffb072" stroke-width="1.4" opacity=".22" />
+    </pattern>
+    <pattern id="nk-halftone" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(22)">
+      <circle cx="3.5" cy="3.5" r="2.7" fill="#ffcf8a" />
+    </pattern>
+    <pattern id="nk-scan" width="4" height="4" patternUnits="userSpaceOnUse">
+      <rect width="4" height="1.4" fill="#000" opacity=".5" />
+    </pattern>
+
+    <filter id="nk-glow" x="-80%" y="-80%" width="260%" height="260%">
+      <feGaussianBlur stdDeviation="12" result="b" />
+      <feMerge><feMergeNode in="b" /><feMergeNode in="b" /><feMergeNode in="SourceGraphic" /></feMerge>
+    </filter>
+    <filter id="nk-glow-soft" x="-80%" y="-80%" width="260%" height="260%">
+      <feGaussianBlur stdDeviation="7" result="b" />
+      <feMerge><feMergeNode in="b" /><feMergeNode in="SourceGraphic" /></feMerge>
+    </filter>
+    <filter id="nk-bloom" x="-80%" y="-80%" width="260%" height="260%">
+      <feGaussianBlur stdDeviation="26" />
+    </filter>
+    <filter id="nk-blur" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="9" />
+    </filter>
+    <filter id="nk-grain" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency=".82" numOctaves="2" seed="1212" stitchTiles="stitch" />
+      <feColorMatrix type="saturate" values="0" />
+      <feComponentTransfer><feFuncA type="linear" slope=".6" /></feComponentTransfer>
+    </filter>
+
+    <clipPath id="nk-frame"><rect width="1280" height="800" /></clipPath>
+    <clipPath id="nk-awning"><path d="M 196 198 H 1084 L 1128 300 H 152 Z" /></clipPath>
+    <clipPath id="nk-broth-clip"><ellipse cx="770" cy="590" rx="204" ry="53" /></clipPath>
+    <clipPath id="nk-bowl-clip"><path d="M 548 592 C 556 650 610 700 692 720 C 730 728 810 728 848 720 C 930 700 984 650 992 592 Z" /></clipPath>
+  </defs>
+
+  <g clip-path="url(#nk-frame)">
+    <!-- ===== SKY / STREET ===== -->
+    <rect width="1280" height="800" fill="url(#nk-bg)" />
+    <rect width="1280" height="800" fill="url(#nk-warm-bg)" />
+    <g fill="#fff4e6">
+      <circle cx="60" cy="52" r="1.8" /><circle cx="132" cy="96" r="1.4" /><circle cx="742" cy="40" r="1.6" /><circle cx="980" cy="52" r="1.5" /><circle cx="1060" cy="30" r="1.2" />
+      <circle cx="1210" cy="210" r="1.6" /><circle cx="34" cy="230" r="1.4" /><circle cx="1200" cy="430" r="1.3" /><circle cx="80" cy="400" r="1.4" />
+      <path d="M 222 34 l 4 10 10 4 -10 4 -4 10 -4 -10 -10 -4 10 -4 z" opacity=".8" />
+      <path d="M 1188 316 l 3.4 9 9 3.4 -9 3.4 -3.4 9 -3.4 -9 -9 -3.4 9 -3.4 z" opacity=".7" />
+    </g>
+    <!-- 远景屋顶 -->
+    <g fill="#160b1c">
+      <path d="M 0 620 V 470 H 40 V 452 H 96 V 478 H 130 V 440 H 170 V 470 H 210 V 620 Z" />
+      <path d="M 1070 620 V 452 H 1110 V 430 H 1150 V 462 H 1204 V 444 H 1240 V 476 H 1280 V 620 Z" />
+    </g>
+    <g fill="#ffb85c" opacity=".75">
+      <rect x="20" y="490" width="10" height="12" /><rect x="56" y="516" width="10" height="12" /><rect x="112" y="486" width="10" height="12" /><rect x="146" y="466" width="10" height="12" />
+      <rect x="1090" y="482" width="10" height="12" /><rect x="1126" y="466" width="10" height="12" /><rect x="1180" y="492" width="10" height="12" /><rect x="1226" y="466" width="10" height="12" /><rect x="1256" y="506" width="10" height="12" />
+    </g>
+    <circle cx="70" cy="590" r="140" fill="url(#nk-halftone)" opacity=".08" />
+    <circle cx="1215" cy="600" r="130" fill="url(#nk-halftone)" opacity=".08" />
+
+    <!-- 灯串（两侧） -->
+    <g fill="none">
+      <path d="M -10 106 Q 180 196 404 126" stroke="#2a1118" stroke-width="4" />
+      <path d="M 876 126 Q 1080 200 1290 100" stroke="#2a1118" stroke-width="4" />
+      <path d="M -10 106 Q 180 196 404 126" stroke="#ffd38a" stroke-width="9" stroke-linecap="round" stroke-dasharray="1 38" filter="url(#nk-glow-soft)" />
+      <path d="M 876 126 Q 1080 200 1290 100" stroke="#ffd38a" stroke-width="9" stroke-linecap="round" stroke-dasharray="1 38" filter="url(#nk-glow-soft)" />
+    </g>
+
+    <!-- ===== STALL ===== -->
+    <!-- 后厨暖光内景 -->
+    <rect x="212" y="300" width="856" height="304" fill="url(#nk-interior)" />
+    <rect x="212" y="300" width="856" height="304" fill="url(#nk-halftone)" opacity=".14" />
+    <!-- 后墙层架与器皿剪影 -->
+    <g stroke="#6e2e22" stroke-width="3" opacity=".55">
+      <path d="M 226 436 H 1056 M 226 486 H 1056 M 226 536 H 1056" />
+    </g>
+    <g fill="#7a3024" opacity=".65">
+      <path d="M 640 436 v-34 h 44 v34 z M 650 402 v-10 h 24 v10 z" />
+      <path d="M 704 436 v-24 h 30 v24 z M 748 436 v-38 h 20 v38 z M 786 436 v-22 h 36 v22 z" />
+      <ellipse cx="590" cy="478" rx="34" ry="10" /><rect x="566" y="452" width="48" height="24" rx="6" />
+      <rect x="660" y="458" width="20" height="26" rx="4" /><rect x="690" y="450" width="16" height="34" rx="4" /><rect x="714" y="462" width="26" height="22" rx="4" />
+      <ellipse cx="1010" cy="576" rx="40" ry="12" /><rect x="982" y="548" width="56" height="26" rx="7" />
+    </g>
+    <g fill="#ffcf8a" opacity=".55">
+      <circle cx="640" cy="420" r="4" /><circle cx="734" cy="414" r="3.6" /><circle cx="594" cy="462" r="4" /><circle cx="1008" cy="560" r="4" />
+    </g>
+
+    <!-- 木柱 -->
+    <rect x="204" y="214" width="24" height="400" fill="url(#nk-wood)" stroke="#200c12" stroke-width="6" />
+    <rect x="1052" y="214" width="24" height="400" fill="url(#nk-wood)" stroke="#200c12" stroke-width="6" />
+    <path d="M 212 240 V 560 M 1060 240 V 560" stroke="#ffb87a" stroke-width="3" opacity=".35" />
+
+    <!-- 布帘（暖帘） -->
+    <g>
+      <rect x="430" y="286" width="600" height="14" rx="7" fill="#40201e" stroke="#200c12" stroke-width="5" />
+      <g font-family="'Microsoft YaHei UI', 'Microsoft YaHei', sans-serif" font-weight="900" font-size="52" fill="#fff4e6" text-anchor="middle">
+        <!-- 猫脸 -->
+        <g>
+          <path d="M 444 300 H 550 V 384 Q 497 398 444 384 Z" fill="#1c2246" stroke="#140a18" stroke-width="6" />
+          <path d="M 470 330 l -6 -26 l 22 14 z M 524 330 l 6 -26 l -22 14 z" fill="none" stroke="#ffd38a" stroke-width="5" stroke-linejoin="round" />
+          <ellipse cx="497" cy="352" rx="30" ry="24" fill="none" stroke="#ffd38a" stroke-width="5" />
+          <path d="M 482 348 v6 M 512 348 v6 M 497 358 l -5 6 h 10 z" stroke="#ffd38a" stroke-width="4" fill="#ffd38a" stroke-linejoin="round" />
+          <path d="M 466 356 l -10 -2 M 466 362 l -10 4 M 528 356 l 10 -2 M 528 362 l 10 4" stroke="#ffd38a" stroke-width="3.4" stroke-linecap="round" />
+        </g>
+        <path d="M 558 300 H 664 V 386 Q 611 396 558 384 Z" fill="#1c2246" stroke="#140a18" stroke-width="6" /><text x="611" y="366">深</text>
+        <path d="M 672 300 H 778 V 392 Q 725 398 672 386 Z" fill="#1c2246" stroke="#140a18" stroke-width="6" /><text x="725" y="368">夜</text>
+        <path d="M 786 300 H 892 V 386 Q 839 396 786 384 Z" fill="#1c2246" stroke="#140a18" stroke-width="6" /><text x="839" y="366">食</text>
+        <path d="M 900 300 H 1006 V 392 Q 953 398 900 386 Z" fill="#1c2246" stroke="#140a18" stroke-width="6" /><text x="953" y="368">堂</text>
+      </g>
+      <g stroke="#fff4e6" stroke-width="2" opacity=".14">
+        <path d="M 470 304 V 388 M 586 304 V 392 M 700 304 V 394 M 814 304 V 388 M 928 304 V 394" />
+      </g>
+    </g>
+
+    <!-- 雨棚（条纹 + 扇贝边） -->
+    <g>
+      <path d="M 196 198 H 1084 L 1128 300 H 152 Z" fill="url(#nk-stripes)" />
+      <g clip-path="url(#nk-awning)">
+        <rect x="152" y="198" width="976" height="30" fill="#000" opacity=".2" />
+        <path d="M 150 300 L 240 190 L 300 190 L 210 300 Z" fill="#fff4e6" opacity=".16" />
+        <path d="M 690 300 L 780 190 L 820 190 L 730 300 Z" fill="#fff4e6" opacity=".12" />
+      </g>
+      <path d="M 196 198 H 1084" stroke="#ffe1bd" stroke-width="7" />
+      <path d="M 196 198 H 1084 L 1128 300 H 152 Z" fill="none" stroke="#200c12" stroke-width="8" stroke-linejoin="round" />
+      <!-- 扇贝底边 -->
+      <g stroke="#200c12" stroke-width="6">
+        <circle cx="180" cy="300" r="28" fill="#ffe1bd" /><circle cx="234" cy="300" r="28" fill="#c8423a" /><circle cx="288" cy="300" r="28" fill="#ffe1bd" />
+        <circle cx="342" cy="300" r="28" fill="#c8423a" /><circle cx="396" cy="300" r="28" fill="#ffe1bd" /><circle cx="450" cy="300" r="28" fill="#c8423a" />
+        <circle cx="504" cy="300" r="28" fill="#ffe1bd" /><circle cx="558" cy="300" r="28" fill="#c8423a" /><circle cx="612" cy="300" r="28" fill="#ffe1bd" />
+        <circle cx="666" cy="300" r="28" fill="#c8423a" /><circle cx="720" cy="300" r="28" fill="#ffe1bd" /><circle cx="774" cy="300" r="28" fill="#c8423a" />
+        <circle cx="828" cy="300" r="28" fill="#ffe1bd" /><circle cx="882" cy="300" r="28" fill="#c8423a" /><circle cx="936" cy="300" r="28" fill="#ffe1bd" />
+        <circle cx="990" cy="300" r="28" fill="#c8423a" /><circle cx="1044" cy="300" r="28" fill="#ffe1bd" /><circle cx="1098" cy="300" r="28" fill="#c8423a" />
+      </g>
+      <path d="M 152 300 H 1128" stroke="#200c12" stroke-width="7" />
+    </g>
+
+    <!-- 灯牌 -->
+    <g transform="translate(640 122)">
+      <rect x="-236" y="-50" width="472" height="100" rx="16" fill="#0d0612" opacity=".6" transform="translate(7 9)" filter="url(#nk-blur)" />
+      <rect x="-236" y="-50" width="472" height="100" rx="16" fill="#1a0c18" stroke="#ffb85c" stroke-width="5" />
+      <rect x="-224" y="-38" width="448" height="76" rx="10" fill="none" stroke="#ffb85c" stroke-width="1.8" stroke-dasharray="6 6" opacity=".55" />
+      <g font-family="'Microsoft YaHei UI', 'Microsoft YaHei', sans-serif" font-weight="900" font-size="46" fill="#fff4e6" letter-spacing="12" text-anchor="middle">
+        <text x="5" y="12" fill="#ff6a4a" opacity=".9">深夜营业</text>
+        <text x="0" y="7" fill="#fff4e6">深夜营业</text>
+      </g>
+      <text x="0" y="34" text-anchor="middle" font-family="Bahnschrift, 'Arial Narrow', sans-serif" font-weight="800" font-size="12" fill="#ffcf8a" letter-spacing="5.5">OPEN LATE · 2P 食堂</text>
+      <g fill="#ffcf8a" filter="url(#nk-glow-soft)">
+        <circle cx="-216" cy="-38" r="5" /><circle cx="-150" cy="-38" r="5" /><circle cx="-80" cy="-38" r="5" /><circle cx="0" cy="-38" r="5" /><circle cx="80" cy="-38" r="5" /><circle cx="150" cy="-38" r="5" /><circle cx="216" cy="-38" r="5" />
+        <circle cx="-216" cy="38" r="5" /><circle cx="-150" cy="38" r="5" /><circle cx="-80" cy="38" r="5" /><circle cx="0" cy="38" r="5" /><circle cx="80" cy="38" r="5" /><circle cx="150" cy="38" r="5" /><circle cx="216" cy="38" r="5" />
+      </g>
+    </g>
+
+    <!-- 纸灯笼 -->
+    <g>
+      <path d="M 152 300 V 328" stroke="#200c12" stroke-width="4" />
+      <g transform="translate(152 372)">
+        <ellipse cx="0" cy="0" rx="76" ry="66" fill="#ffb85c" opacity=".45" filter="url(#nk-bloom)" />
+        <ellipse rx="35" ry="46" fill="url(#nk-lantern)" stroke="#200c12" stroke-width="7" />
+        <path d="M -31 -12 H 31 M -33 8 H 33 M -24 26 H 24" stroke="#b2322c" stroke-width="2.6" opacity=".5" fill="none" />
+        <rect x="-20" y="-52" width="40" height="10" rx="4" fill="#2a1018" stroke="#200c12" stroke-width="3" />
+        <rect x="-20" y="42" width="40" height="10" rx="4" fill="#2a1018" stroke="#200c12" stroke-width="3" />
+        <text x="0" y="15" text-anchor="middle" font-family="'Microsoft YaHei UI', sans-serif" font-weight="900" font-size="34" fill="#2a1018">食</text>
+        <path d="M 0 52 V 78 M -7 68 l 7 12 7 -12" stroke="#ffb85c" stroke-width="4" stroke-linecap="round" fill="none" />
+      </g>
+      <path d="M 1128 300 V 322" stroke="#200c12" stroke-width="4" />
+      <g transform="translate(1128 366)">
+        <ellipse cx="0" cy="0" rx="76" ry="66" fill="#ffb85c" opacity=".42" filter="url(#nk-bloom)" />
+        <ellipse rx="35" ry="46" fill="url(#nk-lantern)" stroke="#200c12" stroke-width="7" />
+        <path d="M -31 -12 H 31 M -33 8 H 33 M -24 26 H 24" stroke="#b2322c" stroke-width="2.6" opacity=".5" fill="none" />
+        <rect x="-20" y="-52" width="40" height="10" rx="4" fill="#2a1018" stroke="#200c12" stroke-width="3" />
+        <rect x="-20" y="42" width="40" height="10" rx="4" fill="#2a1018" stroke="#200c12" stroke-width="3" />
+        <text x="0" y="15" text-anchor="middle" font-family="'Microsoft YaHei UI', sans-serif" font-weight="900" font-size="34" fill="#2a1018">面</text>
+        <path d="M 0 52 V 78 M -7 68 l 7 12 7 -12" stroke="#ffb85c" stroke-width="4" stroke-linecap="round" fill="none" />
+      </g>
+    </g>
+
+    <!-- ===== 猫主厨 ===== -->
+    <g transform="translate(310 438) scale(0.96)">
+      <!-- 身体 -->
+      <path d="M -96 152 C -110 74 -82 24 -44 12 L 44 12 C 82 24 110 74 96 152 Z" fill="#f6a04a" stroke="#200c12" stroke-width="10" />
+      <path d="M -56 152 C -58 86 -34 44 0 34 C 34 44 58 86 56 152 Z" fill="#fff4e6" />
+      <!-- 围裙 -->
+      <path d="M -64 152 C -68 92 -48 52 -18 42 H 18 C 48 52 68 92 64 152 Z" fill="#1f5c52" stroke="#200c12" stroke-width="8" />
+      <path d="M -12 34 L 0 52 L 12 34" fill="none" stroke="#ffd38a" stroke-width="6" stroke-linejoin="round" />
+      <path d="M 0 78 l 7 16 17 2 -12 12 3 17 -15 -8 -15 8 3 -17 -12 -12 17 -2 z" fill="#ffd38a" stroke="#200c12" stroke-width="4" />
+      <!-- 尾巴 -->
+      <path d="M 88 148 C 128 136 142 98 118 72 C 106 60 88 68 92 84" fill="none" stroke="#f6a04a" stroke-width="18" stroke-linecap="round" />
+      <path d="M 88 148 C 128 136 142 98 118 72 C 106 60 88 68 92 84" fill="none" stroke="#200c12" stroke-width="30" stroke-linecap="round" opacity="0" />
+      <!-- 耳朵 -->
+      <path d="M -82 -46 L -100 -112 L -36 -84 Z" fill="#f6a04a" stroke="#200c12" stroke-width="10" stroke-linejoin="round" />
+      <path d="M 82 -46 L 100 -112 L 36 -84 Z" fill="#f6a04a" stroke="#200c12" stroke-width="10" stroke-linejoin="round" />
+      <path d="M -76 -58 L -86 -92 L -52 -78 Z" fill="#ff8fa8" />
+      <path d="M 76 -58 L 86 -92 L 52 -78 Z" fill="#ff8fa8" />
+      <!-- 头 -->
+      <ellipse cx="0" cy="-26" rx="98" ry="84" fill="#ffb85c" stroke="#200c12" stroke-width="11" />
+      <!-- 虎斑纹 -->
+      <g stroke="#d9731f" stroke-width="9" stroke-linecap="round" fill="none">
+        <path d="M -30 -96 l 6 22 M 0 -102 v 24 M 30 -96 l -6 22" />
+        <path d="M -92 -40 l 20 6 M 92 -40 l -20 6" />
+      </g>
+      <!-- 白嘴套 -->
+      <ellipse cx="0" cy="6" rx="58" ry="42" fill="#fff4e6" />
+      <!-- 眼睛（笑眼） -->
+      <g stroke="#200c12" stroke-width="9" stroke-linecap="round" fill="none">
+        <path d="M -56 -30 q 17 -22 34 0" /><path d="M 22 -30 q 17 -22 34 0" />
+      </g>
+      <!-- 鼻子与嘴 -->
+      <path d="M -10 -8 Q 0 -14 10 -8 Q 6 2 0 5 Q -6 2 -10 -8 Z" fill="#ff5c8a" stroke="#200c12" stroke-width="4" stroke-linejoin="round" />
+      <path d="M 0 5 Q -8 20 -22 14 M 0 5 Q 8 20 22 14" fill="none" stroke="#200c12" stroke-width="6" stroke-linecap="round" />
+      <!-- 腮红 -->
+      <ellipse cx="-68" cy="8" rx="16" ry="10" fill="#ff7a8a" opacity=".62" />
+      <ellipse cx="68" cy="8" rx="16" ry="10" fill="#ff7a8a" opacity=".62" />
+      <!-- 胡须 -->
+      <g stroke="#fff4e6" stroke-width="4" stroke-linecap="round" opacity=".9">
+        <path d="M -58 2 L -104 -8 M -58 12 L -106 14 M 58 2 L 104 -8 M 58 12 L 106 14" />
+      </g>
+      <!-- 厨师帽 -->
+      <g>
+        <path d="M -54 -100 C -98 -104 -98 -154 -56 -158 C -62 -196 -6 -212 12 -184 C 38 -206 84 -180 66 -150 C 104 -138 92 -98 54 -100 Z" fill="#fffaf0" stroke="#200c12" stroke-width="9" stroke-linejoin="round" />
+        <rect x="-56" y="-114" width="112" height="28" rx="9" fill="#fff4e6" stroke="#200c12" stroke-width="8" />
+        <path d="M -24 -108 l 5 8 9 1 -7 6 2 9 -9 -4 -9 4 2 -9 -7 -6 9 -1 z" fill="#ff6a4c" />
+        <path d="M -20 -88 C -34 -112 -74 -100 -68 -70 M 20 -88 C 34 -112 74 -100 68 -70" fill="none" stroke="#ffcf8a" stroke-width="5" opacity=".7" stroke-linecap="round" />
+      </g>
+      <!-- 挥动的爪 -->
+      <path d="M -70 86 C -90 62 -94 30 -86 4" fill="none" stroke="#200c12" stroke-width="24" stroke-linecap="round" />
+      <path d="M -70 86 C -90 62 -94 30 -86 4" fill="none" stroke="#ffb85c" stroke-width="15" stroke-linecap="round" />
+      <g transform="translate(-86 -12) rotate(-20)">
+        <ellipse rx="27" ry="24" fill="#ffb85c" stroke="#200c12" stroke-width="8" />
+        <ellipse cx="0" cy="3" rx="13" ry="11" fill="#fff4e6" />
+        <circle cx="-9" cy="-6" r="4.6" fill="#ff8fa8" /><circle cx="0" cy="-9" r="4.6" fill="#ff8fa8" /><circle cx="9" cy="-6" r="4.6" fill="#ff8fa8" />
+        <path d="M -40 -24 q -12 10 -8 26 M -48 -10 q -12 10 -8 26" fill="none" stroke="#ffd38a" stroke-width="5" stroke-linecap="round" />
+      </g>
+      <!-- 握勺的爪 -->
+      <g transform="translate(92 34) rotate(-10)">
+        <path d="M 10 26 L 66 -82" stroke="#200c12" stroke-width="17" stroke-linecap="round" />
+        <path d="M 10 26 L 66 -82" stroke="#c8874a" stroke-width="10" stroke-linecap="round" />
+        <ellipse cx="76" cy="-98" rx="34" ry="25" fill="#c07a44" stroke="#200c12" stroke-width="8" transform="rotate(-26 76 -98)" />
+        <ellipse cx="72" cy="-97" rx="22" ry="14" fill="#ffcf8a" transform="rotate(-26 72 -97)" />
+        <ellipse cx="64" cy="-96" rx="9" ry="5" fill="#ff6a4c" transform="rotate(-26 64 -96)" opacity=".85" />
+        <ellipse rx="26" ry="23" fill="#ffb85c" stroke="#200c12" stroke-width="8" />
+        <ellipse cx="0" cy="3" rx="12" ry="10" fill="#fff4e6" />
+        <path d="M 66 -120 C 60 -140 84 -146 80 -128 M 82 -116 C 92 -134 106 -124 96 -112" fill="none" stroke="#fff4e6" stroke-width="6" stroke-linecap="round" opacity=".55" />
+      </g>
+    </g>
+
+    <!-- 小团子店员（从碗后探头） -->
+    <g transform="translate(570 530) scale(0.86)">
+      <ellipse cx="0" cy="22" rx="44" ry="38" fill="#fff4e6" stroke="#200c12" stroke-width="8" />
+      <path d="M -32 -6 C -26 -30 -10 -22 -8 -10 C -2 -32 14 -32 16 -10 C 22 -24 36 -22 36 -4" fill="#fff4e6" stroke="#200c12" stroke-width="7" stroke-linejoin="round" stroke-linecap="round" />
+      <g stroke="#200c12" stroke-width="6" stroke-linecap="round" fill="none">
+        <path d="M -18 10 q 6 -7 12 0" /><path d="M 6 10 q 6 -7 12 0" />
+        <path d="M -6 22 q 6 6 12 0" />
+      </g>
+      <ellipse cx="-26" cy="20" rx="8" ry="5" fill="#ff8fa8" opacity=".7" />
+      <ellipse cx="26" cy="20" rx="8" ry="5" fill="#ff8fa8" opacity=".7" />
+      <!-- 小围裙 -->
+      <path d="M -22 38 H 22 V 52 H -22 Z" fill="#ff6a4c" stroke="#200c12" stroke-width="5" />
+      <!-- 小旗 -->
+      <path d="M 38 30 V -22" stroke="#200c12" stroke-width="6" stroke-linecap="round" />
+      <path d="M 38 -22 L 78 -12 L 38 0 Z" fill="#ffd38a" stroke="#200c12" stroke-width="5" stroke-linejoin="round" />
+      <text x="54" y="-8" text-anchor="middle" font-family="'Microsoft YaHei UI', sans-serif" font-weight="900" font-size="13" fill="#200c12">宵夜</text>
+    </g>
+
+    <!-- ===== 木台 ===== -->
+    <g>
+      <path d="M 152 594 H 1128 L 1182 668 H 98 Z" fill="url(#nk-counter-top)" stroke="#200c12" stroke-width="9" stroke-linejoin="round" />
+      <path d="M 172 610 H 1108 L 1140 650 H 138 Z" fill="none" stroke="#ffd9a0" stroke-width="3" opacity=".35" />
+      <path d="M 98 668 H 1182 V 800 H 98 Z" fill="url(#nk-counter-front)" stroke="#200c12" stroke-width="9" />
+      <rect x="110" y="672" width="1060" height="128" fill="url(#nk-woodgrain)" opacity=".8" />
+      <g stroke="#1c0b10" stroke-width="5" opacity=".7">
+        <path d="M 236 668 V 800 M 402 668 V 800 M 568 668 V 800 M 734 668 V 800 M 900 668 V 800 M 1066 668 V 800" />
+      </g>
+      <path d="M 102 672 H 1178" stroke="#ffb85c" stroke-width="5" opacity=".85" />
+      <path d="M 120 704 H 1160" stroke="#ff6a4c" stroke-width="6" opacity=".55" filter="url(#nk-glow-soft)" />
+    </g>
+
+    <!-- ===== 拉面大碗 ===== -->
+    <g>
+      <ellipse cx="772" cy="726" rx="248" ry="24" fill="#000" opacity=".5" filter="url(#nk-blur)" />
+      <!-- 碗身 -->
+      <path d="M 548 592 C 556 650 610 700 692 720 C 730 728 810 728 848 720 C 930 700 984 650 992 592 Z" fill="url(#nk-bowl)" stroke="#200c12" stroke-width="11" stroke-linejoin="round" />
+      <g clip-path="url(#nk-bowl-clip)">
+        <path d="M 560 646 C 660 676 876 676 982 646" fill="none" stroke="#ffd9a0" stroke-width="6" opacity=".8" />
+        <path d="M 576 664 C 670 690 866 690 966 664" fill="none" stroke="#ffd9a0" stroke-width="3" opacity=".55" stroke-dasharray="3 9" />
+        <path d="M 620 590 C 640 644 700 676 770 680 C 840 676 900 644 920 590" fill="none" stroke="#fff4e6" stroke-width="10" opacity=".14" />
+        <!-- 碗面猫爪印 -->
+        <g fill="#ffd38a" opacity=".85">
+          <ellipse cx="706" cy="700" rx="12" ry="10" /><circle cx="692" cy="688" r="4" /><circle cx="702" cy="684" r="4" /><circle cx="713" cy="685" r="4" /><circle cx="720" cy="690" r="3.6" />
+          <ellipse cx="812" cy="702" rx="12" ry="10" /><circle cx="798" cy="690" r="4" /><circle cx="808" cy="686" r="4" /><circle cx="819" cy="687" r="4" /><circle cx="826" cy="692" r="3.6" />
+        </g>
+        <path d="M 596 612 C 612 678 668 716 730 726" fill="none" stroke="#ff9a88" stroke-width="10" opacity=".5" stroke-linecap="round" />
+      </g>
+      <!-- 碗沿 -->
+      <ellipse cx="770" cy="590" rx="222" ry="63" fill="#fff4e6" stroke="#200c12" stroke-width="11" />
+      <ellipse cx="770" cy="590" rx="206" ry="54" fill="#8a2626" />
+      <ellipse cx="770" cy="590" rx="203" ry="52" fill="url(#nk-broth)" stroke="#5e1a16" stroke-width="4" />
+
+      <!-- 汤面配料 -->
+      <g clip-path="url(#nk-broth-clip)">
+        <ellipse cx="700" cy="564" rx="110" ry="26" fill="#fff4e6" opacity=".18" />
+        <!-- 面条 -->
+        <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+          <g stroke="#a85a1a" stroke-width="15">
+            <path d="M 596 588 C 644 554 690 614 748 590 S 846 556 894 598" />
+            <path d="M 618 610 C 664 578 714 632 770 604 S 866 580 918 610" />
+            <path d="M 640 566 C 690 548 734 588 788 566 S 868 546 906 574" />
+            <path d="M 610 578 C 660 602 700 570 748 612 S 838 620 880 578" />
+            <path d="M 664 620 C 706 598 744 632 790 612 S 862 600 896 622" />
+          </g>
+          <g stroke="#ffe08a" stroke-width="8">
+            <path d="M 596 588 C 644 554 690 614 748 590 S 846 556 894 598" />
+            <path d="M 618 610 C 664 578 714 632 770 604 S 866 580 918 610" />
+            <path d="M 640 566 C 690 548 734 588 788 566 S 868 546 906 574" />
+            <path d="M 610 578 C 660 602 700 570 748 612 S 838 620 880 578" />
+            <path d="M 664 620 C 706 598 744 632 790 612 S 862 600 896 622" />
+          </g>
+        </g>
+        <!-- 海苔 -->
+        <g transform="rotate(-14 640 542)">
+          <rect x="606" y="506" width="46" height="66" rx="5" fill="#17362b" stroke="#0d1f18" stroke-width="5" />
+          <rect x="660" y="514" width="42" height="58" rx="5" fill="#1d4435" stroke="#0d1f18" stroke-width="5" />
+          <path d="M 616 520 V 556 M 628 520 V 556 M 640 520 V 556 M 672 526 V 560 M 684 526 V 560" stroke="#0d1f18" stroke-width="2.4" opacity=".6" />
+        </g>
+        <!-- 叉烧 -->
+        <g transform="rotate(-8 668 574)">
+          <ellipse cx="668" cy="576" rx="56" ry="28" fill="url(#nk-pork)" stroke="#200c12" stroke-width="6" />
+          <ellipse cx="668" cy="576" rx="38" ry="17" fill="none" stroke="#ffcf9a" stroke-width="3.4" opacity=".7" />
+          <path d="M 640 574 C 654 560 684 562 696 576" fill="none" stroke="#8a3a24" stroke-width="4" opacity=".7" />
+        </g>
+        <g transform="rotate(6 716 552)">
+          <ellipse cx="716" cy="552" rx="50" ry="25" fill="url(#nk-pork)" stroke="#200c12" stroke-width="6" />
+          <ellipse cx="716" cy="552" rx="33" ry="15" fill="none" stroke="#ffcf9a" stroke-width="3.2" opacity=".7" />
+        </g>
+        <!-- 溏心蛋 -->
+        <g transform="rotate(10 872 566)">
+          <ellipse cx="872" cy="566" rx="48" ry="34" fill="url(#nk-egg-white)" stroke="#200c12" stroke-width="6" />
+          <circle cx="872" cy="566" r="21" fill="#ffb52e" stroke="#d97a1c" stroke-width="4" />
+          <circle cx="865" cy="559" r="6" fill="#ffe9a6" opacity=".9" />
+          <path d="M 846 548 C 858 538 880 536 894 544" fill="none" stroke="#fff" stroke-width="4" opacity=".8" stroke-linecap="round" />
+        </g>
+        <!-- 鸣门卷 -->
+        <g transform="translate(806 552)">
+          <circle r="27" fill="#fff4e6" stroke="#200c12" stroke-width="5" />
+          <path d="M 0 0 C 10 -16 26 -8 18 6 C 12 16 -6 14 -4 2 C -2 -6 8 -6 8 2" fill="none" stroke="#ff7a8a" stroke-width="5" stroke-linecap="round" />
+        </g>
+        <!-- 葱花 -->
+        <g fill="#8fdc7a" stroke="#1f5c2e" stroke-width="2.4">
+          <circle cx="758" cy="618" r="7" /><circle cx="778" cy="608" r="6" /><circle cx="798" cy="622" r="6.5" /><circle cx="820" cy="610" r="5.5" />
+          <circle cx="842" cy="600" r="6" /><circle cx="904" cy="586" r="6" /><circle cx="748" cy="556" r="5.5" /><circle cx="858" cy="622" r="5" />
+        </g>
+        <g fill="none" stroke="#e9ffd9" stroke-width="2" opacity=".8">
+          <circle cx="758" cy="618" r="3" /><circle cx="798" cy="622" r="2.6" /><circle cx="842" cy="600" r="2.4" />
+        </g>
+        <!-- 玉米粒 -->
+        <g fill="#ffe066" stroke="#c98a1e" stroke-width="2">
+          <ellipse cx="694" cy="616" rx="8" ry="5" /><ellipse cx="708" cy="624" rx="8" ry="5" /><ellipse cx="724" cy="618" rx="8" ry="5" />
+          <ellipse cx="888" cy="614" rx="8" ry="5" /><ellipse cx="904" cy="606" rx="7" ry="4.6" />
+        </g>
+        <!-- 油光 -->
+        <g fill="#fff4e6" opacity=".55">
+          <circle cx="630" cy="598" r="5" /><circle cx="656" cy="626" r="3.4" /><circle cx="820" cy="634" r="4" /><circle cx="930" cy="590" r="4" /><circle cx="742" cy="640" r="3" />
+        </g>
+      </g>
+
+      <!-- 拉面蒸汽 -->
+      <g fill="none" stroke="#fff4e6" stroke-linecap="round" filter="url(#nk-blur)">
+        <path d="M 690 560 C 650 490 730 450 690 380 C 660 320 710 280 690 236" stroke-width="26" opacity=".28" />
+        <path d="M 790 544 C 830 470 760 432 800 360 C 830 304 790 270 810 226" stroke-width="22" opacity=".25" />
+        <path d="M 870 556 C 910 500 860 460 896 402" stroke-width="18" opacity=".22" />
+      </g>
+      <g fill="none" stroke="#fff4e6" stroke-linecap="round" opacity=".62">
+        <path d="M 704 544 C 676 496 726 462 700 416 C 680 380 706 350 696 320" stroke-width="8" />
+        <path d="M 806 534 C 836 484 790 448 818 396 C 838 356 814 330 822 300" stroke-width="6" />
+      </g>
+
+      <!-- 被筷子挑起的面 -->
+      <g fill="none" stroke-linecap="round">
+        <g stroke="#a85a1a" stroke-width="14">
+          <path d="M 884 462 C 848 492 902 512 868 544 C 842 568 870 590 850 612" />
+          <path d="M 890 456 C 856 490 916 508 882 546 C 858 574 890 592 872 614" />
+          <path d="M 878 468 C 838 496 888 522 852 552 C 830 572 852 592 834 608" />
+        </g>
+        <g stroke="#ffe08a" stroke-width="7.4">
+          <path d="M 884 462 C 848 492 902 512 868 544 C 842 568 870 590 850 612" />
+          <path d="M 890 456 C 856 490 916 508 882 546 C 858 574 890 592 872 614" />
+          <path d="M 878 468 C 838 496 888 522 852 552 C 830 572 852 592 834 608" />
+        </g>
+      </g>
+      <!-- 筷子 -->
+      <g stroke-linecap="round">
+        <path d="M 1156 262 L 892 448" stroke="#200c12" stroke-width="20" />
+        <path d="M 1148 274 L 884 460" stroke="#200c12" stroke-width="20" />
+        <path d="M 1156 262 L 892 448" stroke="#f0b46a" stroke-width="12" />
+        <path d="M 1148 274 L 884 460" stroke="#e2a25a" stroke-width="12" />
+        <path d="M 1140 268 L 900 437" stroke="#ffe3b0" stroke-width="3.6" opacity=".8" />
+        <path d="M 1132 280 L 892 449" stroke="#ffe3b0" stroke-width="3" opacity=".6" />
+      </g>
+    </g>
+
+    <!-- ===== 煎饺小碟 ===== -->
+    <g transform="translate(1082 654)">
+      <ellipse cx="4" cy="24" rx="92" ry="20" fill="#000" opacity=".45" filter="url(#nk-blur)" />
+      <ellipse rx="92" ry="27" fill="#fff4e6" stroke="#200c12" stroke-width="8" />
+      <ellipse rx="72" ry="18" fill="none" stroke="#ff8a5c" stroke-width="4" stroke-dasharray="7 6" opacity=".8" />
+      <!-- 饺子 -->
+      <g stroke="#200c12" stroke-width="6" stroke-linejoin="round">
+        <g transform="translate(-36 -8) rotate(-8)">
+          <path d="M -32 4 C -32 -26 -4 -36 22 -28 C 38 -22 40 -4 32 8 C 12 16 -18 14 -32 4 Z" fill="#ffcf8a" />
+          <path d="M -20 -16 C -8 -22 8 -22 20 -18" fill="none" stroke="#b9702a" stroke-width="3.4" />
+          <path d="M -18 -8 l 4 -7 M -4 -12 l 4 -7 M 10 -12 l 4 -7" fill="none" stroke="#b9702a" stroke-width="3.4" />
+        </g>
+        <g transform="translate(4 -20)">
+          <path d="M -32 4 C -32 -26 -4 -36 22 -28 C 38 -22 40 -4 32 8 C 12 16 -18 14 -32 4 Z" fill="#ffdca2" />
+          <path d="M -20 -16 C -8 -22 8 -22 20 -18" fill="none" stroke="#b9702a" stroke-width="3.4" />
+          <path d="M -18 -8 l 4 -7 M -4 -12 l 4 -7 M 10 -12 l 4 -7" fill="none" stroke="#b9702a" stroke-width="3.4" />
+        </g>
+        <g transform="translate(40 -4) rotate(8)">
+          <path d="M -32 4 C -32 -26 -4 -36 22 -28 C 38 -22 40 -4 32 8 C 12 16 -18 14 -32 4 Z" fill="#ffcf8a" />
+          <path d="M -20 -16 C -8 -22 8 -22 20 -18" fill="none" stroke="#b9702a" stroke-width="3.4" />
+          <path d="M -18 -8 l 4 -7 M -4 -12 l 4 -7 M 10 -12 l 4 -7" fill="none" stroke="#b9702a" stroke-width="3.4" />
+        </g>
+      </g>
+      <g fill="none" stroke="#fff4e6" stroke-width="5" stroke-linecap="round" opacity=".55">
+        <path d="M -24 -44 C -34 -60 -18 -66 -26 -82" /><path d="M 12 -50 C 4 -66 22 -72 12 -90" />
+      </g>
+    </g>
+    <!-- 酱油小瓶 -->
+    <g transform="translate(1020 612)">
+      <path d="M -10 0 H 10 V -28 C 10 -36 20 -40 20 -52 V -64 H -20 V -52 C -20 -40 -10 -36 -10 -28 Z" fill="#3a1a1e" stroke="#200c12" stroke-width="6" />
+      <rect x="-16" y="-76" width="32" height="14" rx="5" fill="#ff6a4c" stroke="#200c12" stroke-width="5" />
+      <rect x="-10" y="-40" width="20" height="18" rx="3" fill="#fff4e6" />
+      <text x="0" y="-27" text-anchor="middle" font-family="'Microsoft YaHei UI', sans-serif" font-weight="900" font-size="10" fill="#200c12">酱油</text>
+    </g>
+
+    <!-- ===== 标题遮罩 & 标题 ===== -->
+    <rect x="0" y="538" width="1280" height="262" fill="url(#nk-title-veil)" />
+
+    <g transform="translate(58 648)">
+      <g transform="translate(0 -150)">
+        <rect x="0" y="0" width="352" height="38" rx="19" fill="#ff6a4c" stroke="#200c12" stroke-width="5" />
+        <circle cx="20" cy="19" r="6" fill="#fff4e6" />
+        <text x="36" y="25" font-family="Bahnschrift, 'Arial Narrow', 'Microsoft YaHei UI', sans-serif" font-weight="900" font-size="15" fill="#200c12" letter-spacing="3">2P CO-OP · 3 晚市 · 暖胃又暖心</text>
+      </g>
+      <text x="9" y="10" font-family="'Microsoft YaHei UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" font-weight="900" font-size="112" fill="#ff6a4c" stroke="#200c12" stroke-width="9" letter-spacing="4" paint-order="stroke">深夜食堂</text>
+      <text x="0" y="0" font-family="'Microsoft YaHei UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" font-weight="900" font-size="112" fill="#fff4e6" stroke="#200c12" stroke-width="5.5" letter-spacing="4" paint-order="stroke">深夜食堂</text>
+      <text x="5" y="44" font-family="Bahnschrift, 'Arial Narrow', 'Arial Black', sans-serif" font-weight="900" font-size="28" fill="#ffb85c" stroke="#200c12" stroke-width="5" letter-spacing="10" paint-order="stroke">NIGHT KITCHEN</text>
+      <text x="5" y="79" font-family="'Microsoft YaHei UI', 'Microsoft YaHei', sans-serif" font-weight="700" font-size="19" fill="#fff4e6" opacity=".94" letter-spacing="1.5">把今晚，煮成一桌热腾腾的宵夜。</text>
+    </g>
+
+    <!-- ===== 标签 / 贴纸 ===== -->
+    <g transform="translate(56 56)">
+      <rect x="0" y="-21" width="244" height="38" rx="19" fill="#120914" stroke="#fff4e6" stroke-width="2" opacity=".92" />
+      <circle cx="21" cy="-2" r="6" fill="#ffb85c" />
+      <text x="37" y="5" font-family="Bahnschrift, 'Arial Narrow', sans-serif" font-weight="700" font-size="19" fill="#fff4e6" letter-spacing="2.5">DUO ARCADE · 12</text>
+    </g>
+
+    <!-- 右上角贴纸 -->
+    <g transform="translate(1138 94) rotate(8)">
+      <ellipse cx="7" cy="9" rx="72" ry="72" fill="#000" opacity=".45" />
+      <circle r="70" fill="#fff4e6" stroke="#200c12" stroke-width="6" />
+      <circle r="60" fill="none" stroke="#ff6a4c" stroke-width="3" stroke-dasharray="7 6" />
+      <text y="-14" text-anchor="middle" font-family="Bahnschrift, 'Arial Narrow', sans-serif" font-weight="800" font-size="14" fill="#ff6a4c" letter-spacing="3">OPEN LATE</text>
+      <text y="28" text-anchor="middle" font-family="Bahnschrift, 'Arial Narrow', sans-serif" font-weight="900" font-size="52" fill="#200c12">3</text>
+      <text y="48" text-anchor="middle" font-family="'Microsoft YaHei UI', sans-serif" font-weight="900" font-size="12" fill="#200c12" letter-spacing="2">三场晚市</text>
+      <path d="M -78 -22 l 5 12 12 5 -12 5 -5 12 -5 -12 -12 -5 12 -5 z" fill="#ffb85c" stroke="#200c12" stroke-width="3" />
+    </g>
+
+    <!-- 小星火 -->
+    <g fill="#fff4e6">
+      <path d="M 548 216 l 5 14 14 5 -14 5 -5 14 -5 -14 -14 -5 14 -5 z" opacity=".9" />
+      <path d="M 962 218 l 4 11 11 4 -11 4 -4 11 -4 -11 -11 -4 11 -4 z" opacity=".8" />
+      <path d="M 1160 470 l 4 11 11 4 -11 4 -4 11 -4 -11 -11 -4 11 -4 z" opacity=".8" />
+      <circle cx="118" cy="480" r="4" /><circle cx="1006" cy="520" r="3.4" /><circle cx="486" cy="314" r="3" />
+    </g>
+
+    <!-- 角标 -->
+    <g stroke="#fff4e6" stroke-width="2.5" opacity=".55" fill="none">
+      <path d="M 28 54 V 28 H 54 M 1226 28 H 1252 V 54 M 28 746 V 772 H 54 M 1226 772 H 1252 V 746" />
+    </g>
+
+    <!-- 页脚 -->
+    <g opacity=".9">
+      <path d="M 62 748 H 1218" stroke="#fff4e6" stroke-width="1.4" opacity=".5" />
+      <text x="62" y="777" font-family="Bahnschrift, 'Arial Narrow', 'Microsoft YaHei UI', sans-serif" font-weight="700" font-size="15.5" fill="#fff4e6" letter-spacing="2.2">2P CO-OP · 3 NIGHTS · 三场晚市 · 暖胃又暖心</text>
+      <g transform="translate(1024 760)" fill="#fff4e6">
+        <rect x="0" y="0" width="4" height="20" /><rect x="7" y="0" width="2" height="20" /><rect x="12" y="0" width="5" height="20" /><rect x="20" y="0" width="2" height="20" /><rect x="25" y="0" width="3" height="20" /><rect x="31" y="0" width="6" height="20" /><rect x="40" y="0" width="2" height="20" /><rect x="45" y="0" width="4" height="20" /><rect x="52" y="0" width="2" height="20" /><rect x="57" y="0" width="5" height="20" /><rect x="65" y="0" width="2" height="20" /><rect x="70" y="0" width="3" height="20" /><rect x="76" y="0" width="6" height="20" /><rect x="85" y="0" width="2" height="20" /><rect x="90" y="0" width="4" height="20" />
+        <text x="106" y="17" font-family="Bahnschrift, 'Arial Narrow', sans-serif" font-weight="700" font-size="18" letter-spacing="1">12 / 14</text>
+      </g>
+    </g>
+
+    <!-- 收尾质感 -->
+    <rect width="1280" height="800" fill="url(#nk-scan)" opacity=".16" />
+    <rect width="1280" height="800" fill="url(#nk-vig)" />
+    <rect width="1280" height="800" filter="url(#nk-grain)" opacity=".12" style="mix-blend-mode:overlay" />
+  </g>
+</svg>

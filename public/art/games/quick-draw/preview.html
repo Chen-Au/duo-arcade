@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>QUICK DRAW · 渲染器预览（开发用）</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="/css/games/quick-draw.css" />
+    <style>
+      html,
+      body {
+        margin: 0;
+        height: 100%;
+        background: #05040a;
+        overflow: hidden;
+        font-family: "Microsoft YaHei UI", "Bahnschrift", sans-serif;
+      }
+      #bar {
+        height: 34px;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 0 14px;
+        color: #ffd27a;
+        background: #0d0818;
+        border-bottom: 1px solid rgba(255, 181, 71, 0.35);
+        font-size: 12px;
+        letter-spacing: 0.06em;
+      }
+      #stage {
+        position: absolute;
+        left: 0;
+        right: 0;
+        top: 34px;
+        bottom: 0;
+        overflow: hidden;
+        background: #07060f;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="bar">QUICK DRAW · 渲染器预览（开发验收用；由 preview-shots.mjs 注入受控状态/事件，不连服务器）</div>
+    <div id="stage"></div>
+    <script type="module">
+      import quickDraw from '/js/games/quick-draw.js';
+      const stage = document.getElementById('stage');
+      window.__inputs = [];
+      try {
+        const inst = await quickDraw.create({
+          stage,
+          startAt: Date.now(),
+          players: [
+            { slot: 0, name: '阿电' },
+            { slot: 1, name: '小霓' },
+          ],
+          mySlot: 0,
+          audio: null,
+          net: {
+            sendInput(p) {
+              window.__inputs.push(p);
+            },
+            serverNow: () => Date.now(),
+          },
+        });
+        window.qd = inst;
+        window.__ready = true;
+      } catch (err) {
+        window.__error = String(err && err.stack ? err.stack : err);
+        console.error(err);
+      }
+    </script>
+  </body>
+</html>
