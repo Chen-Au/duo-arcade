@@ -1,0 +1,654 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 800" width="1280" height="800" role="img" aria-labelledby="nrng-title nrng-desc">
+  <title id="nrng-title">霓虹靶场 NEON RANGE 机台封面</title>
+  <desc id="nrng-desc">夜市霓虹灯下，两位枪手剪影从左右开火，飞行的光靶拖着尾焰掠过靶场，中央金色光靶与准星在灯串下格外醒目。</desc>
+  <defs>
+    <!-- ===== 背景与光 ===== -->
+    <linearGradient id="bg-sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#060411"/>
+      <stop offset=".34" stop-color="#120a2b"/>
+      <stop offset=".62" stop-color="#2c1038"/>
+      <stop offset=".84" stop-color="#5a1a33"/>
+      <stop offset="1" stop-color="#160a22"/>
+    </linearGradient>
+    <linearGradient id="bg-ground" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2a1136"/>
+      <stop offset=".35" stop-color="#190d2b"/>
+      <stop offset=".75" stop-color="#0c0719"/>
+      <stop offset="1" stop-color="#05040d"/>
+    </linearGradient>
+    <radialGradient id="glow-pink" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#ff5c8a" stop-opacity=".62"/>
+      <stop offset=".55" stop-color="#ff4d78" stop-opacity=".2"/>
+      <stop offset="1" stop-color="#ff4d78" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glow-cyan" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#3ee6ff" stop-opacity=".58"/>
+      <stop offset=".55" stop-color="#38b6ff" stop-opacity=".2"/>
+      <stop offset="1" stop-color="#3ee6ff" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glow-gold" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#fff3b0" stop-opacity=".82"/>
+      <stop offset=".35" stop-color="#ffd84d" stop-opacity=".5"/>
+      <stop offset="1" stop-color="#ff9d2e" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glow-coral" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#ff8a6b" stop-opacity=".55"/>
+      <stop offset=".6" stop-color="#ff6b6b" stop-opacity=".16"/>
+      <stop offset="1" stop-color="#ff6b6b" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="vignette" cx="50%" cy="46%" r="74%">
+      <stop offset=".5" stop-color="#000" stop-opacity="0"/>
+      <stop offset="1" stop-color="#000" stop-opacity=".68"/>
+    </radialGradient>
+    <radialGradient id="target-gold-body" cx="38%" cy="34%" r="72%">
+      <stop offset="0" stop-color="#fffdf0"/>
+      <stop offset=".3" stop-color="#fff0a8"/>
+      <stop offset=".62" stop-color="#ffd84d"/>
+      <stop offset=".86" stop-color="#f08b22"/>
+      <stop offset="1" stop-color="#a84d0e"/>
+    </radialGradient>
+    <radialGradient id="target-normal-body" cx="38%" cy="34%" r="72%">
+      <stop offset="0" stop-color="#fff9f2"/>
+      <stop offset=".32" stop-color="#ffd9c2"/>
+      <stop offset=".64" stop-color="#ff8a63"/>
+      <stop offset=".88" stop-color="#e8443f"/>
+      <stop offset="1" stop-color="#8f1c35"/>
+    </radialGradient>
+    <radialGradient id="lantern-red-body" cx="38%" cy="32%" r="72%">
+      <stop offset="0" stop-color="#fff6dc"/>
+      <stop offset=".35" stop-color="#ff8a5c"/>
+      <stop offset=".8" stop-color="#e83a3a"/>
+      <stop offset="1" stop-color="#7c1418"/>
+    </radialGradient>
+    <radialGradient id="lantern-gold-body" cx="38%" cy="32%" r="72%">
+      <stop offset="0" stop-color="#fffbe8"/>
+      <stop offset=".38" stop-color="#ffd84d"/>
+      <stop offset=".82" stop-color="#ff9d2e"/>
+      <stop offset="1" stop-color="#9c4a0c"/>
+    </radialGradient>
+    <radialGradient id="lantern-pink-body" cx="38%" cy="32%" r="72%">
+      <stop offset="0" stop-color="#fff0f6"/>
+      <stop offset=".38" stop-color="#ff7ba6"/>
+      <stop offset=".82" stop-color="#ff4d78"/>
+      <stop offset="1" stop-color="#8c1748"/>
+    </radialGradient>
+    <linearGradient id="title-grad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fffdf5"/>
+      <stop offset=".42" stop-color="#ffe9a8"/>
+      <stop offset=".72" stop-color="#ffc24d"/>
+      <stop offset="1" stop-color="#ff6b6b"/>
+    </linearGradient>
+    <linearGradient id="panel-grad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#140b28" stop-opacity=".94"/>
+      <stop offset="1" stop-color="#0a0617" stop-opacity=".94"/>
+    </linearGradient>
+    <linearGradient id="marquee-line" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#ff5c8a"/>
+      <stop offset=".32" stop-color="#ffb347"/>
+      <stop offset=".5" stop-color="#ffe9a8"/>
+      <stop offset=".7" stop-color="#3ee6ff"/>
+      <stop offset="1" stop-color="#ff5c8a"/>
+    </linearGradient>
+    <linearGradient id="trace-pink" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0" stop-color="#ff5c8a" stop-opacity="0"/>
+      <stop offset=".4" stop-color="#ff9ab5" stop-opacity=".85"/>
+      <stop offset="1" stop-color="#fff6ec"/>
+    </linearGradient>
+    <linearGradient id="trace-cyan" x1="1" y1="1" x2="0" y2="0">
+      <stop offset="0" stop-color="#3ee6ff" stop-opacity="0"/>
+      <stop offset=".4" stop-color="#a9f4ff" stop-opacity=".85"/>
+      <stop offset="1" stop-color="#fffbe8"/>
+    </linearGradient>
+    <linearGradient id="floor-line-p" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ff5c8a" stop-opacity="0"/>
+      <stop offset=".5" stop-color="#ff8a9c" stop-opacity=".36"/>
+      <stop offset="1" stop-color="#ff5c8a" stop-opacity=".06"/>
+    </linearGradient>
+    <linearGradient id="floor-line-c" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#3ee6ff" stop-opacity="0"/>
+      <stop offset=".5" stop-color="#9df3ff" stop-opacity=".32"/>
+      <stop offset="1" stop-color="#3ee6ff" stop-opacity=".05"/>
+    </linearGradient>
+    <linearGradient id="rim-pink" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffd0dc"/>
+      <stop offset=".4" stop-color="#ff5c8a"/>
+      <stop offset="1" stop-color="#ff5c8a" stop-opacity=".25"/>
+    </linearGradient>
+    <linearGradient id="rim-cyan" x1="1" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#e0fcff"/>
+      <stop offset=".4" stop-color="#3ee6ff"/>
+      <stop offset="1" stop-color="#3ee6ff" stop-opacity=".25"/>
+    </linearGradient>
+    <linearGradient id="awning-red" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#7a1e2c"/>
+      <stop offset="1" stop-color="#3a0f1e"/>
+    </linearGradient>
+
+    <pattern id="scanlines" width="4" height="4" patternUnits="userSpaceOnUse">
+      <rect width="4" height="1.5" fill="#000" opacity=".45"/>
+    </pattern>
+    <pattern id="dots-soft" width="18" height="18" patternUnits="userSpaceOnUse" patternTransform="rotate(22)">
+      <circle cx="4" cy="4" r="1.6" fill="#fff4e6" opacity=".5"/>
+    </pattern>
+
+    <filter id="blur-soft" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="8"/>
+    </filter>
+    <filter id="blur-wide" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="18"/>
+    </filter>
+    <filter id="glow-4" x="-80%" y="-80%" width="260%" height="260%">
+      <feGaussianBlur stdDeviation="4" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="glow-8" x="-80%" y="-80%" width="260%" height="260%">
+      <feGaussianBlur stdDeviation="8" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="glow-14" x="-80%" y="-80%" width="260%" height="260%">
+      <feGaussianBlur stdDeviation="14" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="grain" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency=".86" numOctaves="2" seed="23" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+      <feComponentTransfer><feFuncA type="linear" slope=".62"/></feComponentTransfer>
+    </filter>
+    <clipPath id="frame"><rect width="1280" height="800"/></clipPath>
+
+    <!-- ===== 灯笼（可复用） ===== -->
+    <g id="lantern-red">
+      <circle r="74" fill="url(#glow-coral)"/>
+      <path d="M0 -28 V -42" stroke="#ffd9a0" stroke-width="2" opacity=".6"/>
+      <ellipse rx="18" ry="24" fill="url(#lantern-red-body)"/>
+      <path d="M-8 -24 Q0 -8 0 0 Q0 8 -8 24 M8 -24 Q0 -8 0 0 Q0 8 8 24 M0 -24 V24" fill="none" stroke="#4b1014" stroke-opacity=".35" stroke-width="1.4"/>
+      <rect x="-10" y="-29" width="20" height="6" rx="2" fill="#2a1208"/>
+      <rect x="-10" y="23" width="20" height="6" rx="2" fill="#2a1208"/>
+      <path d="M0 29 V 46 M-4 29 L-6 44 M4 29 L6 44" stroke="#ffcf6a" stroke-width="1.8" stroke-linecap="round" opacity=".85"/>
+      <path d="M-12 -19 Q-16 -8 -12 2" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="2" stroke-linecap="round"/>
+    </g>
+    <g id="lantern-gold">
+      <circle r="74" fill="url(#glow-gold)"/>
+      <path d="M0 -28 V -42" stroke="#ffe9b0" stroke-width="2" opacity=".6"/>
+      <ellipse rx="18" ry="24" fill="url(#lantern-gold-body)"/>
+      <path d="M-8 -24 Q0 -8 0 0 Q0 8 -8 24 M8 -24 Q0 -8 0 0 Q0 8 8 24 M0 -24 V24" fill="none" stroke="#5a2a08" stroke-opacity=".35" stroke-width="1.4"/>
+      <rect x="-10" y="-29" width="20" height="6" rx="2" fill="#3a1c08"/>
+      <rect x="-10" y="23" width="20" height="6" rx="2" fill="#3a1c08"/>
+      <path d="M0 29 V 46 M-4 29 L-6 44 M4 29 L6 44" stroke="#ffe08a" stroke-width="1.8" stroke-linecap="round" opacity=".9"/>
+      <path d="M-12 -19 Q-16 -8 -12 2" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="2" stroke-linecap="round"/>
+    </g>
+    <g id="lantern-pink">
+      <circle r="74" fill="url(#glow-pink)"/>
+      <path d="M0 -28 V -42" stroke="#ffd9e6" stroke-width="2" opacity=".6"/>
+      <ellipse rx="18" ry="24" fill="url(#lantern-pink-body)"/>
+      <path d="M-8 -24 Q0 -8 0 0 Q0 8 -8 24 M8 -24 Q0 -8 0 0 Q0 8 8 24 M0 -24 V24" fill="none" stroke="#5a1030" stroke-opacity=".35" stroke-width="1.4"/>
+      <rect x="-10" y="-29" width="20" height="6" rx="2" fill="#2a1208"/>
+      <rect x="-10" y="23" width="20" height="6" rx="2" fill="#2a1208"/>
+      <path d="M0 29 V 46 M-4 29 L-6 44 M4 29 L6 44" stroke="#ffd0e0" stroke-width="1.8" stroke-linecap="round" opacity=".85"/>
+      <path d="M-12 -19 Q-16 -8 -12 2" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="2" stroke-linecap="round"/>
+    </g>
+
+    <!-- ===== 光靶（可复用；基准尺寸） ===== -->
+    <g id="tgt-normal">
+      <circle r="112" fill="none" stroke="#ff6b5a" stroke-opacity=".14" stroke-width="18"/>
+      <circle r="86" fill="none" stroke="#ffd0b8" stroke-opacity=".55" stroke-width="2.6" stroke-dasharray="20 12"/>
+      <circle r="66" fill="none" stroke="#ff8a6b" stroke-opacity=".38" stroke-width="2"/>
+      <circle r="48" fill="url(#target-normal-body)"/>
+      <ellipse rx="26" ry="44" fill="none" stroke="#5a1418" stroke-opacity=".28" stroke-width="2"/>
+      <ellipse rx="12" ry="44" fill="none" stroke="#5a1418" stroke-opacity=".24" stroke-width="2"/>
+      <path d="M0 -44 V44" stroke="#5a1418" stroke-opacity=".24" stroke-width="2"/>
+      <path d="M-30 -28 Q-40 -8 -34 14" fill="none" stroke="#fff" stroke-opacity=".62" stroke-width="3.4" stroke-linecap="round"/>
+      <rect x="-15" y="-52" width="30" height="8" rx="3" fill="#3b1218"/>
+      <rect x="-15" y="44" width="30" height="8" rx="3" fill="#3b1218"/>
+      <text x="0" y="12" text-anchor="middle" font-family="Bahnschrift, 'Arial Black', 'Microsoft YaHei', sans-serif" font-size="34" font-weight="900" fill="#341014">10</text>
+    </g>
+    <g id="tgt-gold">
+      <circle r="138" fill="url(#glow-gold)" opacity=".9"/>
+      <g stroke="#ffe28a" stroke-linecap="round" opacity=".85">
+        <path d="M0 -98 V-124 M0 98 V124 M-98 0 H-124 M98 0 H124 M-70 -70 L-88 -88 M70 -70 L88 -88 M-70 70 L-88 88 M70 70 L88 88" stroke-width="5"/>
+      </g>
+      <circle r="94" fill="none" stroke="#ffe9a0" stroke-opacity=".8" stroke-width="3.4" stroke-dasharray="24 13"/>
+      <circle r="80" fill="none" stroke="#fff4e6" stroke-opacity=".5" stroke-width="2.2"/>
+      <circle r="58" fill="url(#target-gold-body)"/>
+      <ellipse rx="31" ry="53" fill="none" stroke="#5a2a08" stroke-opacity=".3" stroke-width="2.4"/>
+      <ellipse rx="14" ry="53" fill="none" stroke="#5a2a08" stroke-opacity=".26" stroke-width="2.4"/>
+      <path d="M0 -53 V53" stroke="#5a2a08" stroke-opacity=".26" stroke-width="2.4"/>
+      <path d="M-36 -34 Q-48 -10 -41 16" fill="none" stroke="#fff" stroke-opacity=".72" stroke-width="4" stroke-linecap="round"/>
+      <rect x="-18" y="-62" width="36" height="9" rx="3.4" fill="#4a2608"/>
+      <rect x="-18" y="53" width="36" height="9" rx="3.4" fill="#4a2608"/>
+      <text x="0" y="15" text-anchor="middle" font-family="Bahnschrift, 'Arial Black', 'Microsoft YaHei', sans-serif" font-size="40" font-weight="900" fill="#3a1c06">30</text>
+      <g fill="#fffbe8">
+        <path d="M84 -74 l5 13 13 5 -13 5 -5 13 -5 -13 -13 -5 13 -5z"/>
+        <path d="M-92 42 l4 10 10 4 -10 4 -4 10 -4 -10 -10 -4 10 -4z" opacity=".9"/>
+        <path d="M62 90 l3.4 8 8 3.4 -8 3.4 -3.4 8 -3.4 -8 -8 -3.4 8 -3.4z" opacity=".8"/>
+      </g>
+    </g>
+
+    <!-- 4 角星爆发 -->
+    <path id="star4" d="M0 -22 Q3 -3 22 0 Q3 3 0 22 Q-3 3 -22 0 Q-3 -3 0 -22 Z"/>
+    <path id="star4-sm" d="M0 -11 Q1.6 -1.6 11 0 Q1.6 1.6 0 11 Q-1.6 1.6 -11 0 Q-1.6 -1.6 0 -11 Z"/>
+
+    <!-- 圆角标题牌 -->
+    <clipPath id="clip-shot">
+      <rect x="0" y="0" width="1280" height="800"/>
+    </clipPath>
+  </defs>
+
+  <g clip-path="url(#frame)">
+    <!-- ================= 夜空 ================= -->
+    <rect width="1280" height="800" fill="url(#bg-sky)"/>
+    <ellipse cx="150" cy="380" rx="420" ry="330" fill="url(#glow-pink)" opacity=".75"/>
+    <ellipse cx="1140" cy="360" rx="420" ry="330" fill="url(#glow-cyan)" opacity=".7"/>
+    <ellipse cx="660" cy="370" rx="420" ry="300" fill="url(#glow-coral)" opacity=".6"/>
+    <ellipse cx="640" cy="470" rx="360" ry="220" fill="url(#glow-gold)" opacity=".3"/>
+
+    <!-- 星星 -->
+    <g fill="#fff4e6">
+      <circle cx="70" cy="48" r="1.6" opacity=".7"/><circle cx="140" cy="90" r="1.1" opacity=".5"/>
+      <circle cx="250" cy="40" r="1.8" opacity=".6"/><circle cx="330" cy="82" r="1" opacity=".45"/>
+      <circle cx="420" cy="30" r="1.4" opacity=".65"/><circle cx="520" cy="64" r="1" opacity=".4"/>
+      <circle cx="1010" cy="52" r="1.5" opacity=".6"/><circle cx="1080" cy="96" r="1.1" opacity=".5"/>
+      <circle cx="1160" cy="44" r="1.9" opacity=".7"/><circle cx="1220" cy="110" r="1.1" opacity=".45"/>
+      <circle cx="960" cy="96" r="1" opacity=".4"/><circle cx="760" cy="36" r="1.2" opacity=".45"/>
+      <circle cx="590" cy="100" r="1" opacity=".4"/><circle cx="110" cy="150" r="1" opacity=".35"/>
+      <circle cx="1190" cy="170" r="1.2" opacity=".4"/><circle cx="860" cy="30" r="1.3" opacity=".5"/>
+    </g>
+    <g fill="#fff4e6" opacity=".8">
+      <use href="#star4-sm" transform="translate(190,70) scale(.7)"/>
+      <use href="#star4-sm" transform="translate(500,44) scale(.55)"/>
+      <use href="#star4-sm" transform="translate(980,62) scale(.6)"/>
+      <use href="#star4-sm" transform="translate(1120,26) scale(.5)"/>
+    </g>
+
+    <!-- 建筑剪影 -->
+    <g>
+      <!-- 左楼群 -->
+      <path d="M0 552 V344 H58 V300 H104 V372 H146 V318 H196 V392 H236 V348 H280 V420 H320 V552 Z" fill="#0c081c"/>
+      <path d="M0 552 V380 H40 V350 H86 V402 H128 V336 H170 V410 H214 V372 H262 V440 H310 V552 Z" fill="#100a24" opacity=".9"/>
+      <!-- 右楼群 -->
+      <path d="M1280 552 V330 H1232 V292 H1188 V360 H1142 V306 H1096 V386 H1058 V346 H1012 V418 H968 V552 Z" fill="#0c081c"/>
+      <path d="M1280 552 V372 H1242 V340 H1200 V396 H1160 V330 H1118 V406 H1076 V364 H1030 V436 H986 V552 Z" fill="#100a24" opacity=".9"/>
+      <!-- 中后景楼 -->
+      <path d="M350 552 V430 H392 V398 H432 V446 H470 V410 H516 V462 H560 V552 Z" fill="#0a0718"/>
+      <path d="M730 552 V456 H776 V420 H820 V462 H862 V414 H910 V470 H950 V552 Z" fill="#0a0718"/>
+      <!-- 窗灯 -->
+      <g fill="#ffc470">
+        <rect x="16" y="372" width="7" height="9" opacity=".7"/><rect x="35" y="390" width="7" height="9" opacity=".45"/>
+        <rect x="68" y="322" width="7" height="9" opacity=".6"/><rect x="84" y="344" width="7" height="9" opacity=".35"/>
+        <rect x="160" y="384" width="7" height="9" opacity=".55"/><rect x="178" y="398" width="7" height="9" opacity=".75"/>
+        <rect x="246" y="366" width="7" height="9" opacity=".5"/><rect x="262" y="390" width="7" height="9" opacity=".65"/>
+        <rect x="1196" y="352" width="7" height="9" opacity=".7"/><rect x="1214" y="376" width="7" height="9" opacity=".45"/>
+        <rect x="1148" y="324" width="7" height="9" opacity=".6"/><rect x="1162" y="352" width="7" height="9" opacity=".4"/>
+        <rect x="1046" y="364" width="7" height="9" opacity=".55"/><rect x="1062" y="388" width="7" height="9" opacity=".7"/>
+        <rect x="1112" y="346" width="7" height="9" opacity=".5"/><rect x="1200" y="404" width="7" height="9" opacity=".35"/>
+      </g>
+      <g fill="#3ee6ff">
+        <rect x="124" y="356" width="6" height="8" opacity=".45"/><rect x="208" y="404" width="6" height="8" opacity=".4"/>
+        <rect x="1128" y="344" width="6" height="8" opacity=".45"/><rect x="1034" y="392" width="6" height="8" opacity=".4"/>
+      </g>
+      <!-- 楼顶霓虹招牌 -->
+      <g font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-weight="900" text-anchor="middle">
+        <g filter="url(#glow-8)">
+          <rect x="60" y="352" width="34" height="74" rx="8" fill="#12081f" stroke="#ff6b6b" stroke-width="2"/>
+          <text x="77" y="380" font-size="22" fill="#ffe4dc">夜</text>
+          <text x="77" y="410" font-size="22" fill="#ffe4dc">市</text>
+          <text x="77" y="446" font-size="11" fill="#ffd84d" font-family="Bahnschrift, sans-serif" letter-spacing="1">24H</text>
+        </g>
+        <g filter="url(#glow-8)">
+          <rect x="1180" y="338" width="36" height="76" rx="8" fill="#12081f" stroke="#3ee6ff" stroke-width="2"/>
+          <text x="1198" y="368" font-size="22" fill="#dffcff">电</text>
+          <text x="1198" y="398" font-size="22" fill="#dffcff">玩</text>
+          <text x="1198" y="434" font-size="11" fill="#ffd84d" font-family="Bahnschrift, sans-serif" letter-spacing="1">OPEN</text>
+        </g>
+        <g filter="url(#glow-8)">
+          <text x="130" y="330" font-size="24" fill="#ff8a6b" font-family="Bahnschrift, 'Arial Black', sans-serif" font-style="italic" letter-spacing="3">ARCADE</text>
+        </g>
+        <g filter="url(#glow-8)">
+          <text x="1160" y="316" font-size="22" fill="#ffd84d" font-family="Bahnschrift, 'Arial Black', sans-serif" font-style="italic" letter-spacing="3">NEON</text>
+        </g>
+      </g>
+    </g>
+
+    <!-- ================= 地面与街市 ================= -->
+    <rect x="0" y="540" width="1280" height="260" fill="url(#bg-ground)"/>
+    <ellipse cx="640" cy="560" rx="520" ry="90" fill="url(#glow-gold)" opacity=".22"/>
+    <!-- 透视光带 -->
+    <g opacity=".75">
+      <path d="M640 544 L640 800" stroke="url(#floor-line-c)" stroke-width="2"/>
+      <path d="M560 544 L470 800" stroke="url(#floor-line-p)" stroke-width="2"/>
+      <path d="M720 544 L810 800" stroke="url(#floor-line-c)" stroke-width="2"/>
+      <path d="M470 544 L200 800" stroke="url(#floor-line-p)" stroke-width="2"/>
+      <path d="M810 544 L1080 800" stroke="url(#floor-line-c)" stroke-width="2"/>
+      <path d="M360 544 L-80 800" stroke="url(#floor-line-p)" stroke-width="2"/>
+      <path d="M920 544 L1360 800" stroke="url(#floor-line-c)" stroke-width="2"/>
+    </g>
+    <g stroke="#ff8a9c" stroke-opacity=".16" stroke-width="1.4">
+      <path d="M0 596 H1280"/><path d="M0 646 H1280"/><path d="M0 712 H1280"/><path d="M0 790 H1280"/>
+    </g>
+
+    <!-- 左侧摊位雨棚 -->
+    <g>
+      <ellipse cx="120" cy="640" rx="230" ry="150" fill="url(#glow-coral)" opacity=".55"/>
+      <path d="M-20 690 L40 640 H272 L312 690 Z" fill="#170d24"/>
+      <g>
+        <path d="M-4 664 L40 632 H86 L56 664 Z" fill="#8c2532"/>
+        <path d="M56 664 L86 632 H132 L112 664 Z" fill="#f0dcc0" opacity=".8"/>
+        <path d="M112 664 L132 632 H178 L168 664 Z" fill="#8c2532"/>
+        <path d="M168 664 L178 632 H224 L226 664 Z" fill="#f0dcc0" opacity=".8"/>
+        <path d="M226 664 L224 632 H268 L288 664 Z" fill="#8c2532"/>
+        <path d="M-4 664 H288 Q300 690 276 696 Q264 682 252 692 Q238 680 222 690 Q206 678 190 688 Q174 676 158 686 Q142 674 126 684 Q110 672 94 682 Q78 670 62 680 Q46 668 30 678 Q14 668 -4 676 Z" fill="#7a2030"/>
+      </g>
+      <rect x="36" y="692" width="8" height="108" fill="#0b0716"/>
+      <rect x="262" y="692" width="8" height="108" fill="#0b0716"/>
+      <g fill="#ffe9b8">
+        <circle cx="52" cy="700" r="6"/><circle cx="108" cy="704" r="5"/><circle cx="166" cy="700" r="6"/><circle cx="222" cy="704" r="5"/>
+      </g>
+      <g fill="#ffd84d" opacity=".8" filter="url(#glow-8)">
+        <circle cx="52" cy="700" r="3"/><circle cx="108" cy="704" r="2.6"/><circle cx="166" cy="700" r="3"/><circle cx="222" cy="704" r="2.6"/>
+      </g>
+      <text x="150" y="742" text-anchor="middle" font-family="'Microsoft YaHei', sans-serif" font-weight="800" font-size="22" fill="#ffe0bc" opacity=".55" filter="url(#glow-8)">霓 虹 夜 市</text>
+    </g>
+    <!-- 右侧摊位雨棚 -->
+    <g>
+      <ellipse cx="1160" cy="640" rx="230" ry="150" fill="url(#glow-cyan)" opacity=".5"/>
+      <path d="M1300 690 L1240 640 H1008 L968 690 Z" fill="#170d24"/>
+      <g>
+        <path d="M1284 664 L1240 632 H1194 L1224 664 Z" fill="#176a7c"/>
+        <path d="M1224 664 L1194 632 H1148 L1168 664 Z" fill="#f0dcc0" opacity=".8"/>
+        <path d="M1168 664 L1148 632 H1102 L1112 664 Z" fill="#176a7c"/>
+        <path d="M1112 664 L1102 632 H1056 L1054 664 Z" fill="#f0dcc0" opacity=".8"/>
+        <path d="M1054 664 L1056 632 H1012 L992 664 Z" fill="#176a7c"/>
+        <path d="M1284 664 H992 Q980 690 1004 696 Q1016 682 1028 692 Q1042 680 1058 690 Q1074 678 1090 688 Q1106 676 1122 686 Q1138 674 1154 684 Q1170 672 1186 682 Q1202 670 1218 680 Q1234 668 1250 678 Q1266 668 1284 676 Z" fill="#155a6c"/>
+      </g>
+      <rect x="1004" y="692" width="8" height="108" fill="#0b0716"/>
+      <rect x="1234" y="692" width="8" height="108" fill="#0b0716"/>
+      <g fill="#ffe9b8">
+        <circle cx="1018" cy="700" r="5"/><circle cx="1074" cy="704" r="6"/><circle cx="1132" cy="700" r="5"/><circle cx="1188" cy="704" r="6"/>
+      </g>
+      <g fill="#ffd84d" opacity=".8" filter="url(#glow-8)">
+        <circle cx="1018" cy="700" r="2.6"/><circle cx="1074" cy="704" r="3"/><circle cx="1132" cy="700" r="2.6"/><circle cx="1188" cy="704" r="3"/>
+      </g>
+      <text x="1120" y="742" text-anchor="middle" font-family="'Microsoft YaHei', sans-serif" font-weight="800" font-size="22" fill="#dffcff" opacity=".55" filter="url(#glow-8)">电 玩 夜 市</text>
+    </g>
+
+    <!-- ================= 灯笼串 ================= -->
+    <g>
+      <path d="M-20 112 Q 300 236 620 152 Q 930 82 1300 154" fill="none" stroke="#0a0616" stroke-width="3.4"/>
+      <path d="M-20 112 Q 300 236 620 152 Q 930 82 1300 154" fill="none" stroke="#ffd9a0" stroke-opacity=".28" stroke-width="1.4"/>
+      <use href="#lantern-red" transform="translate(66,150) rotate(-9) scale(.95)"/>
+      <use href="#lantern-gold" transform="translate(170,190) rotate(-5) scale(.82)"/>
+      <use href="#lantern-pink" transform="translate(274,214) rotate(-2) scale(1.02)"/>
+      <use href="#lantern-red" transform="translate(380,222) rotate(3) scale(.86)"/>
+      <use href="#lantern-red" transform="translate(812,148) rotate(5) scale(.86)"/>
+      <use href="#lantern-gold" transform="translate(908,136) rotate(2) scale(.82)"/>
+      <use href="#lantern-pink" transform="translate(984,128) rotate(-2) scale(.9)"/>
+      <use href="#lantern-gold" transform="translate(1088,134) rotate(-5) scale(.94)"/>
+      <use href="#lantern-pink" transform="translate(1192,148) rotate(-8) scale(.84)"/>
+    </g>
+    <!-- 低处侧灯串 -->
+    <g opacity=".9">
+      <path d="M-10 300 Q 90 372 196 330" fill="none" stroke="#0a0616" stroke-width="2.4"/>
+      <path d="M1290 292 Q 1190 366 1082 322" fill="none" stroke="#0a0616" stroke-width="2.4"/>
+      <use href="#lantern-gold" transform="translate(54,340) scale(.56)"/>
+      <use href="#lantern-red" transform="translate(122,362) scale(.5)"/>
+      <use href="#lantern-pink" transform="translate(176,346) scale(.46)"/>
+      <use href="#lantern-red" transform="translate(1226,334) scale(.56)"/>
+      <use href="#lantern-gold" transform="translate(1158,358) scale(.5)"/>
+      <use href="#lantern-pink" transform="translate(1104,344) scale(.46)"/>
+    </g>
+
+    <!-- ================= 全息靶场环 ================= -->
+    <g fill="none" transform="translate(640 388)">
+      <circle r="272" stroke="#ff9ab5" stroke-opacity=".2" stroke-width="2" stroke-dasharray="4 14"/>
+      <circle r="322" stroke="#9df3ff" stroke-opacity=".14" stroke-width="1.6" stroke-dasharray="28 18"/>
+      <path d="M-336 0 H-292 M292 0 H336 M0 -336 V-292 M0 292 V336" stroke="#fff4e6" stroke-opacity=".34" stroke-width="2.4" stroke-linecap="round"/>
+      <path d="M-314 -170 A 358 358 0 0 0 -314 170" stroke="#ff8aa8" stroke-opacity=".4" stroke-width="4" stroke-linecap="round"/>
+      <path d="M314 -170 A 358 358 0 0 1 314 170" stroke="#3ee6ff" stroke-opacity=".4" stroke-width="4" stroke-linecap="round"/>
+    </g>
+
+    <!-- ================= 标题灯牌 ================= -->
+    <g>
+      <rect x="296" y="40" width="688" height="114" rx="26" fill="url(#panel-grad)" stroke="url(#marquee-line)" stroke-width="3"/>
+      <rect x="308" y="52" width="664" height="90" rx="18" fill="none" stroke="#ffd84d" stroke-opacity=".22" stroke-width="1.4" stroke-dasharray="4 7"/>
+      <g fill="#ffd84d">
+        <circle cx="322" cy="46" r="3"/><circle cx="352" cy="46" r="2.6"/><circle cx="382" cy="46" r="3"/><circle cx="412" cy="46" r="2.6"/>
+        <circle cx="442" cy="46" r="3"/><circle cx="472" cy="46" r="2.6"/><circle cx="502" cy="46" r="3"/><circle cx="532" cy="46" r="2.6"/>
+        <circle cx="562" cy="46" r="3"/><circle cx="592" cy="46" r="2.6"/><circle cx="622" cy="46" r="3"/><circle cx="652" cy="46" r="2.6"/>
+        <circle cx="682" cy="46" r="3"/><circle cx="712" cy="46" r="2.6"/><circle cx="742" cy="46" r="3"/><circle cx="772" cy="46" r="2.6"/>
+        <circle cx="802" cy="46" r="3"/><circle cx="832" cy="46" r="2.6"/><circle cx="862" cy="46" r="3"/><circle cx="892" cy="46" r="2.6"/>
+        <circle cx="922" cy="46" r="3"/><circle cx="952" cy="46" r="2.6"/>
+      </g>
+      <g fill="#ff6b6b">
+        <circle cx="322" cy="148" r="3"/><circle cx="352" cy="148" r="2.6"/><circle cx="382" cy="148" r="3"/><circle cx="412" cy="148" r="2.6"/>
+        <circle cx="442" cy="148" r="3"/><circle cx="472" cy="148" r="2.6"/><circle cx="502" cy="148" r="3"/><circle cx="532" cy="148" r="2.6"/>
+        <circle cx="562" cy="148" r="3"/><circle cx="592" cy="148" r="2.6"/><circle cx="622" cy="148" r="3"/><circle cx="652" cy="148" r="2.6"/>
+        <circle cx="682" cy="148" r="3"/><circle cx="712" cy="148" r="2.6"/><circle cx="742" cy="148" r="3"/><circle cx="772" cy="148" r="2.6"/>
+        <circle cx="802" cy="148" r="3"/><circle cx="832" cy="148" r="2.6"/><circle cx="862" cy="148" r="3"/><circle cx="892" cy="148" r="2.6"/>
+        <circle cx="922" cy="148" r="3"/><circle cx="952" cy="148" r="2.6"/>
+      </g>
+      <!-- 标题字（带描边 + 渐变 + 辉光） -->
+      <g transform="translate(640 128) skewX(-7)">
+        <text x="6" y="7" text-anchor="middle" font-family="Bahnschrift, 'Arial Black', Impact, 'Microsoft YaHei', sans-serif" font-style="italic" font-weight="900" font-size="86" fill="#000" opacity=".55" letter-spacing="2">NEON RANGE</text>
+        <text x="0" y="0" text-anchor="middle" font-family="Bahnschrift, 'Arial Black', Impact, 'Microsoft YaHei', sans-serif" font-style="italic" font-weight="900" font-size="86" fill="none" stroke="#ff5c8a" stroke-width="14" stroke-linejoin="round" opacity=".45" filter="url(#blur-wide)" letter-spacing="2">NEON RANGE</text>
+        <text x="0" y="0" text-anchor="middle" font-family="Bahnschrift, 'Arial Black', Impact, 'Microsoft YaHei', sans-serif" font-style="italic" font-weight="900" font-size="86" fill="none" stroke="#1c0818" stroke-width="12" stroke-linejoin="round" letter-spacing="2">NEON RANGE</text>
+        <text x="0" y="0" text-anchor="middle" font-family="Bahnschrift, 'Arial Black', Impact, 'Microsoft YaHei', sans-serif" font-style="italic" font-weight="900" font-size="86" fill="url(#title-grad)" stroke="#ffe9b0" stroke-width="1.6" stroke-opacity=".55" letter-spacing="2">NEON RANGE</text>
+      </g>
+      <!-- 小副牌 -->
+      <g transform="translate(640 186)">
+        <rect x="-214" y="-18" width="428" height="36" rx="18" fill="#100820" fill-opacity=".92" stroke="#ffd84d" stroke-opacity=".7" stroke-width="1.8"/>
+        <circle cx="-190" cy="0" r="3.6" fill="#ffd84d"/>
+        <circle cx="190" cy="0" r="3.6" fill="#ffd84d"/>
+        <text x="0" y="6" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-weight="800" font-size="17" letter-spacing="4" fill="#ffe28a">霓虹靶场 · 60 秒 · 同分金靶加时</text>
+      </g>
+      <!-- 顶部两角小标签 -->
+      <g>
+        <rect x="28" y="24" width="196" height="30" rx="15" fill="#0b0718" fill-opacity=".82" stroke="#ff5c8a" stroke-opacity=".7" stroke-width="1.6"/>
+        <text x="126" y="44" text-anchor="middle" font-family="Bahnschrift, 'Arial Narrow', sans-serif" font-weight="800" font-size="13" letter-spacing="2.4" fill="#ffd9e4">DUO ARCADE · 2P</text>
+        <rect x="1068" y="24" width="184" height="30" rx="15" fill="#0b0718" fill-opacity=".82" stroke="#3ee6ff" stroke-opacity=".7" stroke-width="1.6"/>
+        <text x="1160" y="44" text-anchor="middle" font-family="Bahnschrift, 'Arial Narrow', sans-serif" font-weight="800" font-size="13" letter-spacing="2.4" fill="#d8fbff">SHORT PLAY · 1V1</text>
+      </g>
+    </g>
+
+    <!-- ================= 光靶 / 轨迹 ================= -->
+    <!-- 运动弧线 -->
+    <g fill="none" stroke-linecap="round">
+      <path d="M420 396 Q 500 474 610 462" stroke="#ffb08a" stroke-opacity=".35" stroke-width="3" stroke-dasharray="2 10"/>
+      <path d="M980 322 Q 1040 360 1030 420" stroke="#ffb08a" stroke-opacity=".32" stroke-width="3" stroke-dasharray="2 10"/>
+      <path d="M560 250 Q 640 236 684 284" stroke="#ffe9a0" stroke-opacity=".4" stroke-width="3" stroke-dasharray="2 9"/>
+      <path d="M896 262 Q 930 248 962 268" stroke="#ffb08a" stroke-opacity=".26" stroke-width="2.6" stroke-dasharray="2 9"/>
+    </g>
+
+    <!-- 普通光靶 -->
+    <use href="#tgt-normal" transform="translate(362 304) scale(1.02)"/>
+    <use href="#tgt-normal" transform="translate(934 284) scale(.92)"/>
+    <use href="#tgt-normal" transform="translate(556 468) scale(.86)"/>
+    <use href="#tgt-normal" transform="translate(1022 446) scale(.68)"/>
+    <use href="#tgt-normal" transform="translate(266 414) scale(.62)"/>
+    <!-- 金靶 -->
+    <use href="#tgt-gold" transform="translate(714 356) scale(1.0)"/>
+    <!-- 金靶命中火花（打在左下边缘） -->
+    <g transform="translate(668 404)">
+      <circle r="26" fill="url(#glow-gold)"/>
+      <use href="#star4" transform="scale(.95)" fill="#fffbe8"/>
+      <use href="#star4-sm" transform="translate(-22 -10) rotate(-20) scale(.8)" fill="#ffd84d"/>
+      <use href="#star4-sm" transform="translate(14 18) rotate(15) scale(.7)" fill="#ffd84d"/>
+      <g fill="#fff3b0">
+        <circle cx="20" cy="-20" r="2.6"/><circle cx="-24" cy="16" r="2.2"/><circle cx="26" cy="8" r="1.8"/>
+      </g>
+    </g>
+
+    <!-- 普通靶受击火花 -->
+    <g transform="translate(396 288)">
+      <use href="#star4" transform="rotate(18) scale(.72)" fill="#fff8ee"/>
+      <use href="#star4-sm" transform="translate(20 -16) rotate(30) scale(.75)" fill="#ffd84d"/>
+      <g fill="#ffe2c8"><circle cx="-24" cy="-12" r="2.2"/><circle cx="-16" cy="24" r="2"/><circle cx="28" cy="14" r="2.4"/></g>
+    </g>
+
+    <!-- ================= 准星 ================= -->
+    <g transform="translate(612 322)">
+      <circle r="96" fill="url(#glow-gold)" opacity=".32"/>
+      <g filter="url(#glow-8)">
+        <circle r="62" fill="none" stroke="#ffe28a" stroke-width="3.6" stroke-linecap="round" stroke-dasharray="58 28" transform="rotate(-28)"/>
+        <circle r="38" fill="none" stroke="#fff4e6" stroke-opacity=".7" stroke-width="2" stroke-dasharray="7 7"/>
+        <path d="M-84 0 H-48 M48 0 H84 M0 -84 V-48 M0 48 V84" stroke="#fff4e6" stroke-width="4" stroke-linecap="round"/>
+        <rect x="-8" y="-8" width="16" height="16" fill="none" stroke="#ffd84d" stroke-width="3" transform="rotate(45)"/>
+        <circle r="5.4" fill="#fffbe8"/>
+        <g stroke="#ff5c8a" stroke-width="3.2" stroke-linecap="round" opacity=".9">
+          <path d="M-28 -28 L-18 -18 M28 -28 L18 -18 M-28 28 L-18 18 M28 28 L18 18"/>
+        </g>
+      </g>
+    </g>
+
+    <!-- ================= 枪手剪影（左 P1 / 右 P2） ================= -->
+    <!-- 左：P1 · 粉 -->
+    <g>
+      <ellipse cx="196" cy="668" rx="250" ry="220" fill="url(#glow-pink)" opacity=".9"/>
+      <!-- 剪影 -->
+      <g fill="#080612">
+        <path d="M28 800 L50 716 Q 62 664 122 640 L 168 618 L 204 640 L 246 628 Q 300 644 322 702 L 348 800 Z"/>
+        <circle cx="212" cy="584" r="35"/>
+        <!-- 宽檐帽 -->
+        <path d="M142 586 Q 208 552 288 578 Q 306 585 292 596 Q 214 572 138 600 Q 120 594 142 586 Z"/>
+        <path d="M172 574 Q 176 532 212 528 Q 248 526 258 570 Q 218 558 172 574 Z"/>
+        <!-- 持枪手臂 -->
+        <path d="M254 668 Q 292 644 334 600" fill="none" stroke="#080612" stroke-width="34" stroke-linecap="round"/>
+        <circle cx="338" cy="594" r="15"/>
+        <!-- 另一只手臂垂在身侧 -->
+        <path d="M150 650 Q 112 700 96 800" fill="none" stroke="#080612" stroke-width="36" stroke-linecap="round"/>
+      </g>
+      <!-- 手枪 -->
+      <g transform="translate(338 592) rotate(-78)" fill="#080612">
+        <rect x="0" y="-8" width="46" height="15" rx="3.4"/>
+        <rect x="44" y="-5" width="22" height="9" rx="2.4"/>
+        <path d="M4 6 L16 6 L8 34 L-6 32 Z"/>
+      </g>
+      <!-- 粉色轮廓光 -->
+      <g fill="none" stroke="url(#rim-pink)" stroke-linecap="round" filter="url(#glow-4)">
+        <path d="M172 568 Q 180 538 208 530" stroke-width="4.6"/>
+        <path d="M146 584 Q 208 556 284 574" stroke-width="3.8"/>
+        <path d="M58 706 Q 68 664 122 638" stroke-width="4.4"/>
+        <path d="M170 618 L 204 640 L 246 628" stroke-width="3.6"/>
+        <path d="M260 648 Q 296 630 330 592" stroke-width="4"/>
+        <path d="M44 730 L 62 704" stroke-width="3" opacity=".7"/>
+        <path d="M338 588 L 346 584" stroke-width="3.4"/>
+      </g>
+      <!-- 帽带 -->
+      <path d="M176 566 Q 214 552 252 560" fill="none" stroke="#ff5c8a" stroke-opacity=".65" stroke-width="4"/>
+      <!-- 护目镜/眼神光 -->
+      <rect x="222" y="576" width="28" height="9" rx="4.5" fill="#ff8aa8" filter="url(#glow-8)"/>
+      <rect x="228" y="578" width="14" height="4" rx="2" fill="#fff0f4"/>
+      <!-- 衣领/缝线 -->
+      <g fill="none" stroke="#ff8aa8" stroke-opacity=".28" stroke-width="2.4" stroke-linecap="round">
+        <path d="M196 646 Q 214 676 208 726"/>
+        <path d="M262 660 Q 280 706 288 760"/>
+        <path d="M122 660 Q 104 716 98 770"/>
+      </g>
+      <!-- 枪口焰 -->
+      <g transform="translate(366 522)">
+        <circle r="42" fill="url(#glow-gold)" opacity=".85"/>
+        <g filter="url(#glow-8)">
+          <path d="M0 -34 L8 -8 L34 0 L8 8 L0 34 L-8 8 L-34 0 L-8 -8 Z" fill="#fff8e6"/>
+          <path d="M0 -18 L5 0 L18 8 L4 12 L0 26 L-4 9 L-18 4 L-5 -3 Z" fill="#ffd0dc" transform="rotate(28)"/>
+        </g>
+      </g>
+    </g>
+
+    <!-- 右：P2 · 青 -->
+    <g>
+      <ellipse cx="1088" cy="660" rx="250" ry="220" fill="url(#glow-cyan)" opacity=".9"/>
+      <g fill="#080612">
+        <path d="M1252 800 L1230 714 Q 1218 662 1158 640 L 1112 618 L 1076 640 L 1034 630 Q 982 646 960 704 L 936 800 Z"/>
+        <circle cx="1066" cy="584" r="33"/>
+        <!-- 帽子 -->
+        <path d="M1030 580 Q 1032 540 1068 538 Q 1104 538 1108 576 Q 1068 564 1030 580 Z"/>
+        <path d="M1028 576 Q 1000 574 986 586 Q 1014 594 1062 584 Z"/>
+        <!-- 持枪手臂 -->
+        <path d="M1022 668 Q 986 646 948 600" fill="none" stroke="#080612" stroke-width="34" stroke-linecap="round"/>
+        <circle cx="942" cy="594" r="15"/>
+        <!-- 另一只手臂 -->
+        <path d="M1128 652 Q 1170 704 1188 800" fill="none" stroke="#080612" stroke-width="36" stroke-linecap="round"/>
+        <!-- 围巾/衣摆 -->
+        <path d="M1100 640 Q 1176 660 1230 640 Q 1200 692 1124 682 Z"/>
+      </g>
+      <!-- 手枪 -->
+      <g transform="translate(942 592) rotate(-134)" fill="#080612">
+        <rect x="0" y="-8" width="46" height="15" rx="3.4"/>
+        <rect x="44" y="-5" width="22" height="9" rx="2.4"/>
+        <path d="M4 6 L16 6 L8 34 L-6 32 Z"/>
+      </g>
+      <!-- 青色轮廓光 -->
+      <g fill="none" stroke="url(#rim-cyan)" stroke-linecap="round" filter="url(#glow-4)">
+        <path d="M1036 564 Q 1044 542 1068 540" stroke-width="4.6"/>
+        <path d="M1026 578 Q 1004 578 992 586" stroke-width="3.8"/>
+        <path d="M1216 704 Q 1206 662 1158 638" stroke-width="4.4"/>
+        <path d="M1114 618 L 1076 640 L 1034 630" stroke-width="3.6"/>
+        <path d="M1016 648 Q 982 632 950 592" stroke-width="4"/>
+        <path d="M1232 730 L 1214 702" stroke-width="3" opacity=".7"/>
+        <path d="M938 590 L 930 586" stroke-width="3.4"/>
+        <path d="M1104 646 Q 1176 664 1224 646" stroke-width="2.8" opacity=".8"/>
+      </g>
+      <path d="M1036 570 Q 1068 556 1102 566" fill="none" stroke="#3ee6ff" stroke-opacity=".65" stroke-width="4"/>
+      <rect x="1028" y="576" width="28" height="9" rx="4.5" fill="#8df0ff" filter="url(#glow-8)"/>
+      <rect x="1034" y="578" width="14" height="4" rx="2" fill="#f0fdff"/>
+      <g fill="none" stroke="#8df0ff" stroke-opacity=".28" stroke-width="2.4" stroke-linecap="round">
+        <path d="M1084 646 Q 1066 678 1072 728"/>
+        <path d="M1018 660 Q 1000 706 992 760"/>
+        <path d="M1160 660 Q 1178 716 1184 770"/>
+      </g>
+      <!-- 枪口焰 -->
+      <g transform="translate(898 540)">
+        <circle r="42" fill="url(#glow-gold)" opacity=".85"/>
+        <g filter="url(#glow-8)">
+          <path d="M0 -34 L8 -8 L34 0 L8 8 L0 34 L-8 8 L-34 0 L-8 -8 Z" fill="#f2feff"/>
+          <path d="M0 -18 L5 0 L18 8 L4 12 L0 26 L-4 9 L-18 4 L-5 -3 Z" fill="#9df3ff" transform="rotate(-26)"/>
+        </g>
+      </g>
+    </g>
+
+    <!-- 弹道 -->
+    <g fill="none" stroke-linecap="round">
+      <path d="M374 512 L 392 306" stroke="url(#trace-pink)" stroke-width="5" filter="url(#glow-4)"/>
+      <path d="M374 512 L 392 306" stroke="#fff6ec" stroke-width="2" stroke-dasharray="3 9" opacity=".9"/>
+      <path d="M890 530 L 688 396" stroke="url(#trace-cyan)" stroke-width="5" filter="url(#glow-4)"/>
+      <path d="M890 530 L 688 396" stroke="#fffbe8" stroke-width="2" stroke-dasharray="3 9" opacity=".9"/>
+    </g>
+
+    <!-- ================= 前景氛围 ================= -->
+    <!-- 底部压暗 -->
+    <rect x="0" y="700" width="1280" height="100" fill="url(#bg-ground)" opacity=".72"/>
+    <!-- 底部标语 -->
+    <g>
+      <rect x="420" y="746" width="440" height="44" rx="22" fill="#070511" fill-opacity=".66"/>
+      <text x="640" y="775" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-weight="800" font-size="21" letter-spacing="2" fill="#fff4e6">六十秒，把整条街的灯都打亮。</text>
+    </g>
+    <!-- 飞散的光点/彩屑 -->
+    <g>
+      <use href="#star4-sm" transform="translate(486 386) scale(.75)" fill="#fff4e6" opacity=".85"/>
+      <use href="#star4-sm" transform="translate(852 500) scale(.6)" fill="#ffd84d" opacity=".8"/>
+      <use href="#star4-sm" transform="translate(1090 346) scale(.55)" fill="#3ee6ff" opacity=".8"/>
+      <use href="#star4-sm" transform="translate(238 468) scale(.5)" fill="#ff8aa8" opacity=".8"/>
+      <g fill="#ffd84d">
+        <circle cx="420" cy="420" r="2.6" opacity=".8"/><circle cx="520" cy="360" r="2" opacity=".65"/>
+        <circle cx="840" cy="330" r="2.4" opacity=".8"/><circle cx="1000" cy="390" r="2" opacity=".6"/>
+        <circle cx="610" cy="510" r="2.2" opacity=".7"/><circle cx="760" cy="508" r="2" opacity=".6"/>
+        <circle cx="300" cy="500" r="2.4" opacity=".7"/><circle cx="1150" cy="500" r="2.2" opacity=".6"/>
+      </g>
+      <g fill="#ff8aa8"><circle cx="470" cy="250" r="2" opacity=".7"/><circle cx="330" cy="388" r="2.2" opacity=".6"/><circle cx="640" cy="240" r="1.8" opacity=".6"/></g>
+      <g fill="#8df0ff"><circle cx="880" cy="214" r="2" opacity=".6"/><circle cx="1010" cy="330" r="2.2" opacity=".6"/><circle cx="770" cy="430" r="1.8" opacity=".55"/></g>
+    </g>
+
+    <!-- 边框 -->
+    <rect x="14" y="14" width="1252" height="772" rx="26" fill="none" stroke="url(#marquee-line)" stroke-width="4" opacity=".9"/>
+    <rect x="24" y="24" width="1232" height="752" rx="20" fill="none" stroke="#fff4e6" stroke-opacity=".16" stroke-width="1.4"/>
+    <g stroke="#ffd84d" stroke-width="5" stroke-linecap="round" fill="none" opacity=".95">
+      <path d="M44 78 V 44 H 78"/><path d="M1236 78 V 44 H 1202"/>
+      <path d="M44 722 V 756 H 78"/><path d="M1236 722 V 756 H 1202"/>
+    </g>
+
+    <!-- 扫描线 / 颗粒 / 暗角 -->
+    <rect width="1280" height="800" fill="url(#scanlines)" opacity=".5"/>
+    <rect width="1280" height="800" fill="url(#dots-soft)" opacity=".12"/>
+    <rect width="1280" height="800" filter="url(#grain)" opacity=".13"/>
+    <rect width="1280" height="800" fill="url(#vignette)"/>
+  </g>
+</svg>

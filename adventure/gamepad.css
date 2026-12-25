@@ -1,0 +1,186 @@
+/* 万物皆可借 / BORROWED WONDERS · 手柄菜单焦点 + PS 图标样式（gamepad-dev 所有）
+   只做两件事：
+     1. 手柄/键盘导航焦点 `.nav-active .nav-focus`：粗描边 + 放大 + 暖金对比光，电视 3 米外也看得清。
+     2. PS 几何图标提示 `.gp-*`（由 ps-glyphs.js 渲染）的基础排版。
+   不改 shell 的布局、颜色变量或按钮皮肤；需要换色可覆盖 --gp-focus-color / --gp-focus-glow。 */
+
+:root {
+  --gp-focus-color: #ffd76a;
+  --gp-focus-glow: rgba(255, 215, 106, 0.62);
+  --gp-focus-ink: rgba(13, 8, 32, 0.94);
+  --gp-focus-ease: cubic-bezier(0.2, 0.9, 0.3, 1.3);
+}
+
+/* 键盘（无手柄）时的兜底焦点：不抢 shell 样式，只是保证键盘也能看清 */
+[data-nav]:focus-visible,
+button:focus-visible,
+a[href]:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--gp-focus-color);
+  outline-offset: 3px;
+}
+
+/* 手柄/导航焦点（nav.js 在启用时会给 <html> 加 .nav-active，并给当前项加 .nav-focus） */
+.nav-active .nav-focus {
+  outline: 3px solid var(--gp-focus-color) !important;
+  outline-offset: 3px !important;
+  box-shadow:
+    0 0 0 2px var(--gp-focus-ink),
+    0 0 0 6px rgba(255, 215, 106, 0.32),
+    0 0 30px var(--gp-focus-glow),
+    0 0 64px rgba(255, 215, 106, 0.28) !important;
+  scale: 1.055;
+  filter: brightness(1.07) saturate(1.06);
+  transition:
+    outline-color 0.12s ease,
+    box-shadow 0.14s ease,
+    scale 0.14s var(--gp-focus-ease),
+    filter 0.14s ease;
+  will-change: scale;
+  z-index: 30;
+  scroll-margin: 24px;
+}
+/* 已经在用 transform 的元素也可以用 individual scale（不影响原 transform） */
+.nav-active .nav-focus:hover {
+  filter: brightness(1.1) saturate(1.08);
+}
+.nav-active .nav-focus:active {
+  scale: 0.985;
+}
+
+/* 焦点游标：给支持伪元素的按钮加一个小三角（不占布局；不支持时无影响） */
+.nav-active .nav-focus::after {
+  content: "▸";
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  translate: 0 -50%;
+  font-size: 0.72em;
+  line-height: 1;
+  color: var(--gp-focus-color);
+  text-shadow: 0 0 12px var(--gp-focus-glow);
+  pointer-events: none;
+  opacity: 0.95;
+}
+/* 只对已经是定位上下文或按钮的元素加；避免给普通 inline 链接引入绝对定位层 */
+.nav-active .nav-focus:not(button):not(a):not([role="button"]):not([data-nav-cursor="off"])::after {
+  display: none;
+}
+.nav-active [data-nav-cursor="off"]::after {
+  display: none !important;
+}
+
+/* 焦点项本身有 overflow:hidden 时，缩放可能被裁；给常见 shell 卡片留一点呼吸 */
+.nav-active .nav-focus {
+  border-radius: inherit;
+}
+
+/* 触屏/鼠标不显示手柄焦点（nav-active 只在 nav 启用时存在；鼠标点击仍由 focus 同步） */
+
+/* ------------------------------ PS 图标提示 ------------------------------ */
+.gp-svg {
+  display: inline-block;
+  flex: 0 0 auto;
+  vertical-align: -0.26em;
+  overflow: visible;
+  filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.45));
+  pointer-events: none;
+  user-select: none;
+}
+.gp-hint {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.32em;
+  line-height: 1;
+  vertical-align: middle;
+  white-space: nowrap;
+  font: inherit;
+  color: inherit;
+}
+.gp-glyphs {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.12em;
+  flex: 0 0 auto;
+}
+.gp-hint .gp-svg {
+  width: 1.42em;
+  height: 1.42em;
+  vertical-align: middle;
+}
+.gp-label {
+  font-weight: 800;
+  letter-spacing: 0.01em;
+  line-height: 1.2;
+}
+.gp-plus {
+  display: inline-block;
+  margin: 0 0.08em;
+  font-weight: 900;
+  opacity: 0.82;
+  line-height: 1;
+}
+.gp-key {
+  display: inline-grid;
+  place-items: center;
+  min-width: 1.45em;
+  height: 1.45em;
+  padding: 0 0.3em;
+  border-radius: 0.38em;
+  border: 1.5px solid currentColor;
+  font-family: Bahnschrift, "Arial Narrow", sans-serif;
+  font-size: 0.82em;
+  font-weight: 800;
+  line-height: 1;
+  opacity: 0.9;
+}
+
+/* 提示条排版助手（可选，shell 可用可不用） */
+.gp-hint-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5em 1.1em;
+  line-height: 1.4;
+}
+.gp-hint-row > * {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.34em;
+}
+
+/* 屏幕阅读器专用 */
+.gp-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* 减少动态效果：去掉放大与过渡，但保留粗描边 */
+@media (prefers-reduced-motion: reduce) {
+  .nav-active .nav-focus {
+    scale: 1;
+    transition: none !important;
+  }
+  .gp-svg {
+    filter: none;
+  }
+}
+
+/* 高对比模式 */
+@media (forced-colors: active) {
+  .nav-active .nav-focus {
+    outline: 4px solid Highlight !important;
+    box-shadow: none !important;
+  }
+}

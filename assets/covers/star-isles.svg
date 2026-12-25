@@ -1,0 +1,545 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 800" width="1280" height="800" role="img" aria-labelledby="si-title si-desc">
+  <title id="si-title">星屿奇旅 STAR ISLES 机台封面</title>
+  <desc id="si-desc">霓虹夜海上的六座星屿连成发光的航线。中央主岛的星塔信标被点亮，金色光柱直冲星空；前景的悬崖上，披着珊瑚粉斗篷与电青斗篷的两位小旅人并肩而立，提着星灯望向同一束光。</desc>
+  <defs>
+    <linearGradient id="si-sky" x1="0" y1="0" x2="0" y2="800" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#040217"/>
+      <stop offset=".34" stop-color="#0c0832"/>
+      <stop offset=".56" stop-color="#1d1456"/>
+      <stop offset=".66" stop-color="#2a1c66"/>
+      <stop offset=".74" stop-color="#130d3a"/>
+      <stop offset="1" stop-color="#04030f"/>
+    </linearGradient>
+    <linearGradient id="si-sea" x1="0" y1="470" x2="0" y2="800" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#3a2a8c"/>
+      <stop offset=".2" stop-color="#221a64"/>
+      <stop offset=".55" stop-color="#0f0b34"/>
+      <stop offset="1" stop-color="#050413"/>
+    </linearGradient>
+    <radialGradient id="si-neb-violet" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#7c5cff" stop-opacity=".62"/>
+      <stop offset=".55" stop-color="#5b3fe0" stop-opacity=".22"/>
+      <stop offset="1" stop-color="#7c5cff" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="si-neb-gold" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#ffcb6b" stop-opacity=".42"/>
+      <stop offset=".5" stop-color="#ff9a5c" stop-opacity=".14"/>
+      <stop offset="1" stop-color="#ffcb6b" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="si-neb-teal" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#2fd6ff" stop-opacity=".34"/>
+      <stop offset=".55" stop-color="#2f7bff" stop-opacity=".12"/>
+      <stop offset="1" stop-color="#2fd6ff" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="si-neb-pink" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#ff5c8a" stop-opacity=".26"/>
+      <stop offset=".6" stop-color="#ff5c8a" stop-opacity=".08"/>
+      <stop offset="1" stop-color="#ff5c8a" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="si-aurora" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#7c5cff" stop-opacity="0"/>
+      <stop offset=".45" stop-color="#7c5cff" stop-opacity=".8"/>
+      <stop offset=".75" stop-color="#3ee6ff" stop-opacity=".55"/>
+      <stop offset="1" stop-color="#3ee6ff" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="si-aurora-2" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ff7ad9" stop-opacity="0"/>
+      <stop offset=".5" stop-color="#ff7ad9" stop-opacity=".65"/>
+      <stop offset="1" stop-color="#ffcb6b" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="si-planet" cx=".36" cy=".3" r=".8">
+      <stop offset="0" stop-color="#fff9e8"/>
+      <stop offset=".4" stop-color="#ffd98f"/>
+      <stop offset=".76" stop-color="#e08a6c"/>
+      <stop offset="1" stop-color="#8a4fd0"/>
+    </radialGradient>
+    <radialGradient id="si-planet-glow" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#ffd27a" stop-opacity=".5"/>
+      <stop offset=".55" stop-color="#ff9a5c" stop-opacity=".16"/>
+      <stop offset="1" stop-color="#ffd27a" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="si-horizon" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#ffd27a" stop-opacity=".55"/>
+      <stop offset=".45" stop-color="#ff9a5c" stop-opacity=".2"/>
+      <stop offset="1" stop-color="#ffd27a" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="si-beacon-glow" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#fffbe9" stop-opacity=".95"/>
+      <stop offset=".22" stop-color="#ffe29a" stop-opacity=".72"/>
+      <stop offset=".55" stop-color="#ffb347" stop-opacity=".26"/>
+      <stop offset="1" stop-color="#ffb347" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="si-beam" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0" stop-color="#fff3c4" stop-opacity=".85"/>
+      <stop offset=".3" stop-color="#ffd27a" stop-opacity=".4"/>
+      <stop offset=".7" stop-color="#ffcb6b" stop-opacity=".13"/>
+      <stop offset="1" stop-color="#ffcb6b" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="si-isle" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#3b2b8f"/>
+      <stop offset=".45" stop-color="#221a5e"/>
+      <stop offset="1" stop-color="#0d0a2c"/>
+    </linearGradient>
+    <linearGradient id="si-isle-2" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2c2178"/>
+      <stop offset=".5" stop-color="#191246"/>
+      <stop offset="1" stop-color="#0a0822"/>
+    </linearGradient>
+    <linearGradient id="si-cliff" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#231a5c"/>
+      <stop offset=".35" stop-color="#130e3a"/>
+      <stop offset="1" stop-color="#070516"/>
+    </linearGradient>
+    <linearGradient id="si-cliff-rim" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#3ee6ff" stop-opacity=".15"/>
+      <stop offset=".3" stop-color="#7ef9ff" stop-opacity=".78"/>
+      <stop offset=".5" stop-color="#ffcb6b" stop-opacity=".9"/>
+      <stop offset=".7" stop-color="#ff7ad9" stop-opacity=".78"/>
+      <stop offset="1" stop-color="#7c5cff" stop-opacity=".15"/>
+    </linearGradient>
+    <linearGradient id="si-title-gold" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff9ea"/>
+      <stop offset=".55" stop-color="#ffe8b0"/>
+      <stop offset="1" stop-color="#ffcb6b"/>
+    </linearGradient>
+    <linearGradient id="si-tower" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#2b2170"/>
+      <stop offset=".42" stop-color="#4a38b8"/>
+      <stop offset=".7" stop-color="#2a1f6a"/>
+      <stop offset="1" stop-color="#120d36"/>
+    </linearGradient>
+    <linearGradient id="si-p1-cloak" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ff8fae"/>
+      <stop offset=".42" stop-color="#ff4f80"/>
+      <stop offset="1" stop-color="#8a1f49"/>
+    </linearGradient>
+    <linearGradient id="si-p2-cloak" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#9ff7ff"/>
+      <stop offset=".42" stop-color="#35dcff"/>
+      <stop offset="1" stop-color="#10508a"/>
+    </linearGradient>
+    <linearGradient id="si-scarf-p1" x1="1" y1="0" x2="0" y2="0">
+      <stop offset="0" stop-color="#ff8fae"/>
+      <stop offset="1" stop-color="#ff5c8a" stop-opacity=".1"/>
+    </linearGradient>
+    <linearGradient id="si-scarf-p2" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#9ff7ff"/>
+      <stop offset="1" stop-color="#3ee6ff" stop-opacity=".1"/>
+    </linearGradient>
+    <linearGradient id="si-trail-1" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0" stop-color="#ff5c8a" stop-opacity=".1"/>
+      <stop offset=".5" stop-color="#ff7a9d" stop-opacity=".7"/>
+      <stop offset="1" stop-color="#ffcb6b" stop-opacity=".9"/>
+    </linearGradient>
+    <linearGradient id="si-trail-2" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0" stop-color="#3ee6ff" stop-opacity=".1"/>
+      <stop offset=".5" stop-color="#63eaff" stop-opacity=".7"/>
+      <stop offset="1" stop-color="#ffcb6b" stop-opacity=".9"/>
+    </linearGradient>
+    <filter id="si-blur" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="14"/>
+    </filter>
+    <filter id="si-blur-s" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="5"/>
+    </filter>
+    <filter id="si-glow-gold" x="-80%" y="-80%" width="260%" height="260%">
+      <feGaussianBlur stdDeviation="7" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="si-glow-soft" x="-80%" y="-80%" width="260%" height="260%">
+      <feGaussianBlur stdDeviation="3" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <g id="si-star4">
+      <path d="M0-16 L3.6-3.6 L16 0 L3.6 3.6 L0 16 L-3.6 3.6 L-16 0 L-3.6-3.6Z"/>
+    </g>
+    <g id="si-islet">
+      <ellipse cx="0" cy="16" rx="78" ry="18" fill="#050414" opacity=".6"/>
+      <path d="M-74 8 C-64-16 -38-30 -8-30 C26-34 58-18 72 6 C40 22 -38 24 -74 8 Z" fill="url(#si-isle-2)"/>
+      <path d="M-62 4 C-46-16 -22-25 0-25 C28-27 50-16 62 2" fill="none" stroke="#7ef9ff" stroke-width="2.2" opacity=".55" stroke-linecap="round"/>
+      <path d="M-38 15 C-10 20 24 18 48 12" fill="none" stroke="#ffcb6b" stroke-width="1.6" opacity=".35"/>
+      <path d="M-28 8 C-30-12 -33-22 -38-34" fill="none" stroke="#120d36" stroke-width="4" stroke-linecap="round"/>
+      <path d="M-38-34 C-48-40 -58-36 -60-26 C-50-28 -42-26 -38-20 C-34-30 -26-38 -16-38 C-24-28 -24-18 -22-10" fill="#2a9aa8" opacity=".85"/>
+      <path d="M-38-34 C-42-46 -34-56 -24-58 C-34-48 -32-38 -34-28 Z" fill="#3fd6e6" opacity=".9"/>
+    </g>
+  </defs>
+
+  <!-- 夜空 -->
+  <rect width="1280" height="800" fill="url(#si-sky)"/>
+  <ellipse cx="980" cy="130" rx="440" ry="250" fill="url(#si-neb-violet)"/>
+  <ellipse cx="230" cy="420" rx="380" ry="230" fill="url(#si-neb-teal)"/>
+  <ellipse cx="650" cy="530" rx="470" ry="270" fill="url(#si-neb-gold)"/>
+  <ellipse cx="140" cy="180" rx="280" ry="180" fill="url(#si-neb-pink)"/>
+  <ellipse cx="1180" cy="420" rx="260" ry="170" fill="url(#si-neb-teal)"/>
+
+  <!-- 极光 -->
+  <g filter="url(#si-blur)" opacity=".8">
+    <path d="M-60 150 C 180 40 380 210 620 130 S 1020 20 1340 150 L1340 250 C 1040 160 840 260 620 240 S 200 190 -60 290 Z" fill="url(#si-aurora)" opacity=".5"/>
+    <path d="M-40 260 C 220 200 420 300 660 230 S 1060 170 1320 260 L1320 320 C 1040 260 840 350 640 320 S 220 300 -40 360 Z" fill="url(#si-aurora-2)" opacity=".36"/>
+  </g>
+
+  <!-- 星星 -->
+  <g fill="#fff4e6">
+    <circle cx="88" cy="38" r="1.6" opacity=".8"/><circle cx="142" cy="118" r="1.2" opacity=".6"/><circle cx="210" cy="52" r="2" opacity=".9"/>
+    <circle cx="286" cy="88" r="1.3" opacity=".55"/><circle cx="338" cy="36" r="1.8" opacity=".85"/><circle cx="396" cy="126" r="1.1" opacity=".5"/>
+    <circle cx="468" cy="66" r="1.5" opacity=".7"/><circle cx="522" cy="140" r="1" opacity=".5"/><circle cx="590" cy="42" r="2.1" opacity=".9"/>
+    <circle cx="648" cy="104" r="1.2" opacity=".55"/><circle cx="712" cy="58" r="1.6" opacity=".8"/><circle cx="770" cy="132" r="1.3" opacity=".6"/>
+    <circle cx="836" cy="44" r="1.9" opacity=".85"/><circle cx="894" cy="110" r="1.2" opacity=".55"/><circle cx="952" cy="36" r="1.5" opacity=".75"/>
+    <circle cx="1012" cy="308" r="1.4" opacity=".7"/><circle cx="1086" cy="332" r="1.9" opacity=".8"/><circle cx="1156" cy="278" r="1.2" opacity=".6"/>
+    <circle cx="1218" cy="344" r="1.6" opacity=".75"/><circle cx="1244" cy="70" r="1.8" opacity=".8"/><circle cx="1180" cy="192" r="1.2" opacity=".55"/>
+    <circle cx="60" cy="210" r="1.3" opacity=".6"/><circle cx="606" cy="398" r="1.7" opacity=".7"/><circle cx="746" cy="372" r="1.2" opacity=".55"/>
+    <circle cx="992" cy="430" r="1.4" opacity=".6"/><circle cx="306" cy="352" r="1.2" opacity=".5"/><circle cx="430" cy="300" r="1.6" opacity=".65"/>
+    <circle cx="560" cy="260" r="1.1" opacity=".45"/><circle cx="850" cy="250" r="1.3" opacity=".55"/><circle cx="1178" cy="404" r="1.5" opacity=".6"/>
+  </g>
+  <g fill="#ffd27a" filter="url(#si-glow-soft)">
+    <use href="#si-star4" transform="translate(196 176) scale(.62)" opacity=".9"/>
+    <use href="#si-star4" transform="translate(540 92) scale(.8)" opacity=".85"/>
+    <use href="#si-star4" transform="translate(770 186) scale(.5)" opacity=".75"/>
+    <use href="#si-star4" transform="translate(898 70) scale(.6)" opacity=".85"/>
+    <use href="#si-star4" transform="translate(1238 158) scale(.7)" opacity=".8"/>
+    <use href="#si-star4" transform="translate(486 214) scale(.42)" opacity=".7"/>
+    <use href="#si-star4" transform="translate(1146 360) scale(.5)" opacity=".7"/>
+    <use href="#si-star4" transform="translate(60 330) scale(.48)" opacity=".65"/>
+  </g>
+  <g fill="#9ef7ff">
+    <use href="#si-star4" transform="translate(310 144) scale(.44)" opacity=".85"/>
+    <use href="#si-star4" transform="translate(678 300) scale(.4)" opacity=".7"/>
+    <use href="#si-star4" transform="translate(984 250) scale(.5)" opacity=".8"/>
+  </g>
+
+  <!-- 星座连线 -->
+  <g fill="none" stroke="#fff4e6" stroke-width="1" opacity=".22">
+    <path d="M196 176 L310 144 L396 126 L540 92"/>
+    <path d="M770 186 L898 70 L952 36"/>
+    <path d="M1086 332 L1146 360 L1218 344"/>
+  </g>
+
+  <!-- 行星 -->
+  <g transform="translate(1056 178)">
+    <circle r="190" fill="url(#si-planet-glow)"/>
+    <circle r="82" fill="url(#si-planet)"/>
+    <path d="M-62-30 C-40-56 -8-66 26-58" fill="none" stroke="#fff9ea" stroke-width="7" opacity=".4" stroke-linecap="round"/>
+    <ellipse cx="-24" cy="6" rx="20" ry="12" fill="#c2755f" opacity=".32"/>
+    <ellipse cx="30" cy="-22" rx="12" ry="8" fill="#b96a67" opacity=".3"/>
+    <ellipse cx="14" cy="34" rx="26" ry="9" fill="#b96a67" opacity=".26"/>
+    <g transform="rotate(-18)">
+      <ellipse rx="126" ry="24" fill="none" stroke="#ffd27a" stroke-width="4" opacity=".8"/>
+      <ellipse rx="144" ry="31" fill="none" stroke="#ff9a5c" stroke-width="2" opacity=".45"/>
+      <ellipse rx="110" ry="19" fill="none" stroke="#fff4e6" stroke-width="1.5" opacity=".4"/>
+      <circle cx="118" cy="-4" r="5" fill="#fff4e6"/>
+      <circle cx="-102" cy="6" r="3.4" fill="#ffd27a"/>
+    </g>
+    <circle cx="46" cy="-56" r="5" fill="#fff4e6" opacity=".9"/>
+  </g>
+
+  <!-- 海平线与海面 -->
+  <ellipse cx="660" cy="492" rx="520" ry="120" fill="url(#si-horizon)"/>
+  <rect x="0" y="470" width="1280" height="330" fill="url(#si-sea)"/>
+  <path d="M0 470 H1280" stroke="#ffd27a" stroke-width="2" opacity=".38"/>
+  <path d="M0 474 H1280" stroke="#7ef9ff" stroke-width="1" opacity=".25"/>
+  <!-- 海面波纹 -->
+  <g fill="none" stroke-linecap="round">
+    <path d="M40 520 C 120 512 200 512 286 520" stroke="#8b7bff" stroke-width="2" opacity=".28"/>
+    <path d="M360 506 C 450 498 540 500 620 508" stroke="#7ef9ff" stroke-width="1.8" opacity=".22"/>
+    <path d="M720 512 C 820 502 900 504 982 514" stroke="#ffd27a" stroke-width="2" opacity=".26"/>
+    <path d="M1030 532 C 1110 524 1180 524 1260 534" stroke="#8b7bff" stroke-width="2" opacity=".24"/>
+    <path d="M80 570 C 180 560 280 562 372 572" stroke="#7ef9ff" stroke-width="1.6" opacity=".2"/>
+    <path d="M900 566 C 990 556 1080 558 1170 568" stroke="#ffd27a" stroke-width="1.6" opacity=".2"/>
+    <path d="M150 620 C 240 612 330 612 420 620" stroke="#8b7bff" stroke-width="1.6" opacity=".18"/>
+    <path d="M860 616 C 960 608 1050 608 1140 618" stroke="#8b7bff" stroke-width="1.6" opacity=".18"/>
+    <path d="M20 660 C 100 652 190 652 270 660" stroke="#7ef9ff" stroke-width="1.4" opacity=".14"/>
+    <path d="M1020 656 C 1100 648 1180 650 1260 658" stroke="#7ef9ff" stroke-width="1.4" opacity=".14"/>
+  </g>
+  <!-- 信标倒影 -->
+  <g opacity=".85">
+    <ellipse cx="660" cy="560" rx="30" ry="86" fill="#ffcb6b" opacity=".2" filter="url(#si-blur)"/>
+    <g fill="none" stroke="#ffd98f" stroke-linecap="round">
+      <path d="M636 540 H684" stroke-width="4" opacity=".55"/>
+      <path d="M626 556 H694" stroke-width="3.4" opacity=".45"/>
+      <path d="M642 572 H678" stroke-width="3" opacity=".48"/>
+      <path d="M630 588 H690" stroke-width="2.6" opacity=".36"/>
+      <path d="M644 604 H676" stroke-width="2.4" opacity=".4"/>
+      <path d="M634 620 H686" stroke-width="2" opacity=".28"/>
+      <path d="M650 636 H670" stroke-width="2" opacity=".3"/>
+    </g>
+  </g>
+
+  <!-- 远处的小星屿与星桥 -->
+  <g>
+    <path d="M118 548 C 176 508 236 500 318 516" fill="none" stroke="#ffcb6b" stroke-width="2.4" stroke-dasharray="1 11" stroke-linecap="round" opacity=".6"/>
+    <path d="M318 516 C 370 520 410 534 452 552" fill="none" stroke="#7ef9ff" stroke-width="2.2" stroke-dasharray="1 10" stroke-linecap="round" opacity=".5"/>
+    <path d="M452 552 C 500 548 540 550 590 556" fill="none" stroke="#ffcb6b" stroke-width="2.2" stroke-dasharray="1 10" stroke-linecap="round" opacity=".5"/>
+    <path d="M730 556 C 780 546 820 540 856 540" fill="none" stroke="#ffcb6b" stroke-width="2.2" stroke-dasharray="1 10" stroke-linecap="round" opacity=".5"/>
+    <path d="M856 540 C 900 522 950 516 1010 520" fill="none" stroke="#7ef9ff" stroke-width="2.2" stroke-dasharray="1 10" stroke-linecap="round" opacity=".5"/>
+    <path d="M1010 520 C 1060 528 1100 540 1150 556" fill="none" stroke="#ffcb6b" stroke-width="2.4" stroke-dasharray="1 11" stroke-linecap="round" opacity=".6"/>
+    <use href="#si-islet" transform="translate(150 552) scale(.92)"/>
+    <use href="#si-islet" transform="translate(318 514) scale(.62)"/>
+    <use href="#si-islet" transform="translate(452 552) scale(.5)"/>
+    <use href="#si-islet" transform="translate(856 540) scale(.58)"/>
+    <use href="#si-islet" transform="translate(1010 520) scale(.76)"/>
+    <use href="#si-islet" transform="translate(1150 556) scale(.98)"/>
+  </g>
+  <g fill="#ffe6a8" filter="url(#si-glow-gold)">
+    <use href="#si-star4" transform="translate(150 498) scale(.62)"/>
+    <use href="#si-star4" transform="translate(310 482) scale(.42)"/>
+    <use href="#si-star4" transform="translate(446 524) scale(.34)"/>
+    <use href="#si-star4" transform="translate(862 506) scale(.4)"/>
+    <use href="#si-star4" transform="translate(1004 474) scale(.52)"/>
+    <use href="#si-star4" transform="translate(1146 496) scale(.66)"/>
+  </g>
+
+  <!-- 中央主岛 -->
+  <g>
+    <ellipse cx="660" cy="586" rx="270" ry="70" fill="#050414" opacity=".55"/>
+    <!-- 后层岛体 -->
+    <path d="M470 580 C 492 524 524 496 566 492 C 588 462 626 442 664 448 C 704 428 752 446 776 478 C 812 478 846 502 862 544 C 886 554 898 570 902 590 C 824 620 548 624 470 594 Z" fill="url(#si-isle)"/>
+    <path d="M496 566 C 512 520 544 502 574 498 C 600 466 636 454 664 460 C 700 442 738 456 760 486 C 792 486 820 506 838 540" fill="none" stroke="#7ef9ff" stroke-width="3" opacity=".55" stroke-linecap="round"/>
+    <path d="M560 560 C 606 536 720 532 792 552 C 750 580 620 584 560 560 Z" fill="#3a2c92" opacity=".55"/>
+    <!-- 前层崖 -->
+    <path d="M480 588 C 518 560 566 556 610 566 C 650 548 712 548 754 564 C 800 556 852 566 890 594 C 850 622 760 632 660 632 C 580 632 516 616 480 588 Z" fill="#1a1350"/>
+    <path d="M490 588 C 528 564 572 560 612 570 C 652 552 712 552 752 568 C 798 560 846 570 880 594" fill="none" stroke="#ffcb6b" stroke-width="2.4" opacity=".58" stroke-linecap="round"/>
+    <!-- 岛上的树 -->
+    <g>
+      <path d="M552 560 C 548 540 546 530 540 518" fill="none" stroke="#0e0a2e" stroke-width="6" stroke-linecap="round"/>
+      <circle cx="532" cy="504" r="24" fill="#2a9aa8"/><circle cx="554" cy="512" r="18" fill="#3fd6e6" opacity=".8"/><circle cx="528" cy="490" r="14" fill="#7ef9ff" opacity=".55"/>
+      <path d="M588 566 C 584 548 582 538 578 528" fill="none" stroke="#0e0a2e" stroke-width="5" stroke-linecap="round"/>
+      <circle cx="570" cy="514" r="19" fill="#ff7ad9" opacity=".8"/><circle cx="588" cy="524" r="13" fill="#ffb3e9" opacity=".65"/>
+      <path d="M780 560 C 784 542 786 530 792 518" fill="none" stroke="#0e0a2e" stroke-width="6" stroke-linecap="round"/>
+      <circle cx="792" cy="504" r="23" fill="#3a6fd8"/><circle cx="774" cy="516" r="15" fill="#7ef9ff" opacity=".7"/><circle cx="800" cy="488" r="12" fill="#e6d9ff" opacity=".6"/>
+      <path d="M744 566 C 748 552 750 542 752 534" fill="none" stroke="#0e0a2e" stroke-width="5" stroke-linecap="round"/>
+      <circle cx="756" cy="520" r="16" fill="#ff5c8a" opacity=".72"/><circle cx="748" cy="530" r="11" fill="#ffb3c9" opacity=".6"/>
+    </g>
+
+    <!-- 星纹阵 -->
+    <g transform="translate(660 604)" fill="none" stroke="#ffd27a">
+      <ellipse rx="104" ry="28" stroke-width="2" opacity=".5"/>
+      <ellipse rx="76" ry="20" stroke-width="1.6" stroke-dasharray="4 9" opacity=".65"/>
+      <ellipse rx="46" ry="12" stroke-width="1.6" opacity=".5"/>
+      <g fill="#ffd98f" stroke="none" opacity=".9">
+        <use href="#si-star4" transform="translate(-110 0) scale(.34)"/>
+        <use href="#si-star4" transform="translate(110 0) scale(.34)"/>
+        <use href="#si-star4" transform="translate(-72 -15) scale(.24)"/>
+        <use href="#si-star4" transform="translate(72 -15) scale(.24)"/>
+      </g>
+    </g>
+
+    <!-- 信标塔 -->
+    <g>
+      <!-- 塔基 -->
+      <ellipse cx="660" cy="574" rx="64" ry="18" fill="#0c0926"/>
+      <ellipse cx="660" cy="568" rx="56" ry="15" fill="#2b2170"/>
+      <ellipse cx="660" cy="564" rx="46" ry="12" fill="#3f2f9e"/>
+      <path d="M624 568 C 628 520 640 486 647 452 L 673 452 C 680 486 692 520 696 568 C 678 576 642 576 624 568 Z" fill="url(#si-tower)"/>
+      <path d="M630 542 C 648 548 672 548 690 542" fill="none" stroke="#ffcb6b" stroke-width="3" opacity=".7"/>
+      <path d="M635 508 C 650 513 670 513 685 508" fill="none" stroke="#ffcb6b" stroke-width="2.6" opacity=".6"/>
+      <path d="M641 478 C 652 482 668 482 679 478" fill="none" stroke="#ffcb6b" stroke-width="2.4" opacity=".55"/>
+      <path d="M640 520 C 644 500 648 482 650 466" fill="none" stroke="#9ef7ff" stroke-width="2" opacity=".5"/>
+      <!-- 窗灯 -->
+      <g fill="#ffe6a8">
+        <rect x="656" y="490" width="8" height="14" rx="4"/>
+        <rect x="656" y="526" width="8" height="12" rx="4"/>
+        <circle cx="660" cy="554" r="5"/>
+      </g>
+      <!-- 观景灯室 -->
+      <path d="M641 452 C 640 430 648 416 660 410 C 672 416 680 430 679 452 Z" fill="#ffd27a" opacity=".92"/>
+      <path d="M641 452 C 640 430 648 416 660 410 C 672 416 680 430 679 452 Z" fill="none" stroke="#fff9ea" stroke-width="2.4"/>
+      <path d="M649 452 C 648 436 652 424 660 418 C 668 424 672 436 671 452 Z" fill="#fffbe9"/>
+      <rect x="636" y="450" width="48" height="7" rx="3.5" fill="#4a38b8" stroke="#ffcb6b" stroke-width="2"/>
+      <!-- 光晕与光柱 -->
+      <circle cx="660" cy="416" r="150" fill="url(#si-beacon-glow)" opacity=".9"/>
+      <path d="M648 416 L 574 20 L 746 20 L 672 416 Z" fill="url(#si-beam)" opacity=".62"/>
+      <path d="M654 416 L 624 20 L 696 20 L 666 416 Z" fill="url(#si-beam)" opacity=".55"/>
+      <g stroke="#ffe6a8" stroke-linecap="round" opacity=".5">
+        <path d="M660 410 L 660 300" stroke-width="3"/>
+        <path d="M660 410 L 600 300" stroke-width="2.4"/>
+        <path d="M660 410 L 720 300" stroke-width="2.4"/>
+        <path d="M660 410 L 560 356" stroke-width="2"/>
+        <path d="M660 410 L 760 356" stroke-width="2"/>
+      </g>
+      <!-- 塔顶星核 -->
+      <g filter="url(#si-glow-gold)">
+        <use href="#si-star4" transform="translate(660 398) scale(2.1)" fill="#fffbe9"/>
+        <use href="#si-star4" transform="translate(660 398) scale(3.2)" fill="#ffd27a" opacity=".38"/>
+      </g>
+      <ellipse cx="660" cy="404" rx="88" ry="18" fill="none" stroke="#ffe6a8" stroke-width="2.2" stroke-dasharray="5 8" opacity=".75" transform="rotate(-12 660 404)"/>
+      <ellipse cx="660" cy="398" rx="118" ry="24" fill="none" stroke="#ffe6a8" stroke-width="1.4" opacity=".35" transform="rotate(8 660 398)"/>
+      <circle cx="576" cy="388" r="4.5" fill="#fff4e6"/>
+      <circle cx="748" cy="402" r="3.8" fill="#ffd27a"/>
+      <circle cx="690" cy="360" r="3" fill="#9ef7ff"/>
+    </g>
+
+    <!-- 岛上的光点 -->
+    <g fill="#ffd98f" filter="url(#si-glow-soft)">
+      <circle cx="512" cy="572" r="3.4"/><circle cx="598" cy="586" r="2.8"/><circle cx="806" cy="580" r="3.2"/>
+      <circle cx="858" cy="576" r="2.6"/><circle cx="690" cy="592" r="2.6"/>
+    </g>
+    <g fill="#9ef7ff" filter="url(#si-glow-soft)">
+      <circle cx="540" cy="592" r="2.4"/><circle cx="834" cy="594" r="2.4"/><circle cx="770" cy="592" r="2"/>
+    </g>
+  </g>
+
+  <!-- 通向信标的星屑轨迹 -->
+  <g fill="none" stroke-linecap="round">
+    <path d="M386 620 C 400 520 500 430 612 404" stroke="url(#si-trail-1)" stroke-width="3" stroke-dasharray="1 13" opacity=".9"/>
+    <path d="M884 620 C 866 520 780 430 708 404" stroke="url(#si-trail-2)" stroke-width="3" stroke-dasharray="1 13" opacity=".9"/>
+  </g>
+  <g filter="url(#si-glow-gold)">
+    <use href="#si-star4" transform="translate(438 546) scale(.34)" fill="#ffd27a"/>
+    <use href="#si-star4" transform="translate(522 468) scale(.42)" fill="#ffe6a8"/>
+    <use href="#si-star4" transform="translate(850 536) scale(.34)" fill="#9ef7ff"/>
+    <use href="#si-star4" transform="translate(770 470) scale(.42)" fill="#ffe6a8"/>
+  </g>
+
+  <!-- 前景悬崖 -->
+  <path d="M-20 724 C 110 672 250 674 372 698 C 444 676 520 680 600 704 C 672 682 760 680 842 702 C 930 680 1040 678 1140 700 C 1210 686 1260 696 1300 718 L 1300 800 L -20 800 Z" fill="url(#si-cliff)"/>
+  <path d="M-20 724 C 110 672 250 674 372 698 C 444 676 520 680 600 704 C 672 682 760 680 842 702 C 930 680 1040 678 1140 700 C 1210 686 1260 696 1300 718" fill="none" stroke="url(#si-cliff-rim)" stroke-width="3.4" stroke-linecap="round"/>
+  <path d="M-10 742 C 120 700 250 700 360 720 C 452 702 530 706 610 726 C 690 708 780 706 860 724 C 960 704 1060 702 1150 722 C 1210 712 1260 720 1290 736" fill="none" stroke="#7ef9ff" stroke-width="1.6" opacity=".22"/>
+
+  <!-- 悬崖上的草与星光 -->
+  <g fill="none" stroke="#5fd6e8" stroke-width="2.2" stroke-linecap="round" opacity=".55">
+    <path d="M70 694 C 74 682 80 676 88 672"/><path d="M76 696 C 82 686 90 680 98 678"/>
+    <path d="M232 686 C 236 676 242 670 250 668"/><path d="M240 688 C 246 680 252 676 260 674"/>
+    <path d="M548 696 C 552 686 558 680 566 678"/><path d="M556 698 C 562 690 568 686 576 684"/>
+    <path d="M1020 690 C 1024 680 1030 674 1038 672"/><path d="M1028 692 C 1034 684 1040 680 1048 678"/>
+  </g>
+  <g fill="#ff9ec0" opacity=".8">
+    <circle cx="190" cy="690" r="3"/><circle cx="206" cy="684" r="2"/><circle cx="1000" cy="696" r="3"/><circle cx="1094" cy="690" r="2.2"/>
+  </g>
+
+  <!-- 旅人 P1（珊瑚粉，提星灯） -->
+  <g transform="translate(384 704)">
+    <ellipse cx="0" cy="4" rx="52" ry="11" fill="#050414" opacity=".7"/>
+    <ellipse cx="0" cy="4" rx="58" ry="12" fill="#ff5c8a" opacity=".2" filter="url(#si-blur-s)"/>
+    <!-- 星灯 -->
+    <g>
+      <circle cx="74" cy="-118" r="46" fill="#ffcb6b" opacity=".2" filter="url(#si-blur-s)"/>
+      <path d="M58 2 C 62 -40 68 -84 72 -100" fill="none" stroke="#0e0a2c" stroke-width="6" stroke-linecap="round"/>
+      <path d="M72 -100 C 72 -110 72 -116 74 -124" fill="none" stroke="#0e0a2c" stroke-width="4" stroke-linecap="round"/>
+      <path d="M74 -124 C 66 -124 62 -134 66 -142 C 68 -146 72 -150 74 -154 C 76 -150 80 -146 82 -142 C 86 -134 82 -124 74 -124 Z" fill="#ffe6a8" stroke="#fffbe9" stroke-width="2"/>
+      <circle cx="74" cy="-138" r="30" fill="#ffcb6b" opacity=".2"/>
+      <use href="#si-star4" transform="translate(74 -138) scale(.62)" fill="#fffbe9" filter="url(#si-glow-gold)"/>
+      <path d="M74 -154 L 74 -168" stroke="#ffe6a8" stroke-width="3" stroke-linecap="round"/>
+    </g>
+    <!-- 腿与靴子 -->
+    <path d="M-30 0 C -32 -18 -28 -28 -18 -30 L -2 -30 C 2 -18 0 0 -4 4 Z" fill="#1a1040"/>
+    <path d="M10 -30 C 22 -30 28 -20 26 2 C 16 6 6 4 4 0 Z" fill="#20144e"/>
+    <!-- 斗篷 -->
+    <path d="M-50 -12 C -58 -54 -48 -96 -18 -112 C 4 -122 34 -116 46 -88 C 56 -62 56 -30 50 -10 C 30 4 -28 4 -50 -12 Z" fill="url(#si-p1-cloak)"/>
+    <path d="M-50 -12 C -58 -54 -48 -96 -18 -112" fill="none" stroke="#ffd0dd" stroke-width="4" stroke-linecap="round" opacity=".85"/>
+    <path d="M-40 -26 C -22 -18 -6 -14 14 -14" fill="none" stroke="#ffd0dd" stroke-width="2.4" opacity=".55"/>
+    <!-- 围巾 -->
+    <path d="M-34 -98 C -62 -104 -86 -94 -108 -78 C -90 -80 -74 -76 -60 -66 C -74 -62 -90 -52 -100 -38 C -74 -46 -50 -54 -30 -74 Z" fill="url(#si-scarf-p1)" opacity=".95"/>
+    <!-- 兜帽 -->
+    <path d="M-36 -104 C -42 -140 -20 -164 10 -164 C 40 -164 58 -140 54 -108 C 52 -90 38 -78 16 -76 C -8 -74 -30 -84 -36 -104 Z" fill="#ff6f96"/>
+    <path d="M-36 -104 C -42 -140 -20 -164 10 -164 C 40 -164 58 -140 54 -108" fill="none" stroke="#ffe0e8" stroke-width="4" stroke-linecap="round" opacity=".9"/>
+    <path d="M8 -166 C 12 -176 22 -180 30 -176 C 26 -172 22 -166 22 -160 Z" fill="#ff9bb6"/>
+    <!-- 侧脸 -->
+    <ellipse cx="30" cy="-112" rx="22" ry="24" fill="#fff1de"/>
+    <path d="M44 -132 C 52 -124 54 -112 50 -100" fill="none" stroke="#ff6f96" stroke-width="7" stroke-linecap="round"/>
+    <circle cx="38" cy="-114" r="3.4" fill="#2a1a2e"/><circle cx="39" cy="-115.2" r="1.1" fill="#ffffff"/>
+    <ellipse cx="42" cy="-102" rx="5" ry="2.6" fill="#ff9bb6" opacity=".8"/>
+    <!-- 手臂与握灯 -->
+    <path d="M34 -70 C 48 -68 58 -60 66 -48" fill="none" stroke="#ff6f96" stroke-width="18" stroke-linecap="round"/>
+    <path d="M34 -70 C 48 -68 58 -60 66 -48" fill="none" stroke="#ffd0dd" stroke-width="4" stroke-linecap="round" opacity=".55"/>
+    <circle cx="66" cy="-46" r="9" fill="#fff1de"/>
+    <!-- 星饰 -->
+    <use href="#si-star4" transform="translate(-54 -160) scale(.72)" fill="#ffe6a8" filter="url(#si-glow-gold)"/>
+  </g>
+
+  <!-- 旅人 P2（电青，捧着星图） -->
+  <g transform="translate(892 704)">
+    <ellipse cx="0" cy="4" rx="52" ry="11" fill="#050414" opacity=".7"/>
+    <ellipse cx="0" cy="4" rx="58" ry="12" fill="#3ee6ff" opacity=".2" filter="url(#si-blur-s)"/>
+    <!-- 腿与靴子 -->
+    <path d="M-26 0 C -28 -18 -22 -28 -10 -30 L 8 -30 C 10 -18 4 2 0 4 Z" fill="#0e1a44"/>
+    <path d="M14 -30 C 26 -30 32 -18 28 4 C 18 6 8 4 6 0 Z" fill="#122252"/>
+    <!-- 斗篷 -->
+    <path d="M-50 -10 C -58 -56 -44 -96 -10 -112 C 16 -122 44 -112 52 -84 C 60 -58 58 -28 50 -8 C 26 6 -28 4 -50 -10 Z" fill="url(#si-p2-cloak)"/>
+    <path d="M-50 -10 C -58 -56 -44 -96 -10 -112" fill="none" stroke="#e0fdff" stroke-width="4" stroke-linecap="round" opacity=".85"/>
+    <path d="M-42 -24 C -22 -16 -2 -12 20 -12" fill="none" stroke="#e0fdff" stroke-width="2.4" opacity=".5"/>
+    <!-- 围巾（向右飘） -->
+    <path d="M36 -100 C 64 -108 92 -98 114 -80 C 94 -84 78 -78 64 -68 C 80 -62 96 -50 106 -36 C 80 -46 54 -56 32 -76 Z" fill="url(#si-scarf-p2)" opacity=".95"/>
+    <!-- 兜帽 -->
+    <path d="M36 -104 C 42 -142 18 -166 -12 -166 C -42 -166 -60 -142 -56 -108 C -54 -90 -40 -78 -18 -76 C 8 -74 30 -84 36 -104 Z" fill="#3ad9f2"/>
+    <path d="M36 -104 C 42 -142 18 -166 -12 -166 C -42 -166 -60 -142 -56 -108" fill="none" stroke="#e0fdff" stroke-width="4" stroke-linecap="round" opacity=".9"/>
+    <path d="M-10 -168 C -14 -178 -24 -182 -32 -178 C -28 -174 -24 -168 -24 -162 Z" fill="#8ff3ff"/>
+    <!-- 侧脸 -->
+    <ellipse cx="-32" cy="-112" rx="22" ry="24" fill="#fff1de"/>
+    <path d="M-46 -132 C -54 -124 -56 -112 -52 -100" fill="none" stroke="#3ad9f2" stroke-width="7" stroke-linecap="round"/>
+    <circle cx="-40" cy="-114" r="3.4" fill="#2a1a2e"/><circle cx="-41" cy="-115.2" r="1.1" fill="#ffffff"/>
+    <ellipse cx="-44" cy="-102" rx="5" ry="2.6" fill="#ff9bb6" opacity=".7"/>
+    <!-- 双手捧着的星图卷轴 -->
+    <g transform="translate(-66 -56) rotate(-16)">
+      <rect x="-30" y="-20" width="60" height="38" rx="7" fill="#ffe6a8" stroke="#0e0a2c" stroke-width="4"/>
+      <path d="M-20 -8 C -10 -18 0 -4 8 -12 C 14 -18 20 -14 24 -8" fill="none" stroke="#7c5cff" stroke-width="2.6" stroke-linecap="round"/>
+      <use href="#si-star4" transform="translate(12 -8) scale(.34)" fill="#ff7ad9"/>
+      <use href="#si-star4" transform="translate(-8 8) scale(.24)" fill="#ff7ad9"/>
+      <circle cx="14" cy="-2" r="3" fill="#7c5cff"/>
+    </g>
+    <circle cx="-48" cy="-62" r="9" fill="#fff1de"/>
+    <!-- 星饰 -->
+    <use href="#si-star4" transform="translate(58 -158) scale(.72)" fill="#ffe6a8" filter="url(#si-glow-gold)"/>
+  </g>
+
+  <!-- 几颗飘浮的星屑 -->
+  <g fill="#ffe6a8" filter="url(#si-glow-soft)">
+    <use href="#si-star4" transform="translate(300 640) scale(.4)"/>
+    <use href="#si-star4" transform="translate(560 654) scale(.34)"/>
+    <use href="#si-star4" transform="translate(720 630) scale(.3)"/>
+    <use href="#si-star4" transform="translate(990 646) scale(.4)"/>
+    <use href="#si-star4" transform="translate(1086 610) scale(.28)"/>
+    <use href="#si-star4" transform="translate(196 628) scale(.3)"/>
+  </g>
+
+  <!-- 封面标识与贴纸 -->
+  <!-- 左上角厂牌 -->
+  <g transform="translate(64 58)">
+    <rect x="0" y="0" width="252" height="34" rx="17" fill="#0b0824" stroke="#ffcb6b" stroke-width="1.6" opacity=".95"/>
+    <circle cx="20" cy="17" r="4.5" fill="#ffcb6b"/>
+    <text x="34" y="23" font-family="Bahnschrift, 'Arial Narrow', sans-serif" font-weight="800" font-size="15" letter-spacing="3" fill="#ffcb6b">DUO ARCADE · 05</text>
+  </g>
+  <!-- 标题 -->
+  <g>
+    <text x="67" y="200" font-family="'Microsoft YaHei UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', sans-serif" font-weight="900" font-size="112" letter-spacing="4" fill="#ff5c8a" opacity=".55">星屿奇旅</text>
+    <text x="60" y="192" font-family="'Microsoft YaHei UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', sans-serif" font-weight="900" font-size="112" letter-spacing="4" fill="url(#si-title-gold)" stroke="#0b0824" stroke-width="12" paint-order="stroke" stroke-linejoin="round">星屿奇旅</text>
+    <text x="66" y="244" font-family="Bahnschrift, 'Arial Narrow', 'Arial Black', sans-serif" font-weight="900" font-size="34" letter-spacing="13" fill="#ffcb6b" stroke="#0b0824" stroke-width="5" paint-order="stroke">STAR ISLES</text>
+    <use href="#si-star4" transform="translate(520 112) scale(1.05)" fill="#ffe6a8" filter="url(#si-glow-gold)"/>
+    <use href="#si-star4" transform="translate(566 168) scale(.5)" fill="#7ef9ff"/>
+    <path d="M64 260 C 150 254 236 254 322 260" fill="none" stroke="#ffcb6b" stroke-width="3" stroke-linecap="round" opacity=".75"/>
+    <circle cx="336" cy="260" r="5" fill="#ff5c8a"/>
+  </g>
+  <!-- 标语贴纸 -->
+  <g transform="translate(64 284) rotate(-2)">
+    <rect x="0" y="0" width="454" height="40" rx="12" fill="#0b0824" stroke="#7c5cff" stroke-width="2.4"/>
+    <path d="M16 20 L20 12 L24 20 L32 20 L26 25 L28 33 L20 28 L12 33 L14 25 L8 20 Z" fill="#ffcb6b" transform="translate(6 -2) scale(.8)"/>
+    <text x="46" y="27" font-family="'Microsoft YaHei UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" font-weight="700" font-size="17" letter-spacing="2" fill="#fff4e6">把今晚，走成一张会发光的航海图。</text>
+  </g>
+
+  <!-- 右上角贴纸 -->
+  <g transform="translate(860 72) rotate(-4)">
+    <rect x="0" y="0" width="226" height="36" rx="9" fill="#ffcb6b" stroke="#0b0824" stroke-width="4"/>
+    <text x="113" y="24" text-anchor="middle" font-family="'Microsoft YaHei UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" font-weight="900" font-size="16" letter-spacing="2" fill="#1b0a23">6 座星屿 · 3 个存档位</text>
+  </g>
+  <g transform="translate(1178 98)">
+    <circle r="48" fill="#0b0824" stroke="#ffcb6b" stroke-width="3.4"/>
+    <circle r="39" fill="none" stroke="#ffcb6b" stroke-width="2" stroke-dasharray="3 6" opacity=".8"/>
+    <text y="6" text-anchor="middle" font-family="Bahnschrift, 'Arial Narrow', 'Arial Black', sans-serif" font-weight="900" font-size="36" fill="#fff4e6">2P</text>
+    <text y="27" text-anchor="middle" font-family="'Microsoft YaHei UI', 'Microsoft YaHei', sans-serif" font-weight="800" font-size="11" letter-spacing="2" fill="#ffcb6b">并肩出发</text>
+    <use href="#si-star4" transform="translate(40 -34) scale(.55)" fill="#ff7ad9"/>
+  </g>
+
+  <!-- 左下小贴纸 -->
+  <g transform="translate(64 654) rotate(-3)">
+    <rect x="0" y="0" width="206" height="36" rx="9" fill="#0b0824" stroke="#ffcb6b" stroke-width="2.4"/>
+    <circle cx="20" cy="18" r="4.5" fill="#8fe3b0"/>
+    <text x="34" y="24" font-family="'Microsoft YaHei UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" font-weight="800" font-size="15" letter-spacing="1.6" fill="#fff4e6">本地存档 · 自动写入</text>
+  </g>
+
+  <!-- 底部栏 -->
+  <path d="M62 754 H1218" stroke="#fff4e6" stroke-width="1.4" opacity=".45"/>
+  <text x="62" y="780" font-family="Bahnschrift, 'Arial Narrow', sans-serif" font-weight="700" font-size="16" letter-spacing="2.6" fill="#fff4e6" opacity=".9">CO-OP ODYSSEY · 6 ISLES · 3 LOCAL SAVES · ONE NIGHT SEA</text>
+  <g transform="translate(1068 760)" fill="#fff4e6" opacity=".9">
+    <rect x="0" y="0" width="4" height="20"/><rect x="7" y="0" width="2" height="20"/><rect x="12" y="0" width="5" height="20"/><rect x="20" y="0" width="2" height="20"/><rect x="25" y="0" width="3" height="20"/><rect x="31" y="0" width="6" height="20"/><rect x="40" y="0" width="2" height="20"/><rect x="45" y="0" width="4" height="20"/><rect x="52" y="0" width="2" height="20"/><rect x="57" y="0" width="5" height="20"/><rect x="65" y="0" width="2" height="20"/><rect x="70" y="0" width="3" height="20"/><rect x="76" y="0" width="6" height="20"/><rect x="85" y="0" width="2" height="20"/><rect x="90" y="0" width="4" height="20"/>
+    <text x="106" y="17" font-family="Bahnschrift, 'Arial Narrow', sans-serif" font-weight="700" font-size="18" letter-spacing="1">05 / 11</text>
+  </g>
+</svg>

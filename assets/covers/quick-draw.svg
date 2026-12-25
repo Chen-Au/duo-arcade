@@ -1,0 +1,382 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 800" width="1280" height="800" role="img" aria-labelledby="qd-title qd-desc">
+  <title id="qd-title">闪电拔枪 QUICK DRAW 机台封面</title>
+  <desc id="qd-desc">霓虹西部午夜：琥珀条纹落日悬在地平线，闪电劈开紫红色天空；两位戴宽檐帽的枪手剪影一左一右对峙，左侧镶粉光、右侧镶青光，通缉令贴在风里。</desc>
+  <defs>
+    <linearGradient id="qd-sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0c0514"/>
+      <stop offset=".26" stop-color="#280a1f"/>
+      <stop offset=".48" stop-color="#5e1529"/>
+      <stop offset=".64" stop-color="#a72a2c"/>
+      <stop offset=".72" stop-color="#f05a30"/>
+      <stop offset=".78" stop-color="#ff9a45"/>
+      <stop offset="1" stop-color="#ffb547"/>
+    </linearGradient>
+    <linearGradient id="qd-ground" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2a0c18"/>
+      <stop offset=".35" stop-color="#170812"/>
+      <stop offset="1" stop-color="#090308"/>
+    </linearGradient>
+    <radialGradient id="qd-sun" cx="50%" cy="32%" r="72%">
+      <stop offset="0" stop-color="#fff7c4"/>
+      <stop offset=".35" stop-color="#ffdd7a"/>
+      <stop offset=".68" stop-color="#ffb547"/>
+      <stop offset="1" stop-color="#ff5a3c"/>
+    </radialGradient>
+    <radialGradient id="qd-sunglow" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#ffb547" stop-opacity=".65"/>
+      <stop offset=".55" stop-color="#ff5a3c" stop-opacity=".28"/>
+      <stop offset="1" stop-color="#ff5a3c" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="qd-vig" cx="50%" cy="46%" r="72%">
+      <stop offset=".5" stop-color="#000" stop-opacity="0"/>
+      <stop offset="1" stop-color="#000" stop-opacity=".66"/>
+    </radialGradient>
+    <radialGradient id="qd-glowp" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#ff5c8a" stop-opacity=".5"/>
+      <stop offset="1" stop-color="#ff5c8a" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="qd-glowc" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#3ee6ff" stop-opacity=".5"/>
+      <stop offset="1" stop-color="#3ee6ff" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="qd-paper" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fbecc9"/>
+      <stop offset="1" stop-color="#e9cfa0"/>
+    </linearGradient>
+
+    <pattern id="qd-dots" width="15" height="15" patternUnits="userSpaceOnUse" patternTransform="rotate(20)">
+      <circle cx="3.5" cy="3.5" r="2.8" fill="#ffb547"/>
+    </pattern>
+    <pattern id="qd-dots-r" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(-18)">
+      <circle cx="3.5" cy="3.5" r="2.6" fill="#ff5a3c"/>
+    </pattern>
+    <pattern id="qd-scan" width="4" height="4" patternUnits="userSpaceOnUse">
+      <rect width="4" height="1.4" fill="#000" opacity=".5"/>
+    </pattern>
+    <pattern id="qd-wood" width="60" height="8" patternUnits="userSpaceOnUse">
+      <rect width="60" height="8" fill="#2a0c18"/>
+      <path d="M0 4 H60" stroke="#1a0710" stroke-width="2"/>
+    </pattern>
+
+    <filter id="qd-glow-a" x="-80%" y="-80%" width="260%" height="260%">
+      <feGaussianBlur stdDeviation="18" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="qd-glow-p" x="-80%" y="-80%" width="260%" height="260%">
+      <feGaussianBlur stdDeviation="14" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="qd-glow-c" x="-80%" y="-80%" width="260%" height="260%">
+      <feGaussianBlur stdDeviation="14" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="qd-bloom" x="-80%" y="-80%" width="260%" height="260%">
+      <feGaussianBlur stdDeviation="28"/>
+    </filter>
+    <filter id="qd-blur" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="8"/>
+    </filter>
+    <filter id="qd-grain" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency=".82" numOctaves="2" seed="53" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+      <feComponentTransfer><feFuncA type="linear" slope=".6"/></feComponentTransfer>
+    </filter>
+
+    <clipPath id="qd-frame"><rect width="1280" height="800"/></clipPath>
+    <clipPath id="qd-sunclip"><circle cx="640" cy="452" r="192"/></clipPath>
+    <clipPath id="qd-groundclip"><rect x="0" y="566" width="1280" height="234"/></clipPath>
+
+    <!-- 枪手剪影（面向右，脚底为原点） -->
+    <g id="qd-cowboy">
+      <!-- 双腿 -->
+      <path d="M -48 -236 C -56 -178 -66 -104 -74 -42 L -38 -42 C -30 -104 -18 -172 -6 -236 Z"/>
+      <path d="M -88 -42 L -36 -44 L -8 -42 C 8 -40 16 -28 12 -16 L 8 -6 L -86 -6 C -96 -14 -96 -32 -88 -42 Z"/>
+      <path d="M 8 -236 C 16 -178 28 -104 36 -42 L 70 -44 C 60 -104 48 -172 42 -236 Z"/>
+      <path d="M 22 -44 L 70 -46 L 104 -44 C 120 -42 128 -30 124 -18 L 120 -6 L 26 -6 C 14 -14 14 -34 22 -44 Z"/>
+      <path d="M -86 -34 l -14 9 l 16 3 z"/>
+      <!-- 长风衣后摆 -->
+      <path d="M -38 -368 C -66 -300 -90 -210 -104 -128 L -86 -120 L -78 -140 L -62 -118 L -50 -144 C -36 -200 -24 -270 -14 -340 Z"/>
+      <!-- 躯干 -->
+      <path d="M -36 -374 C 0 -382 30 -374 44 -350 C 52 -320 52 -270 46 -232 L 34 -224 L -34 -224 C -42 -262 -46 -320 -36 -374 Z"/>
+      <!-- 风衣前襟 -->
+      <path d="M 34 -372 C 58 -340 72 -282 78 -220 L 64 -206 L 54 -228 L 42 -208 L 30 -226 C 40 -270 42 -320 32 -356 Z"/>
+      <!-- 腰带与扣 -->
+      <path d="M -38 -240 H 46 V -224 H -38 Z"/>
+      <!-- 远侧手臂 -->
+      <path d="M -40 -352 C -62 -322 -74 -282 -76 -246 C -78 -228 -70 -212 -58 -204 L -48 -220 C -52 -244 -46 -278 -30 -310 Z"/>
+      <!-- 脖子与领巾 -->
+      <rect x="-13" y="-382" width="28" height="26"/>
+      <path d="M -22 -362 L 26 -366 L 38 -342 L 4 -329 L -26 -342 Z"/>
+      <!-- 头与鼻梁 -->
+      <ellipse cx="4" cy="-394" rx="26" ry="30"/>
+      <path d="M 24 -404 L 42 -390 L 26 -377 Z"/>
+      <!-- 宽檐帽 -->
+      <path d="M -96 -420 C -64 -434 -18 -438 22 -434 C 56 -432 86 -424 102 -412 C 108 -406 104 -398 94 -398 C 72 -406 34 -412 -4 -412 C -44 -410 -76 -404 -94 -398 C -104 -400 -106 -412 -96 -420 Z"/>
+      <path d="M -46 -426 C -44 -450 -36 -470 -22 -482 L -6 -476 L 8 -488 L 24 -478 C 36 -464 40 -446 42 -428 Z"/>
+      <!-- 近侧手臂、手、枪套与枪 -->
+      <path d="M 28 -360 C 54 -346 68 -318 72 -288 C 76 -262 70 -238 60 -224 L 40 -232 C 46 -254 46 -278 36 -298 C 28 -316 18 -334 8 -346 Z"/>
+      <circle cx="56" cy="-226" r="15"/>
+      <path d="M 40 -224 L 66 -218 L 80 -170 C 80 -162 74 -156 66 -156 L 50 -156 C 42 -158 36 -164 36 -172 Z"/>
+      <path d="M 54 -208 L 71 -214 L 82 -248 L 64 -254 Z"/>
+      <path d="M 76 -214 C 92 -206 96 -188 86 -176 L 74 -184 C 80 -192 78 -202 68 -206 Z"/>
+      <circle cx="50" cy="-214" r="9"/>
+    </g>
+  </defs>
+
+  <g clip-path="url(#qd-frame)">
+    <!-- ===== SKY ===== -->
+    <rect width="1280" height="800" fill="url(#qd-sky)"/>
+    <!-- stars -->
+    <g fill="#fff4e6">
+      <circle cx="90" cy="70" r="2"/><circle cx="150" cy="130" r="1.6"/><circle cx="420" cy="60" r="2.2"/><circle cx="500" cy="110" r="1.5"/>
+      <circle cx="560" cy="40" r="1.8"/><circle cx="700" cy="90" r="1.6"/><circle cx="860" cy="50" r="2"/><circle cx="930" cy="130" r="1.6"/>
+      <circle cx="1020" cy="80" r="2.2"/><circle cx="1200" cy="40" r="1.8"/><circle cx="1240" cy="150" r="1.5"/><circle cx="60" cy="180" r="1.6"/>
+      <circle cx="380" cy="150" r="1.4"/><circle cx="760" cy="160" r="1.6"/><circle cx="1090" cy="210" r="1.8"/>
+      <path d="M 180 90 l 4 11 11 4 -11 4 -4 11 -4 -11 -11 -4 11 -4 z" opacity=".8"/>
+      <path d="M 800 120 l 3 9 9 3 -9 3 -3 9 -3 -9 -9 -3 9 -3 z" opacity=".7"/>
+      <path d="M 1150 170 l 4 11 11 4 -11 4 -4 11 -4 -11 -11 -4 11 -4 z" opacity=".75"/>
+    </g>
+    <!-- halftone corners -->
+    <circle cx="40" cy="40" r="220" fill="url(#qd-dots)" opacity=".16"/>
+    <circle cx="1240" cy="360" r="200" fill="url(#qd-dots-r)" opacity=".14"/>
+
+    <!-- ===== SUN ===== -->
+    <g>
+      <circle cx="640" cy="452" r="300" fill="url(#qd-sunglow)"/>
+      <g clip-path="url(#qd-sunclip)">
+        <rect x="448" y="260" width="384" height="384" fill="url(#qd-sun)"/>
+        <rect x="448" y="490" width="384" height="20" fill="#2a0c1f"/>
+        <rect x="448" y="522" width="384" height="26" fill="#2a0c1f"/>
+        <rect x="448" y="560" width="384" height="34" fill="#2a0c1f"/>
+        <rect x="448" y="606" width="384" height="46" fill="#2a0c1f"/>
+        <circle cx="560" cy="350" r="120" fill="#fff" opacity=".16"/>
+      </g>
+      <circle cx="640" cy="452" r="192" fill="none" stroke="#fff4e6" stroke-width="3" opacity=".5" stroke-dasharray="3 16"/>
+      <circle cx="640" cy="452" r="205" fill="none" stroke="#ffb547" stroke-width="2" opacity=".35"/>
+    </g>
+
+    <!-- ===== LIGHTNING ===== -->
+    <g>
+      <g fill="none" stroke-linejoin="round" stroke-linecap="round">
+        <path d="M 276 8 L 334 104 L 298 112 L 352 192 L 316 200 L 372 280 L 334 288 L 388 372" stroke="#ff5a3c" stroke-width="26" opacity=".55" filter="url(#qd-glow-a)"/>
+        <path d="M 276 8 L 334 104 L 298 112 L 352 192 L 316 200 L 372 280 L 334 288 L 388 372" stroke="#ffb547" stroke-width="12" filter="url(#qd-glow-a)"/>
+        <path d="M 276 8 L 334 104 L 298 112 L 352 192 L 316 200 L 372 280 L 334 288 L 388 372" stroke="#fff7d6" stroke-width="5"/>
+        <path d="M 334 104 L 386 140 L 360 150 L 404 208" stroke="#ffb547" stroke-width="8" filter="url(#qd-glow-a)"/>
+        <path d="M 334 104 L 386 140 L 360 150 L 404 208" stroke="#fff7d6" stroke-width="3"/>
+        <path d="M 352 192 L 304 228 L 322 236 L 290 276" stroke="#ffb547" stroke-width="6" filter="url(#qd-glow-a)" opacity=".8"/>
+        <path d="M 1008 26 L 966 98 L 1000 106 L 958 174 L 988 182 L 944 260" stroke="#ff5a3c" stroke-width="18" opacity=".45" filter="url(#qd-glow-a)"/>
+        <path d="M 1008 26 L 966 98 L 1000 106 L 958 174 L 988 182 L 944 260" stroke="#ffb547" stroke-width="8" filter="url(#qd-glow-a)"/>
+        <path d="M 1008 26 L 966 98 L 1000 106 L 958 174 L 988 182 L 944 260" stroke="#fff7d6" stroke-width="3.5"/>
+      </g>
+      <!-- small lightning spark dots -->
+      <g fill="#fff7d6">
+        <circle cx="270" cy="30" r="3"/><circle cx="392" cy="388" r="3.5"/><circle cx="936" cy="276" r="2.6"/>
+      </g>
+    </g>
+
+    <!-- ===== BUZZARDS ===== -->
+    <g fill="none" stroke="#1a0714" stroke-width="4" stroke-linecap="round">
+      <path d="M 430 210 q 16 -14 30 0 q 14 -14 30 0"/>
+      <path d="M 500 168 q 12 -10 22 0 q 10 -10 22 0"/>
+      <path d="M 806 190 q 14 -12 26 0 q 12 -12 26 0"/>
+      <path d="M 742 232 q 10 -9 18 0 q 8 -9 18 0"/>
+      <path d="M 880 148 q 10 -9 18 0 q 8 -9 18 0"/>
+    </g>
+
+    <!-- ===== MESAS ===== -->
+    <g fill="#1e0917">
+      <path d="M -20 566 L -20 508 L 44 506 L 66 474 L 158 470 L 182 492 L 230 496 L 248 566 Z"/>
+      <path d="M 1040 566 L 1058 502 L 1120 488 L 1148 454 L 1234 448 L 1258 478 L 1300 482 L 1300 566 Z"/>
+      <path d="M 352 566 L 366 524 L 420 512 L 444 534 L 472 544 L 478 566 Z"/>
+      <path d="M 792 566 L 806 536 L 860 526 L 884 546 L 912 550 L 918 566 Z"/>
+    </g>
+    <g fill="none" stroke="#ff8a3d" stroke-width="2" opacity=".45">
+      <path d="M 44 506 L 66 474 L 158 470 L 182 492"/>
+      <path d="M 1058 502 L 1120 488 L 1148 454 L 1234 448 L 1258 478"/>
+    </g>
+
+    <!-- ===== TELEGRAPH POLES & WIRES ===== -->
+    <g stroke="#160612" fill="#160612">
+      <!-- wires behind poles -->
+      <g fill="none" stroke-linecap="round">
+        <path d="M 118 414 C 200 452 250 458 312 436" stroke-width="3" opacity=".8"/>
+        <path d="M 312 436 C 470 492 800 492 970 436" stroke-width="3.5" opacity=".75"/>
+        <path d="M 970 436 C 1040 456 1100 452 1170 416" stroke-width="3" opacity=".8"/>
+        <path d="M 118 448 C 196 480 250 486 312 470" stroke-width="2" opacity=".6"/>
+        <path d="M 312 470 C 470 524 800 524 970 470" stroke-width="2.5" opacity=".55"/>
+        <path d="M 970 470 C 1040 486 1100 482 1170 450" stroke-width="2" opacity=".6"/>
+      </g>
+      <!-- poles -->
+      <rect x="114" y="352" width="9" height="214"/>
+      <rect x="86" y="368" width="66" height="8" rx="2"/>
+      <rect x="94" y="390" width="50" height="7" rx="2"/>
+      <rect x="308" y="380" width="8" height="186"/>
+      <rect x="284" y="394" width="56" height="7" rx="2"/>
+      <rect x="290" y="414" width="44" height="6" rx="2"/>
+      <rect x="966" y="380" width="8" height="186"/>
+      <rect x="940" y="394" width="56" height="7" rx="2"/>
+      <rect x="946" y="414" width="44" height="6" rx="2"/>
+      <rect x="1166" y="352" width="9" height="214"/>
+      <rect x="1138" y="368" width="66" height="8" rx="2"/>
+      <rect x="1148" y="390" width="50" height="7" rx="2"/>
+    </g>
+
+    <!-- ===== CACTI ===== -->
+    <g fill="#1c0814">
+      <path d="M 46 566 L 46 500 C 46 486 60 486 60 500 L 60 524 L 74 524 L 74 504 C 74 492 88 492 88 504 L 88 536 C 88 548 80 552 70 552 L 60 552 L 60 566 Z"/>
+      <path d="M 70 512 L 70 492 C 70 482 82 482 82 492 L 82 518 Z"/>
+      <path d="M 1214 566 L 1214 508 C 1214 496 1228 496 1228 508 L 1228 532 L 1242 532 L 1242 514 C 1242 502 1256 502 1256 514 L 1256 544 C 1256 556 1248 560 1238 560 L 1228 560 L 1228 566 Z"/>
+      <path d="M 910 566 L 910 532 C 910 524 920 524 920 532 L 920 544 L 928 544 L 928 532 C 928 524 938 524 938 532 L 938 550 C 938 558 932 560 926 560 L 920 560 L 920 566 Z"/>
+    </g>
+
+    <!-- ===== GROUND ===== -->
+    <rect x="0" y="566" width="1280" height="234" fill="url(#qd-ground)"/>
+    <g clip-path="url(#qd-groundclip)">
+      <!-- horizon glow -->
+      <rect x="0" y="562" width="1280" height="10" fill="#ffb547" opacity=".55" filter="url(#qd-bloom)"/>
+      <ellipse cx="640" cy="610" rx="470" ry="58" fill="#ff7a3c" opacity=".22" filter="url(#qd-bloom)"/>
+      <!-- perspective dust lines -->
+      <g stroke="#ffb547" stroke-width="2" opacity=".22" fill="none">
+        <path d="M 640 566 L 320 800"/><path d="M 640 566 L 470 800"/><path d="M 640 566 L 810 800"/><path d="M 640 566 L 960 800"/>
+        <path d="M 300 620 H 980"/><path d="M 210 676 H 1070"/><path d="M 100 746 H 1180"/>
+      </g>
+      <!-- tumbleweed shadow -->
+      <ellipse cx="852" cy="782" rx="66" ry="10" fill="#000" opacity=".5" filter="url(#qd-blur)"/>
+      <!-- gunslinger shadows -->
+      <path d="M 150 800 L 306 776 L 560 800 Z" fill="#040207" opacity=".62"/>
+      <path d="M 1130 800 L 974 776 L 720 800 Z" fill="#040207" opacity=".62"/>
+      <!-- dust specks -->
+      <g fill="#ffb547" opacity=".55">
+        <circle cx="380" cy="690" r="2.4"/><circle cx="452" cy="734" r="1.8"/><circle cx="720" cy="700" r="2"/><circle cx="560" cy="756" r="1.6"/>
+        <circle cx="920" cy="690" r="2.2"/><circle cx="980" cy="742" r="1.6"/><circle cx="300" cy="758" r="1.8"/>
+      </g>
+    </g>
+
+    <!-- ===== GUNSLINGERS ===== -->
+    <!-- left / P1 (pink rim) -->
+    <g transform="translate(196 798) scale(0.98) rotate(-1.2)">
+      <ellipse cx="10" cy="4" rx="150" ry="16" fill="#000" opacity=".5" filter="url(#qd-blur)"/>
+      <use href="#qd-cowboy" transform="translate(10 4)" fill="#ff5c8a" opacity=".7" filter="url(#qd-glow-p)"/>
+      <use href="#qd-cowboy" transform="translate(-5 -4)" fill="#ffb547"/>
+      <use href="#qd-cowboy" transform="translate(7 2)" fill="#ff5c8a"/>
+      <use href="#qd-cowboy" fill="#12050e"/>
+    </g>
+    <!-- right / P2 (cyan rim) -->
+    <g transform="translate(1084 798) scale(-0.98 0.98) rotate(-1.2)">
+      <ellipse cx="10" cy="4" rx="150" ry="16" fill="#000" opacity=".5" filter="url(#qd-blur)"/>
+      <use href="#qd-cowboy" transform="translate(10 4)" fill="#3ee6ff" opacity=".7" filter="url(#qd-glow-c)"/>
+      <use href="#qd-cowboy" transform="translate(-5 -4)" fill="#ffb547"/>
+      <use href="#qd-cowboy" transform="translate(7 2)" fill="#3ee6ff"/>
+      <use href="#qd-cowboy" fill="#12050e"/>
+    </g>
+
+    <!-- ===== TUMBLEWEED ===== -->
+    <g transform="translate(820 742)">
+      <g fill="none" stroke="#1a0712" stroke-width="5" stroke-linecap="round">
+        <circle r="34"/>
+        <path d="M -30 16 C -18 -18 18 -26 32 -8 C 40 6 24 28 4 26 C -12 24 -16 6 -2 -4 C 10 -12 24 -2 20 10"/>
+        <path d="M -36 -6 C -14 10 12 22 36 6"/>
+        <path d="M -4 -34 C 6 -16 4 10 -12 32"/>
+      </g>
+      <g fill="none" stroke="#ffb547" stroke-width="2.4" stroke-linecap="round" opacity=".9">
+        <circle r="34"/>
+        <path d="M -30 16 C -18 -18 18 -26 32 -8 C 40 6 24 28 4 26 C -12 24 -16 6 -2 -4 C 10 -12 24 -2 20 10"/>
+        <path d="M -36 -6 C -14 10 12 22 36 6"/>
+      </g>
+      <g fill="#ffb547" opacity=".8">
+        <circle cx="-48" cy="-26" r="3"/><circle cx="-58" cy="4" r="2.2"/><circle cx="42" cy="-38" r="2.4"/>
+      </g>
+    </g>
+
+    <!-- grass tufts -->
+    <g fill="none" stroke="#1a0712" stroke-width="4" stroke-linecap="round">
+      <path d="M 28 800 l 8 -30 M 44 800 l 2 -36 M 60 800 l -8 -28 M 76 800 l 4 -24"/>
+      <path d="M 1204 800 l -8 -28 M 1220 800 l -2 -34 M 1236 800 l 8 -26"/>
+      <path d="M 630 800 l 6 -20 M 644 800 l 0 -24 M 658 800 l -6 -18"/>
+    </g>
+
+    <!-- ===== LABELS / STICKERS ===== -->
+    <!-- machine label -->
+    <g transform="translate(66 60)">
+      <rect x="0" y="-22" width="238" height="38" rx="19" fill="#0f0614" stroke="#fff4e6" stroke-width="2" opacity=".92"/>
+      <circle cx="21" cy="-3" r="6" fill="#ffb547"/>
+      <text x="37" y="4" font-family="Bahnschrift, 'Arial Narrow', sans-serif" font-weight="700" font-size="19" fill="#fff4e6" letter-spacing="2.5">DUO ARCADE · 04</text>
+    </g>
+
+    <!-- HIGH NOON banner -->
+    <g transform="translate(640 60)">
+      <path d="M -236 -26 H236 L208 0 L236 26 H-236 L-208 0 Z" fill="#000" opacity=".45" transform="translate(7 8)"/>
+      <path d="M -236 -26 H236 L208 0 L236 26 H-236 L-208 0 Z" fill="#150712" stroke="#ffb547" stroke-width="4"/>
+      <path d="M -224 -19 H224 L204 0 L224 19 H-224 L-204 0 Z" fill="none" stroke="#ffb547" stroke-width="1.6" opacity=".55" stroke-dasharray="7 6"/>
+      <path d="M -152 0 l 7 7 7 -7 -7 -7 z M 152 0 l 7 7 7 -7 -7 -7 z" fill="#ffb547"/>
+      <text y="8" text-anchor="middle" font-family="Bahnschrift, 'Arial Narrow', sans-serif" font-weight="900" font-size="28" fill="#fff4e6" letter-spacing="6">HIGH NOON · 0.20 SEC</text>
+    </g>
+
+    <!-- WANTED poster -->
+    <g transform="translate(178 172) rotate(-5)">
+      <rect x="-104" y="-70" width="208" height="140" fill="#000" opacity=".45" transform="translate(8 9)"/>
+      <path d="M -104 -70 L 104 -70 L 104 70 L -104 70 Z" fill="url(#qd-paper)" stroke="#1c0a14" stroke-width="5"/>
+      <path d="M -104 -70 L -104 -52 L -120 -70 Z" fill="#1c0a14"/><path d="M 104 -70 L 104 -52 L 120 -70 Z" fill="#1c0a14"/>
+      <path d="M -96 -62 H96 V62 H-96 Z" fill="none" stroke="#8a3a24" stroke-width="2" stroke-dasharray="4 5"/>
+      <text y="-24" text-anchor="middle" font-family="Bahnschrift, 'Arial Narrow', 'Arial Black', sans-serif" font-weight="900" font-size="42" fill="#1c0a14" letter-spacing="7">WANTED</text>
+      <path d="M -74 -14 H74" stroke="#1c0a14" stroke-width="2.5"/>
+      <text y="14" text-anchor="middle" font-family="'Microsoft YaHei UI', sans-serif" font-weight="900" font-size="19" fill="#8a1f1c" letter-spacing="2">今晚洗碗的那位</text>
+      <text y="40" text-anchor="middle" font-family="Bahnschrift, 'Arial Narrow', sans-serif" font-weight="800" font-size="15" fill="#1c0a14" letter-spacing="1.2">REWARD · ONE DINNER</text>
+      <g fill="#8a1f1c"><circle cx="-92" cy="58" r="4"/><circle cx="92" cy="58" r="4"/></g>
+      <!-- tape -->
+      <rect x="-38" y="-84" width="76" height="22" fill="#ffb547" opacity=".9" stroke="#1c0a14" stroke-width="3" transform="rotate(2)"/>
+      <g fill="#1c0a14"><circle cx="-94" cy="-58" r="4"/><circle cx="94" cy="-58" r="4"/></g>
+    </g>
+
+    <!-- 0.20s sticker top right -->
+    <g transform="translate(1142 106) rotate(8)">
+      <ellipse cx="7" cy="9" rx="76" ry="76" fill="#000" opacity=".45"/>
+      <circle r="74" fill="#ffb547" stroke="#1c0a14" stroke-width="6"/>
+      <circle r="63" fill="none" stroke="#1c0a14" stroke-width="2.5" stroke-dasharray="7 7"/>
+      <text y="10" text-anchor="middle" font-family="Bahnschrift, 'Arial Narrow', sans-serif" font-weight="900" font-size="48" fill="#1c0a14">0.20<tspan font-size="24" dy="-14">s</tspan></text>
+      <path d="M -30 26 H30" stroke="#1c0a14" stroke-width="2.5"/>
+      <text y="45" text-anchor="middle" font-family="'Microsoft YaHei UI', sans-serif" font-weight="800" font-size="12" fill="#1c0a14" letter-spacing="1">先到三胜</text>
+    </g>
+
+    <!-- P1 / P2 tags -->
+    <g transform="translate(330 500) rotate(-4)">
+      <rect x="-42" y="-22" width="84" height="44" rx="8" fill="#ff5c8a" stroke="#140821" stroke-width="5"/>
+      <text y="9" text-anchor="middle" font-family="Bahnschrift, 'Arial Narrow', sans-serif" font-weight="800" font-size="28" fill="#140821" letter-spacing="1">P1</text>
+      <path d="M-38 28 L-66 58" stroke="#ff5c8a" stroke-width="5" fill="none"/>
+      <circle cx="-70" cy="62" r="6" fill="#ff5c8a" stroke="#140821" stroke-width="3"/>
+    </g>
+    <g transform="translate(950 500) rotate(4)">
+      <rect x="-42" y="-22" width="84" height="44" rx="8" fill="#3ee6ff" stroke="#140821" stroke-width="5"/>
+      <text y="9" text-anchor="middle" font-family="Bahnschrift, 'Arial Narrow', sans-serif" font-weight="800" font-size="28" fill="#140821" letter-spacing="1">P2</text>
+      <path d="M38 28 L66 58" stroke="#3ee6ff" stroke-width="5" fill="none"/>
+      <circle cx="70" cy="62" r="6" fill="#3ee6ff" stroke="#140821" stroke-width="3"/>
+    </g>
+
+    <!-- stars & sparkles -->
+    <g fill="#fff4e6">
+      <path d="M 1140 320 l 6 17 17 6 -17 6 -6 17 -6 -17 -17 -6 17 -6 z" opacity=".85"/>
+      <path d="M 102 620 l 5 13 13 5 -13 5 -5 13 -5 -13 -13 -5 13 -5 z" opacity=".7"/>
+      <path d="M 1010 250 l 4 11 11 4 -11 4 -4 11 -4 -11 -11 -4 11 -4 z" opacity=".75"/>
+    </g>
+
+    <!-- corner crop marks -->
+    <g stroke="#fff4e6" stroke-width="2.5" opacity=".55" fill="none">
+      <path d="M28 54 V28 H54 M1226 28 H1252 V54 M28 746 V772 H54 M1226 772 H1252 V746"/>
+    </g>
+
+    <!-- footer -->
+    <g opacity=".88">
+      <path d="M62 752 H1218" stroke="#fff4e6" stroke-width="1.4" opacity=".5"/>
+      <text x="62" y="778" font-family="Bahnschrift, 'Arial Narrow', sans-serif" font-weight="700" font-size="16" fill="#fff4e6" letter-spacing="2.5">1V1 · BEST OF 5 · FIRST TO 3 · NO MERCY</text>
+      <g transform="translate(1064 760)" fill="#fff4e6">
+        <rect x="0" y="0" width="4" height="20"/><rect x="7" y="0" width="2" height="20"/><rect x="12" y="0" width="5" height="20"/><rect x="20" y="0" width="2" height="20"/><rect x="25" y="0" width="3" height="20"/><rect x="31" y="0" width="6" height="20"/><rect x="40" y="0" width="2" height="20"/><rect x="45" y="0" width="4" height="20"/><rect x="52" y="0" width="2" height="20"/><rect x="57" y="0" width="5" height="20"/><rect x="65" y="0" width="2" height="20"/><rect x="70" y="0" width="3" height="20"/><rect x="76" y="0" width="6" height="20"/><rect x="85" y="0" width="2" height="20"/><rect x="90" y="0" width="4" height="20"/>
+        <text x="106" y="17" font-family="Bahnschrift, 'Arial Narrow', sans-serif" font-weight="700" font-size="18" letter-spacing="1">04 / 04</text>
+      </g>
+    </g>
+
+    <!-- finishing -->
+    <rect width="1280" height="800" fill="url(#qd-scan)" opacity=".2"/>
+    <rect width="1280" height="800" fill="url(#qd-vig)"/>
+    <rect width="1280" height="800" filter="url(#qd-grain)" opacity=".13" style="mix-blend-mode:overlay"/>
+  </g>
+</svg>

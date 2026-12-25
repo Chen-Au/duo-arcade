@@ -1,0 +1,638 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 800" width="1280" height="800" role="img" aria-labelledby="nd-title nd-desc">
+  <title id="nd-title">霓虹双侠 NEON DUO 机台封面</title>
+  <desc id="nd-desc">雨夜霓虹城市上空，两位侠客一粉一青，在横版关卡里跳跃、奔赴双星门；脚下有星门、压力开关、浮空平台与霓虹徽章。</desc>
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#04041a"/>
+      <stop offset=".38" stop-color="#0c0d3e"/>
+      <stop offset=".72" stop-color="#241660"/>
+      <stop offset="1" stop-color="#3d1c6e"/>
+    </linearGradient>
+    <radialGradient id="moon" cx="38%" cy="34%" r="72%">
+      <stop offset="0" stop-color="#fff9e8"/>
+      <stop offset=".55" stop-color="#ffd9ee"/>
+      <stop offset="1" stop-color="#ff8ad8"/>
+    </radialGradient>
+    <radialGradient id="hazePink" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#ff5cd0" stop-opacity=".34"/>
+      <stop offset="1" stop-color="#ff5cd0" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="hazeCyan" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#3ee6ff" stop-opacity=".3"/>
+      <stop offset="1" stop-color="#3ee6ff" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="hazeGold" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#ffd27a" stop-opacity=".42"/>
+      <stop offset="1" stop-color="#ffd27a" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="titleGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#ffe1f2"/>
+      <stop offset=".42" stop-color="#ff6ad5"/>
+      <stop offset=".74" stop-color="#fff4e6"/>
+      <stop offset="1" stop-color="#53f0ff"/>
+    </linearGradient>
+    <linearGradient id="enGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#53f0ff"/>
+      <stop offset=".55" stop-color="#fff4e6"/>
+      <stop offset="1" stop-color="#ff8fd6"/>
+    </linearGradient>
+    <linearGradient id="edgeGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#ff6ad5"/>
+      <stop offset=".5" stop-color="#ffe7a6"/>
+      <stop offset="1" stop-color="#53f0ff"/>
+    </linearGradient>
+    <linearGradient id="platGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1b2a66"/>
+      <stop offset=".16" stop-color="#0e153c"/>
+      <stop offset="1" stop-color="#050918"/>
+    </linearGradient>
+    <linearGradient id="platGrad2" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#261b5e"/>
+      <stop offset=".16" stop-color="#130f36"/>
+      <stop offset="1" stop-color="#060617"/>
+    </linearGradient>
+    <linearGradient id="water" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0e3567" stop-opacity=".2"/>
+      <stop offset=".35" stop-color="#0a2452" stop-opacity=".92"/>
+      <stop offset="1" stop-color="#020a1e"/>
+    </linearGradient>
+    <linearGradient id="suitPink" x1="0" y1="0" x2=".4" y2="1">
+      <stop offset="0" stop-color="#ffc2dd"/>
+      <stop offset=".38" stop-color="#ff5c8a"/>
+      <stop offset="1" stop-color="#7c1740"/>
+    </linearGradient>
+    <linearGradient id="suitCyan" x1="0" y1="0" x2=".4" y2="1">
+      <stop offset="0" stop-color="#c9fbff"/>
+      <stop offset=".38" stop-color="#3ee6ff"/>
+      <stop offset="1" stop-color="#0a5f7c"/>
+    </linearGradient>
+    <linearGradient id="scarfPink" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#fff0f6"/>
+      <stop offset=".45" stop-color="#ff8fb8"/>
+      <stop offset="1" stop-color="#ff5c8a" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="scarfCyan" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#f0feff"/>
+      <stop offset=".45" stop-color="#8df2ff"/>
+      <stop offset="1" stop-color="#3ee6ff" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="lantern" cx="42%" cy="38%" r="64%">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset=".5" stop-color="#a8f7ff"/>
+      <stop offset="1" stop-color="#25c9ee"/>
+    </radialGradient>
+    <radialGradient id="badge" cx="42%" cy="34%" r="70%">
+      <stop offset="0" stop-color="#fffbe8"/>
+      <stop offset=".5" stop-color="#ffd27a"/>
+      <stop offset="1" stop-color="#ff8a4a"/>
+    </radialGradient>
+    <linearGradient id="portal" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ff6ad5" stop-opacity=".55"/>
+      <stop offset=".5" stop-color="#8f7bff" stop-opacity=".4"/>
+      <stop offset="1" stop-color="#53f0ff" stop-opacity=".72"/>
+    </linearGradient>
+    <linearGradient id="gateField" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#53f0ff" stop-opacity=".55"/>
+      <stop offset=".5" stop-color="#53f0ff" stop-opacity=".12"/>
+      <stop offset="1" stop-color="#53f0ff" stop-opacity=".5"/>
+    </linearGradient>
+    <linearGradient id="pillGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#1a0f3a" stop-opacity=".9"/>
+      <stop offset="1" stop-color="#0d0a24" stop-opacity=".9"/>
+    </linearGradient>
+    <pattern id="dots" width="16" height="16" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.2" fill="#bfe9ff" fill-opacity=".22"/>
+    </pattern>
+    <pattern id="gridFace" width="26" height="26" patternUnits="userSpaceOnUse">
+      <path d="M26 0H0V26" fill="none" stroke="#9fd8ff" stroke-opacity=".09" stroke-width="1.4"/>
+    </pattern>
+    <filter id="glow" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="7" result="b"/>
+      <feMerge>
+        <feMergeNode in="b"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <filter id="glowBig" x="-80%" y="-80%" width="260%" height="260%">
+      <feGaussianBlur stdDeviation="14" result="b"/>
+      <feMerge>
+        <feMergeNode in="b"/>
+        <feMergeNode in="b"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <filter id="glowSoft" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="10" result="b"/>
+      <feMerge>
+        <feMergeNode in="b"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <filter id="titleGlow" x="-30%" y="-60%" width="160%" height="220%">
+      <feGaussianBlur stdDeviation="13" result="b"/>
+      <feColorMatrix in="b" type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 .8 0" result="b2"/>
+      <feMerge>
+        <feMergeNode in="b2"/>
+        <feMergeNode in="b2"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <filter id="blur6" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="6"/>
+    </filter>
+    <filter id="blur14" x="-80%" y="-80%" width="260%" height="260%">
+      <feGaussianBlur stdDeviation="14"/>
+    </filter>
+    <filter id="blur22" x="-80%" y="-80%" width="260%" height="260%">
+      <feGaussianBlur stdDeviation="22"/>
+    </filter>
+    <clipPath id="frame">
+      <rect x="0" y="0" width="1280" height="800"/>
+    </clipPath>
+  </defs>
+
+  <g clip-path="url(#frame)">
+    <!-- ====================== 夜空 ====================== -->
+    <rect width="1280" height="800" fill="url(#sky)"/>
+    <ellipse cx="1010" cy="180" rx="430" ry="300" fill="url(#hazePink)"/>
+    <ellipse cx="250" cy="430" rx="420" ry="260" fill="url(#hazeCyan)"/>
+    <ellipse cx="700" cy="700" rx="620" ry="240" fill="url(#hazeGold)" opacity=".35"/>
+
+    <!-- 星星 -->
+    <g fill="#fff7ea">
+      <circle cx="90" cy="70" r="1.6" opacity=".8"/>
+      <circle cx="180" cy="44" r="1.2" opacity=".6"/>
+      <circle cx="264" cy="96" r="1.9" opacity=".8"/>
+      <circle cx="352" cy="52" r="1.1" opacity=".55"/>
+      <circle cx="430" cy="128" r="1.5" opacity=".7"/>
+      <circle cx="512" cy="64" r="1.2" opacity=".5"/>
+      <circle cx="588" cy="150" r="2" fill="#8df2ff" opacity=".8"/>
+      <circle cx="668" cy="88" r="1.3" opacity=".7"/>
+      <circle cx="752" cy="42" r="1.6" opacity=".6"/>
+      <circle cx="820" cy="104" r="1.2" opacity=".7"/>
+      <circle cx="884" cy="60" r="1.8" fill="#ffb0ec" opacity=".8"/>
+      <circle cx="1140" cy="66" r="1.6" opacity=".8"/>
+      <circle cx="1196" cy="224" r="1.3" opacity=".6"/>
+      <circle cx="1236" cy="120" r="2" fill="#8df2ff" opacity=".8"/>
+      <circle cx="1210" cy="330" r="1.2" opacity=".55"/>
+      <circle cx="70" cy="184" r="1.3" fill="#ffb0ec" opacity=".7"/>
+      <circle cx="616" cy="226" r="1.4" opacity=".6"/>
+      <circle cx="960" cy="36" r="1.5" opacity=".7"/>
+      <circle cx="470" cy="214" r="1" opacity=".5"/>
+      <circle cx="1236" cy="456" r="1.3" opacity=".5"/>
+    </g>
+
+    <!-- 月亮 -->
+    <g>
+      <circle cx="1020" cy="196" r="182" fill="#ff8ad8" opacity=".14" filter="url(#blur22)"/>
+      <circle cx="1020" cy="196" r="118" fill="#ffd6ee" opacity=".18" filter="url(#blur14)"/>
+      <circle cx="1020" cy="196" r="92" fill="url(#moon)"/>
+      <circle cx="986" cy="170" r="16" fill="#c986c9" opacity=".22"/>
+      <circle cx="1048" cy="226" r="21" fill="#c986c9" opacity=".18"/>
+      <circle cx="1056" cy="160" r="9" fill="#c986c9" opacity=".2"/>
+      <circle cx="990" cy="246" r="7" fill="#c986c9" opacity=".18"/>
+      <path d="M1010 118 A92 92 0 0 1 1104 232" fill="none" stroke="#fff7ee" stroke-width="5" stroke-linecap="round" opacity=".65"/>
+    </g>
+
+    <!-- ====================== 远景城市 ====================== -->
+    <g fill="#1a2260">
+      <rect x="-10" y="474" width="66" height="240"/>
+      <rect x="62" y="420" width="52" height="290"/>
+      <rect x="120" y="488" width="72" height="230"/>
+      <rect x="204" y="448" width="44" height="270"/>
+      <rect x="256" y="500" width="84" height="220"/>
+      <rect x="348" y="430" width="50" height="290"/>
+      <rect x="408" y="486" width="70" height="230"/>
+      <rect x="500" y="454" width="46" height="260"/>
+      <rect x="554" y="508" width="80" height="210"/>
+      <rect x="650" y="440" width="46" height="280"/>
+      <rect x="700" y="484" width="74" height="240"/>
+      <rect x="792" y="420" width="48" height="300"/>
+      <rect x="850" y="500" width="86" height="220"/>
+      <rect x="948" y="464" width="50" height="260"/>
+      <rect x="1130" y="468" width="60" height="260"/>
+      <rect x="1200" y="430" width="54" height="300"/>
+      <rect x="1238" y="500" width="60" height="230"/>
+      <path d="M62 420 h10 v-26 h16 v26 h16 v-12 h10 v12 z" fill="#1a2260"/>
+    </g>
+    <g fill="#1a2260" opacity=".8">
+      <rect x="26" y="440" width="4" height="30"/>
+      <rect x="392" y="444" width="4" height="36"/>
+      <rect x="660" y="424" width="4" height="30"/>
+      <rect x="1072" y="500" width="46" height="220"/>
+    </g>
+    <!-- 远景窗户 -->
+    <g fill="#8df2ff" opacity=".5">
+      <rect x="78" y="444" width="7" height="10"/><rect x="94" y="446" width="7" height="10"/>
+      <rect x="78" y="476" width="7" height="10"/><rect x="92" y="504" width="7" height="10"/>
+      <rect x="362" y="452" width="7" height="10"/><rect x="376" y="480" width="7" height="10"/>
+      <rect x="364" y="512" width="7" height="10"/><rect x="378" y="548" width="7" height="10"/>
+      <rect x="808" y="440" width="7" height="10"/><rect x="822" y="466" width="7" height="10"/>
+      <rect x="806" y="496" width="7" height="10"/><rect x="822" y="528" width="7" height="10"/>
+      <rect x="1212" y="452" width="7" height="10"/><rect x="1228" y="480" width="7" height="10"/>
+      <rect x="1214" y="512" width="7" height="10"/>
+    </g>
+    <g fill="#ffd27a" opacity=".62">
+      <rect x="142" y="512" width="8" height="11"/><rect x="160" y="540" width="8" height="11"/>
+      <rect x="224" y="470" width="7" height="10"/><rect x="276" y="522" width="8" height="11"/>
+      <rect x="300" y="552" width="8" height="11"/><rect x="424" y="510" width="8" height="11"/>
+      <rect x="446" y="540" width="8" height="11"/><rect x="518" y="478" width="7" height="10"/>
+      <rect x="576" y="530" width="8" height="11"/><rect x="604" y="558" width="8" height="11"/>
+      <rect x="718" y="508" width="8" height="11"/><rect x="746" y="540" width="8" height="11"/>
+      <rect x="874" y="522" width="8" height="11"/><rect x="902" y="552" width="8" height="11"/>
+      <rect x="964" y="490" width="7" height="10"/><rect x="1152" y="494" width="8" height="11"/>
+      <rect x="1180" y="530" width="8" height="11"/>
+    </g>
+    <g fill="#ff8fd6" opacity=".5">
+      <rect x="36" y="500" width="7" height="10"/><rect x="50" y="532" width="7" height="10"/>
+      <rect x="464" y="482" width="7" height="10"/><rect x="676" y="470" width="7" height="10"/>
+      <rect x="690" y="512" width="7" height="10"/><rect x="1004" y="520" width="8" height="11"/>
+    </g>
+
+    <!-- 中层城市剪影 -->
+    <g>
+      <!-- 左高楼 -->
+      <rect x="24" y="438" width="98" height="330" fill="#0b1034"/>
+      <rect x="24" y="438" width="98" height="6" fill="#53f0ff" opacity=".55"/>
+      <g fill="#ffd27a" opacity=".6">
+        <rect x="40" y="468" width="9" height="13"/><rect x="62" y="468" width="9" height="13"/><rect x="84" y="468" width="9" height="13"/>
+        <rect x="40" y="500" width="9" height="13"/><rect x="84" y="500" width="9" height="13"/>
+        <rect x="62" y="532" width="9" height="13"/><rect x="40" y="564" width="9" height="13"/>
+      </g>
+      <rect x="88" y="392" width="4" height="46" fill="#0b1034"/>
+      <circle cx="90" cy="390" r="4" fill="#ff5c7a" filter="url(#glow)"/>
+      <!-- 竖招牌 -->
+      <g filter="url(#glow)">
+        <rect x="126" y="470" width="34" height="104" rx="7" fill="#0a0718" stroke="#ff6ad5" stroke-opacity=".65" stroke-width="2"/>
+      </g>
+      <text x="143" y="500" text-anchor="middle" font-family="'Microsoft YaHei UI','Microsoft YaHei','PingFang SC',sans-serif" font-size="22" font-weight="900" fill="#ff9ae2" filter="url(#glow)">霓</text>
+      <text x="143" y="528" text-anchor="middle" font-family="'Microsoft YaHei UI','Microsoft YaHei','PingFang SC',sans-serif" font-size="22" font-weight="900" fill="#ff9ae2" filter="url(#glow)">虹</text>
+      <text x="143" y="558" text-anchor="middle" font-family="'Microsoft YaHei UI','Microsoft YaHei','PingFang SC',sans-serif" font-size="22" font-weight="900" fill="#ff9ae2" filter="url(#glow)">夜</text>
+      <!-- 塔吊 -->
+      <g stroke="#0b1034" stroke-width="6" stroke-linecap="round" fill="none">
+        <path d="M318 760 V430 M296 760 V430 M296 458 H340 M296 498 H340 M296 536 H340 M296 576 H340 M296 616 H340 M296 656 H340 M296 696 H340"/>
+        <path d="M318 430 L470 392 M318 430 L318 362 L470 392 M336 422 V370"/>
+        <path d="M300 760 L336 760"/>
+      </g>
+      <path d="M420 404 V494" stroke="#53f0ff" stroke-width="2" stroke-opacity=".55"/>
+      <rect x="402" y="494" width="36" height="22" rx="3" fill="#53f0ff" fill-opacity=".2" stroke="#53f0ff" stroke-opacity=".7" stroke-width="2"/>
+      <circle cx="470" cy="392" r="4" fill="#ffd27a" filter="url(#glow)"/>
+      <circle cx="318" cy="362" r="3.6" fill="#ff5c7a" filter="url(#glow)"/>
+      <!-- 中段楼群 -->
+      <rect x="352" y="530" width="92" height="240" fill="#0a0f2e"/>
+      <rect x="352" y="530" width="92" height="5" fill="#ff6ad5" opacity=".5"/>
+      <g fill="#8df2ff" opacity=".55">
+        <rect x="368" y="556" width="9" height="12"/><rect x="388" y="556" width="9" height="12"/><rect x="410" y="556" width="9" height="12"/>
+        <rect x="368" y="588" width="9" height="12"/><rect x="410" y="588" width="9" height="12"/>
+        <rect x="388" y="620" width="9" height="12"/>
+      </g>
+      <rect x="470" y="500" width="76" height="270" fill="#0c1238"/>
+      <rect x="470" y="500" width="76" height="5" fill="#53f0ff" opacity=".5"/>
+      <g fill="#ffd27a" opacity=".55">
+        <rect x="484" y="524" width="8" height="11"/><rect x="504" y="524" width="8" height="11"/><rect x="524" y="524" width="8" height="11"/>
+        <rect x="484" y="552" width="8" height="11"/><rect x="524" y="552" width="8" height="11"/>
+        <rect x="504" y="580" width="8" height="11"/><rect x="484" y="608" width="8" height="11"/>
+      </g>
+      <!-- 信号塔 -->
+      <g stroke="#0c1238" fill="none" stroke-linecap="round">
+        <path d="M990 760 L1020 360 M1074 760 L1044 360" stroke-width="7"/>
+        <path d="M1010 460 H1054 M1002 520 H1062 M993 590 H1071 M1005 430 H1059" stroke-width="4" stroke="#3ee6ff" stroke-opacity=".4"/>
+        <path d="M1000 630 L1064 560 M1064 630 L1000 560" stroke-width="3" stroke="#3ee6ff" stroke-opacity=".35"/>
+      </g>
+      <circle cx="1032" cy="356" r="6" fill="#ff5c7a" filter="url(#glowBig)"/>
+      <g transform="translate(1058,596)">
+        <ellipse rx="22" ry="13" fill="#0c1238" stroke="#53f0ff" stroke-opacity=".6" stroke-width="2.4"/>
+        <path d="M0 0 L14 -16" stroke="#53f0ff" stroke-width="2.4" stroke-linecap="round"/>
+        <circle cx="15" cy="-17" r="3" fill="#53f0ff" filter="url(#glow)"/>
+      </g>
+      <path d="M1032 360 V300" stroke="#0c1238" stroke-width="4"/>
+      <circle cx="1032" cy="296" r="3.4" fill="#ffd27a" filter="url(#glow)"/>
+      <!-- 右段楼群 -->
+      <rect x="1120" y="480" width="86" height="290" fill="#0a0f30"/>
+      <rect x="1120" y="480" width="86" height="5" fill="#ff6ad5" opacity=".5"/>
+      <g fill="#ffd27a" opacity=".55">
+        <rect x="1136" y="506" width="9" height="12"/><rect x="1158" y="506" width="9" height="12"/><rect x="1180" y="506" width="9" height="12"/>
+        <rect x="1136" y="540" width="9" height="12"/><rect x="1180" y="540" width="9" height="12"/>
+        <rect x="1158" y="574" width="9" height="12"/>
+      </g>
+      <g filter="url(#glow)">
+        <rect x="1222" y="500" width="34" height="72" rx="7" fill="#0a0718" stroke="#53f0ff" stroke-opacity=".6" stroke-width="2"/>
+      </g>
+      <text x="1239" y="528" text-anchor="middle" font-family="'Microsoft YaHei UI','Microsoft YaHei','PingFang SC',sans-serif" font-size="21" font-weight="900" fill="#8df2ff" filter="url(#glow)">双</text>
+      <text x="1239" y="556" text-anchor="middle" font-family="'Microsoft YaHei UI','Microsoft YaHei','PingFang SC',sans-serif" font-size="21" font-weight="900" fill="#8df2ff" filter="url(#glow)">侠</text>
+    </g>
+
+    <!-- 雨丝（后层） -->
+    <g stroke="#bfe9ff" stroke-width="1.5" stroke-linecap="round" opacity=".16">
+      <path d="M120 80 L96 158"/><path d="M260 30 L236 108"/><path d="M420 90 L396 168"/>
+      <path d="M560 40 L536 118"/><path d="M700 110 L676 188"/><path d="M840 50 L816 128"/>
+      <path d="M1180 90 L1156 168"/><path d="M1250 200 L1226 278"/><path d="M360 240 L336 318"/>
+      <path d="M640 280 L616 358"/><path d="M900 230 L876 308"/><path d="M1090 380 L1066 458"/>
+      <path d="M200 320 L176 398"/><path d="M480 340 L456 418"/><path d="M1240 400 L1216 478"/>
+      <path d="M60 260 L36 338"/><path d="M760 330 L736 408"/><path d="M960 300 L936 378"/>
+    </g>
+
+    <!-- ====================== 关卡：水面 / 深渊 ====================== -->
+    <rect x="0" y="680" width="1280" height="130" fill="url(#water)"/>
+    <g opacity=".55">
+      <path d="M0 716 Q120 704 240 716 T480 716 T720 716 T960 716 T1200 716 T1440 716" fill="none" stroke="#53f0ff" stroke-width="2.4" opacity=".35"/>
+      <path d="M0 742 Q140 730 280 742 T560 742 T840 742 T1120 742 T1400 742" fill="none" stroke="#ff6ad5" stroke-width="2" opacity=".28"/>
+      <path d="M0 772 Q160 760 320 772 T640 772 T960 772 T1280 772 T1600 772" fill="none" stroke="#8df2ff" stroke-width="2.4" opacity=".22"/>
+    </g>
+    <ellipse cx="510" cy="712" rx="130" ry="20" fill="#ff6ad5" opacity=".16" filter="url(#blur14)"/>
+    <ellipse cx="980" cy="720" rx="150" ry="22" fill="#53f0ff" opacity=".15" filter="url(#blur14)"/>
+    <!-- 霓虹水面倒影 -->
+    <g fill="#ff6ad5" opacity=".32">
+      <rect x="452" y="690" width="110" height="5" rx="2.5"/>
+      <rect x="476" y="704" width="64" height="4" rx="2"/>
+      <rect x="488" y="718" width="40" height="3" rx="1.5"/>
+    </g>
+    <g fill="#53f0ff" opacity=".32">
+      <rect x="930" y="690" width="96" height="5" rx="2.5"/>
+      <rect x="954" y="704" width="52" height="4" rx="2"/>
+      <rect x="966" y="718" width="30" height="3" rx="1.5"/>
+    </g>
+
+    <!-- ====================== 关卡：平台 ====================== -->
+    <!-- 左平台 -->
+    <g>
+      <rect x="-20" y="650" width="436" height="150" fill="url(#platGrad)"/>
+      <rect x="-20" y="668" width="436" height="132" fill="url(#gridFace)"/>
+      <rect x="-20" y="646" width="436" height="8" fill="url(#edgeGrad)" filter="url(#glow)"/>
+      <rect x="-20" y="646" width="436" height="3.5" fill="#fff8ee" opacity=".8"/>
+      <g fill="#ffd27a" opacity=".6">
+        <rect x="44" y="684" width="14" height="4" rx="2"/><rect x="200" y="684" width="14" height="4" rx="2"/><rect x="356" y="684" width="14" height="4" rx="2"/>
+      </g>
+      <rect x="0" y="770" width="416" height="30" fill="#03050f" opacity=".7"/>
+    </g>
+    <!-- 中平台 -->
+    <g>
+      <rect x="560" y="632" width="350" height="168" fill="url(#platGrad2)"/>
+      <rect x="560" y="650" width="350" height="150" fill="url(#gridFace)"/>
+      <rect x="560" y="628" width="350" height="8" fill="url(#edgeGrad)" filter="url(#glow)"/>
+      <rect x="560" y="628" width="350" height="3.5" fill="#fff8ee" opacity=".8"/>
+      <g fill="#8df2ff" opacity=".55">
+        <rect x="596" y="668" width="14" height="4" rx="2"/><rect x="740" y="668" width="14" height="4" rx="2"/><rect x="858" y="668" width="14" height="4" rx="2"/>
+      </g>
+      <rect x="580" y="772" width="330" height="28" fill="#03050f" opacity=".7"/>
+    </g>
+    <!-- 右侧平台 -->
+    <g>
+      <rect x="1020" y="636" width="280" height="164" fill="url(#platGrad)"/>
+      <rect x="1020" y="654" width="280" height="146" fill="url(#gridFace)"/>
+      <rect x="1020" y="632" width="280" height="8" fill="url(#edgeGrad)" filter="url(#glow)"/>
+      <rect x="1020" y="632" width="280" height="3.5" fill="#fff8ee" opacity=".8"/>
+      <g fill="#ffd27a" opacity=".6">
+        <rect x="1056" y="672" width="14" height="4" rx="2"/><rect x="1170" y="672" width="14" height="4" rx="2"/><rect x="1246" y="672" width="14" height="4" rx="2"/>
+      </g>
+      <rect x="1040" y="774" width="250" height="26" fill="#03050f" opacity=".7"/>
+    </g>
+    <!-- 浮空平台（缺口 2） -->
+    <g>
+      <ellipse cx="962" cy="700" rx="74" ry="18" fill="#53f0ff" opacity=".28" filter="url(#blur14)"/>
+      <rect x="906" y="608" width="114" height="22" rx="10" fill="url(#platGrad2)" stroke="#53f0ff" stroke-opacity=".55" stroke-width="2"/>
+      <rect x="912" y="605" width="102" height="7" rx="3.5" fill="#8df2ff" filter="url(#glow)"/>
+      <g fill="#ffe7a6">
+        <rect x="928" y="622" width="12" height="5" rx="2.5"/>
+        <rect x="952" y="622" width="12" height="5" rx="2.5"/>
+        <rect x="976" y="622" width="12" height="5" rx="2.5"/>
+      </g>
+      <ellipse cx="932" cy="648" rx="18" ry="8" fill="#53f0ff" opacity=".5" filter="url(#blur6)"/>
+      <ellipse cx="994" cy="648" rx="18" ry="8" fill="#53f0ff" opacity=".5" filter="url(#blur6)"/>
+    </g>
+
+    <!-- ====================== 检查点 ====================== -->
+    <g>
+      <ellipse cx="124" cy="650" rx="36" ry="7" fill="none" stroke="#53f0ff" stroke-opacity=".6" stroke-width="2.4"/>
+      <path d="M124 648 V554" stroke="#e6fdff" stroke-width="3.6" stroke-linecap="round"/>
+      <ellipse cx="124" cy="536" rx="42" ry="42" fill="#53f0ff" opacity=".22" filter="url(#blur14)"/>
+      <path d="M124 510 L143 536 L124 562 L105 536 Z" fill="#53f0ff" filter="url(#glow)"/>
+      <circle cx="124" cy="536" r="6" fill="#ffffff"/>
+      <path d="M100 552 L86 648 H162 L148 552 Z" fill="#53f0ff" opacity=".12"/>
+      <text x="124" y="596" text-anchor="middle" font-family="'Microsoft YaHei UI','Microsoft YaHei','PingFang SC',sans-serif" font-size="13" font-weight="800" fill="#bff8ff" opacity=".8">检查点</text>
+    </g>
+
+    <!-- ====================== 压力开关 ====================== -->
+    <g>
+      <ellipse cx="330" cy="644" rx="66" ry="11" fill="#53f0ff" opacity=".2" filter="url(#blur6)"/>
+      <rect x="272" y="638" width="118" height="15" rx="7" fill="#0e1a3e" stroke="#8df2ff" stroke-opacity=".8" stroke-width="2.4"/>
+      <rect x="279" y="641" width="104" height="8" rx="4" fill="#53f0ff" filter="url(#glow)"/>
+      <path d="M331 636 L340 643 L331 650 L322 643 Z" fill="#06232e" stroke="#e6fdff" stroke-width="1.6"/>
+      <text x="331" y="614" text-anchor="middle" font-family="'Microsoft YaHei UI','Microsoft YaHei','PingFang SC',sans-serif" font-size="15" font-weight="900" fill="#8df2ff" filter="url(#glow)">踩住</text>
+      <path d="M331 592 V602" stroke="#8df2ff" stroke-width="2.4" stroke-linecap="round" opacity=".7"/>
+      <path d="M322 584 L331 592 L340 584" fill="none" stroke="#8df2ff" stroke-width="2.4" stroke-linecap="round" opacity=".7"/>
+    </g>
+
+    <!-- ====================== 星门（已打开） ====================== -->
+    <g>
+      <ellipse cx="792" cy="634" rx="72" ry="12" fill="#53f0ff" opacity=".28" filter="url(#blur14)"/>
+      <g filter="url(#glow)">
+        <rect x="748" y="418" width="18" height="214" rx="8" fill="#0d173a" stroke="#53f0ff" stroke-opacity=".9" stroke-width="2.6"/>
+        <rect x="820" y="418" width="18" height="214" rx="8" fill="#0d173a" stroke="#53f0ff" stroke-opacity=".9" stroke-width="2.6"/>
+        <rect x="748" y="404" width="90" height="26" rx="12" fill="#0d173a" stroke="#53f0ff" stroke-opacity=".9" stroke-width="2.6"/>
+      </g>
+      <rect x="770" y="420" width="46" height="212" fill="url(#gateField)" opacity=".85"/>
+      <g stroke="#e6fdff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none" opacity=".9">
+        <path d="M782 500 L802 516 L782 532"/>
+        <path d="M782 546 L802 562 L782 578"/>
+      </g>
+      <text x="793" y="422" text-anchor="middle" font-family="'Microsoft YaHei UI','Microsoft YaHei','PingFang SC',sans-serif" font-size="17" font-weight="900" fill="#e6fdff">星门</text>
+      <circle cx="757" cy="410" r="5" fill="#8df2ff" filter="url(#glow)"/>
+      <circle cx="829" cy="410" r="5" fill="#8df2ff" filter="url(#glow)"/>
+    </g>
+
+    <!-- ====================== 霓虹徽章 ====================== -->
+    <g transform="translate(886,498)">
+      <circle r="48" fill="#ffd27a" opacity=".26" filter="url(#blur14)"/>
+      <g stroke="#ffd27a" stroke-width="3" stroke-linecap="round" opacity=".7" filter="url(#glow)">
+        <path d="M0 -46 V-32"/><path d="M0 46 V32"/><path d="M-46 0 H-32"/><path d="M46 0 H32"/>
+        <path d="M-32 -32 L-23 -23"/><path d="M32 32 L23 23"/><path d="M32 -32 L23 -23"/><path d="M-32 32 L-23 23"/>
+      </g>
+      <g transform="rotate(45)">
+        <rect x="-27" y="-27" width="54" height="54" rx="12" fill="url(#badge)" stroke="#fff8e6" stroke-width="3" filter="url(#glow)"/>
+        <rect x="-17" y="-17" width="34" height="34" rx="8" fill="none" stroke="#fff8e6" stroke-width="2" opacity=".7"/>
+      </g>
+      <path d="M0 -16 L4.8 -5.6 L16 -5.6 L7 2 L10.4 13 L0 6.4 L-10.4 13 L-7 2 L-16 -5.6 L-4.8 -5.6 Z" fill="#fffbe8"/>
+    </g>
+
+    <!-- ====================== 双星门（出口） ====================== -->
+    <g>
+      <ellipse cx="1152" cy="636" rx="106" ry="18" fill="#ff6ad5" opacity=".3" filter="url(#blur14)"/>
+      <ellipse cx="1152" cy="636" rx="90" ry="14" fill="#53f0ff" opacity=".28" filter="url(#blur14)"/>
+      <path d="M1078 636 V512 Q1078 476 1114 476 H1190 Q1226 476 1226 512 V636 Z" fill="url(#portal)" opacity=".85"/>
+      <!-- 门内星点 -->
+      <g fill="#fff7ee">
+        <circle cx="1112" cy="540" r="2.4" opacity=".85"/><circle cx="1172" cy="520" r="2" opacity=".7"/>
+        <circle cx="1192" cy="566" r="2.6" opacity=".8"/><circle cx="1140" cy="590" r="2" opacity=".7"/>
+        <circle cx="1166" cy="606" r="1.8" opacity=".65"/><circle cx="1104" cy="590" r="1.8" opacity=".65"/>
+        <circle cx="1210" cy="530" r="1.8" opacity=".6"/>
+      </g>
+      <g fill="none" stroke-linecap="round" filter="url(#glow)">
+        <path d="M1070 638 V508 Q1070 468 1110 468 H1194 Q1234 468 1234 508 V638" stroke="#53f0ff" stroke-width="9"/>
+        <path d="M1096 636 V572" stroke="#ff9ae2" stroke-width="8"/>
+        <path d="M1208 636 V572" stroke="#8df2ff" stroke-width="8"/>
+      </g>
+      <circle cx="1114" cy="560" r="15" fill="none" stroke="#ffe2ee" stroke-width="4" filter="url(#glow)"/>
+      <circle cx="1114" cy="560" r="5.5" fill="#ff5c8a"/>
+      <circle cx="1190" cy="560" r="15" fill="none" stroke="#e6fdff" stroke-width="4" filter="url(#glow)"/>
+      <circle cx="1190" cy="560" r="5.5" fill="#3ee6ff"/>
+      <text x="1152" y="448" text-anchor="middle" font-family="'Microsoft YaHei UI','Microsoft YaHei','PingFang SC',sans-serif" font-size="30" font-weight="900" fill="#fff7ee" filter="url(#glow)">双星门</text>
+      <text x="1152" y="472" text-anchor="middle" font-family="Bahnschrift,'Arial Narrow',sans-serif" font-size="13" font-weight="800" letter-spacing="4" fill="#ffd27a">BOTH IN · TOGETHER</text>
+      <rect x="1066" y="634" width="176" height="8" rx="4" fill="#53f0ff" filter="url(#glow)"/>
+    </g>
+
+    <!-- ====================== 两位侠客 ====================== -->
+    <!-- P1 珊瑚粉：腾空跃向中平台 -->
+    <g transform="translate(470,396) scale(2.1)" filter="url(#glowSoft)">
+      <ellipse cx="4" cy="84" rx="44" ry="9" fill="#ff5c8a" opacity=".26"/>
+      <!-- 围巾 -->
+      <path d="M-14 8 C -36 0, -62 12, -96 2 C -78 26, -50 30, -24 18 Z" fill="url(#scarfPink)"/>
+      <path d="M-16 14 C -42 22, -66 32, -102 30 C -80 46, -48 40, -22 28 Z" fill="url(#scarfPink)" opacity=".62"/>
+      <!-- 背后短刃 -->
+      <path d="M-18 8 L -48 56" stroke="#ffd3e4" stroke-width="5" stroke-linecap="round" filter="url(#glow)"/>
+      <path d="M-13 2 L -22 12" stroke="#6d1238" stroke-width="8" stroke-linecap="round"/>
+      <!-- 后臂 -->
+      <path d="M-12 22 L -32 40" stroke="#8f1c49" stroke-width="9" stroke-linecap="round"/>
+      <!-- 后腿（拖后） -->
+      <path d="M-6 64 L -34 78" stroke="#8f1c49" stroke-width="12" stroke-linecap="round"/>
+      <path d="M-40 80 L -27 76" stroke="#ffb7d2" stroke-width="6" stroke-linecap="round"/>
+      <!-- 斗篷 -->
+      <path d="M-20 10 C -36 32, -34 58, -22 74 C -8 82, 14 80, 24 68 C 34 54, 32 28, 20 8 C 8 -4, -10 -4, -20 10 Z" fill="url(#suitPink)" stroke="#ffe2ee" stroke-width="1.2" stroke-opacity=".7"/>
+      <!-- 腰带 -->
+      <rect x="-23" y="40" width="46" height="7" rx="3" fill="#150a22"/>
+      <path d="M0 36 L5 43 L0 50 L-5 43 Z" fill="#ffe2ee"/>
+      <!-- 前腿（收起） -->
+      <path d="M12 64 L 34 74 L 44 60" fill="none" stroke="#ff5c8a" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M44 60 L 57 62" stroke="#ffe2ee" stroke-width="6" stroke-linecap="round"/>
+      <!-- 前臂前伸 -->
+      <path d="M18 18 L 40 2 L 48 12" fill="none" stroke="#ff7da6" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="49" cy="13" r="5" fill="#ffe2ee"/>
+      <!-- 头 -->
+      <g transform="translate(4,-6)">
+        <circle r="18" fill="url(#suitPink)"/>
+        <path d="M-15 -6 C -29 -28, -6 -31, 4 -21 C 12 -12, 12 -6, 8 -2 Z" fill="#ff7da6"/>
+        <path d="M-12 -22 C -8 -31, 0 -33, 3 -28" fill="none" stroke="#ffe2ee" stroke-width="2.4" stroke-linecap="round"/>
+        <rect x="-11" y="-7" width="29" height="13" rx="6" fill="#0a0716"/>
+        <rect x="2" y="-3.6" width="7" height="5" rx="2.5" fill="#ffe2ee" filter="url(#glow)"/>
+        <rect x="-7" y="-3.6" width="5.5" height="5" rx="2.5" fill="#ffe2ee" filter="url(#glow)"/>
+      </g>
+      <!-- 动势线 -->
+      <g stroke="#ff9cc0" stroke-width="1.8" stroke-linecap="round" opacity=".55">
+        <path d="M-64 58 L -96 66"/><path d="M-56 72 L -84 82"/><path d="M-46 46 L -74 52"/>
+      </g>
+    </g>
+
+    <!-- P2 电青：落在中平台，提灯奔向星门 -->
+    <g transform="translate(636,476) scale(2.0)" filter="url(#glowSoft)">
+      <ellipse cx="4" cy="80" rx="46" ry="9" fill="#3ee6ff" opacity=".24"/>
+      <!-- 围巾 -->
+      <path d="M-16 8 C -38 0, -64 14, -98 4 C -80 28, -50 32, -24 18 Z" fill="url(#scarfCyan)"/>
+      <path d="M-18 16 C -44 24, -68 34, -104 32 C -82 46, -48 42, -24 28 Z" fill="url(#scarfCyan)" opacity=".62"/>
+      <!-- 后臂 -->
+      <path d="M-12 24 L -30 42" stroke="#0c5f7c" stroke-width="9" stroke-linecap="round"/>
+      <!-- 后腿 -->
+      <path d="M-6 62 L -28 76 L -40 70" fill="none" stroke="#0c5f7c" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M-40 70 L -51 72" stroke="#d6fcff" stroke-width="6" stroke-linecap="round"/>
+      <!-- 斗篷 -->
+      <path d="M-20 10 C -36 32, -34 58, -22 74 C -8 82, 14 80, 24 68 C 34 54, 32 28, 20 8 C 8 -4, -10 -4, -20 10 Z" fill="url(#suitCyan)" stroke="#d6fcff" stroke-width="1.2" stroke-opacity=".7"/>
+      <!-- 腰带 -->
+      <rect x="-23" y="40" width="46" height="7" rx="3" fill="#071018"/>
+      <path d="M0 36 L5 43 L0 50 L-5 43 Z" fill="#d6fcff"/>
+      <!-- 前腿 -->
+      <path d="M10 64 L 28 77 L 40 71" fill="none" stroke="#3ee6ff" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M40 71 L 53 73" stroke="#e6feff" stroke-width="6" stroke-linecap="round"/>
+      <!-- 前臂提灯 -->
+      <path d="M18 20 L 34 30 L 47 26" fill="none" stroke="#62efff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+      <g transform="translate(60,22)">
+        <circle r="20" fill="#3ee6ff" opacity=".3" filter="url(#blur14)"/>
+        <path d="M0 -15 V-8" stroke="#08202b" stroke-width="3.4"/>
+        <circle r="10.5" fill="url(#lantern)" filter="url(#glow)"/>
+        <circle r="4.6" fill="#ffffff" opacity=".9"/>
+      </g>
+      <!-- 头 -->
+      <g transform="translate(4,-6)">
+        <circle r="18" fill="url(#suitCyan)"/>
+        <circle cx="-9" cy="-18" r="8" fill="#62efff"/>
+        <circle cx="13" cy="-14" r="4.6" fill="#e6feff"/>
+        <rect x="-11" y="-7" width="29" height="13" rx="6" fill="#080b18"/>
+        <rect x="2" y="-3.6" width="7" height="5" rx="2.5" fill="#e6feff" filter="url(#glow)"/>
+        <rect x="-7" y="-3.6" width="5.5" height="5" rx="2.5" fill="#e6feff" filter="url(#glow)"/>
+      </g>
+      <!-- 动势线 -->
+      <g stroke="#8df2ff" stroke-width="1.8" stroke-linecap="round" opacity=".5">
+        <path d="M-62 40 L -92 46"/><path d="M-56 56 L -84 64"/>
+      </g>
+    </g>
+
+    <!-- 落地光晕 / 脚踏光环 -->
+    <ellipse cx="676" cy="632" rx="46" ry="8" fill="#3ee6ff" opacity=".3" filter="url(#blur6)"/>
+
+    <!-- ====================== 前景雨丝 + 光点 ====================== -->
+    <g stroke="#cfefff" stroke-width="2" stroke-linecap="round" opacity=".28">
+      <path d="M80 420 L50 520"/><path d="M220 480 L190 580"/><path d="M1010 430 L980 530"/>
+      <path d="M1140 500 L1110 600"/><path d="M560 420 L530 520"/><path d="M1240 250 L1210 350"/>
+      <path d="M160 600 L130 700"/><path d="M420 560 L390 660"/><path d="M870 560 L840 660"/>
+      <path d="M720 380 L690 480"/><path d="M300 60 L270 160"/><path d="M1100 80 L1070 180"/>
+    </g>
+    <g filter="url(#glow)">
+      <circle cx="510" cy="470" r="3" fill="#ff9cc0" opacity=".8"/>
+      <circle cx="548" cy="560" r="2.4" fill="#ffe2ee" opacity=".7"/>
+      <circle cx="742" cy="574" r="2.6" fill="#8df2ff" opacity=".8"/>
+      <circle cx="910" cy="420" r="2.6" fill="#ffd27a" opacity=".8"/>
+      <circle cx="1040" cy="600" r="3" fill="#ff9ae2" opacity=".7"/>
+      <circle cx="360" cy="590" r="2.4" fill="#8df2ff" opacity=".7"/>
+      <circle cx="848" cy="372" r="2.4" fill="#ffd27a" opacity=".7"/>
+      <circle cx="1232" cy="610" r="2.6" fill="#8df2ff" opacity=".7"/>
+    </g>
+
+    <!-- ====================== 标题区 ====================== -->
+    <g>
+      <rect x="64" y="54" width="316" height="30" rx="15" fill="url(#pillGrad)" stroke="#ffd27a" stroke-opacity=".5" stroke-width="1.4"/>
+      <circle cx="84" cy="69" r="5" fill="#ffd27a" filter="url(#glow)"/>
+      <text x="98" y="74" font-family="Bahnschrift,'Arial Narrow','Arial Black',sans-serif" font-size="15" font-weight="800" letter-spacing="3.2" fill="#ffe2b0">DUO ARCADE · 06 · 长线区</text>
+
+      <!-- 标题：offsets 阴影 + 渐变 -->
+      <text x="68" y="194" font-family="'Microsoft YaHei UI','Microsoft YaHei','PingFang SC','Noto Sans SC','Heiti SC',sans-serif" font-weight="900" font-size="122" letter-spacing="6" fill="#2a0a3c" opacity=".9">霓虹双侠</text>
+      <text x="60" y="184" font-family="'Microsoft YaHei UI','Microsoft YaHei','PingFang SC','Noto Sans SC','Heiti SC',sans-serif" font-weight="900" font-size="122" letter-spacing="6" fill="url(#titleGrad)" stroke="#0b0620" stroke-width="9" paint-order="stroke" filter="url(#titleGlow)">霓虹双侠</text>
+      <!-- 标题下划线 -->
+      <path d="M64 208 H352" stroke="url(#edgeGrad)" stroke-width="4" stroke-linecap="round" filter="url(#glow)"/>
+      <path d="M368 208 H560" stroke="url(#edgeGrad)" stroke-width="2.4" stroke-linecap="round" opacity=".55"/>
+
+      <text x="68" y="256" font-family="Bahnschrift,'Arial Narrow','Arial Black',sans-serif" font-weight="900" font-size="38" letter-spacing="13" fill="url(#enGrad)" filter="url(#glowSoft)">NEON DUO</text>
+      <text x="68" y="296" font-family="'Microsoft YaHei UI','Microsoft YaHei','PingFang SC','Noto Sans SC',sans-serif" font-weight="700" font-size="18" letter-spacing="1.6" fill="#fff4e6" opacity=".9">你在左边拉我一把，我在右边替你挡风。</text>
+
+      <g>
+        <rect x="66" y="316" width="204" height="32" rx="16" fill="url(#pillGrad)" stroke="#ff6ad5" stroke-opacity=".55" stroke-width="1.4"/>
+        <circle cx="88" cy="332" r="5" fill="#ff6ad5" filter="url(#glow)"/>
+        <text x="102" y="337" font-family="'Microsoft YaHei UI','Microsoft YaHei','PingFang SC',sans-serif" font-weight="800" font-size="14" letter-spacing="1.4" fill="#ffd1ec">双人合作 · 本地自动存档</text>
+        <rect x="282" y="316" width="132" height="32" rx="16" fill="url(#pillGrad)" stroke="#53f0ff" stroke-opacity=".55" stroke-width="1.4"/>
+        <circle cx="304" cy="332" r="5" fill="#53f0ff" filter="url(#glow)"/>
+        <text x="318" y="337" font-family="'Microsoft YaHei UI','Microsoft YaHei','PingFang SC',sans-serif" font-weight="800" font-size="14" letter-spacing="1.4" fill="#c9fbff">3 个存档位</text>
+      </g>
+    </g>
+
+    <!-- 右上角 2P 徽章 -->
+    <g transform="translate(1172,36)">
+      <rect x="0" y="0" width="74" height="76" rx="20" fill="url(#pillGrad)" stroke="#ff6ad5" stroke-opacity=".7" stroke-width="2"/>
+      <text x="37" y="44" text-anchor="middle" font-family="Bahnschrift,'Arial Narrow','Arial Black',sans-serif" font-size="38" font-weight="900" fill="#fff4e6" filter="url(#glowSoft)">2P</text>
+      <text x="37" y="64" text-anchor="middle" font-family="'Microsoft YaHei UI','Microsoft YaHei',sans-serif" font-weight="800" font-size="11" letter-spacing="2" fill="#ff9ae2">并肩闯关</text>
+    </g>
+
+    <!-- 底部信息条 -->
+    <g>
+      <rect x="0" y="742" width="1280" height="58" fill="#04030f" opacity=".86"/>
+      <rect x="0" y="742" width="1280" height="2" fill="url(#edgeGrad)" opacity=".75"/>
+      <text x="64" y="778" font-family="Bahnschrift,'Arial Narrow',sans-serif" font-weight="700" font-size="17" letter-spacing="3" fill="#fff4e6" opacity=".9">CO-OP PLATFORMER · 6 STAGES · 3 SAVE SLOTS · LOCAL AUTO-SAVE</text>
+      <g transform="translate(1048,756)">
+        <rect x="0" y="0" width="168" height="30" rx="15" fill="#161033" stroke="#ffd27a" stroke-opacity=".5" stroke-width="1.4"/>
+        <circle cx="18" cy="15" r="5" fill="#ffd27a" filter="url(#glow)"/>
+        <text x="31" y="20" font-family="'Microsoft YaHei UI','Microsoft YaHei',sans-serif" font-weight="800" font-size="14" letter-spacing="1.6" fill="#ffe9c0">霓虹双侠 · 06</text>
+      </g>
+    </g>
+
+    <!-- 四角暗角 -->
+    <rect width="1280" height="800" fill="none" stroke="#02020a" stroke-width="0"/>
+    <path d="M0 0 H1280 V380 Q980 260 640 240 Q300 260 0 400 Z" fill="#03030f" opacity=".28"/>
+    <path d="M0 800 V640 Q260 720 640 720 Q1020 720 1280 620 V800 Z" fill="#02020a" opacity=".42"/>
+  </g>
+</svg>

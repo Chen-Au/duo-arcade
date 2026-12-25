@@ -1,0 +1,342 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#080518" />
+  <title>双人电玩街 · 万物皆可借 — 在线试玩 / 项目主页</title>
+  <meta name="description" content="双人电玩街：14 款 2D 局域网双人机台 + 3D 双人冒险《万物皆可借》。GitHub Pages 上可在线试玩 3D 冒险的本地分屏版（两只手柄，或 1 只手柄 + 键盘/鼠标）；完整联机版可在本地或服务器运行。" />
+  <link rel="icon" type="image/svg+xml" href="adventure/art/favicon.svg" />
+  <link rel="stylesheet" href="pages.css" />
+</head>
+<body>
+  <div class="bg" aria-hidden="true"><span class="bg__glow bg__glow--1"></span><span class="bg__glow bg__glow--2"></span><span class="bg__glow bg__glow--3"></span><span class="bg__stars"></span></div>
+
+  <header class="top">
+    <a class="brand" href="./" aria-label="双人电玩街 GitHub Pages 首页">
+      <span class="brand__mark" aria-hidden="true"><i></i><i></i></span>
+      <span class="brand__text"><b>双人电玩街</b><em>DUO ARCADE · 冒险剧场</em></span>
+    </a>
+    <nav class="nav" aria-label="页内导航">
+      <a href="#adventure">3D 冒险</a>
+      <a href="#arcade">2D 机台</a>
+      <a href="#run">本地运行</a>
+      <a class="nav__gh" href="https://github.com/Chen-Au/duo-arcade" target="_blank" rel="noopener">GitHub ↗</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- ============================ HERO ============================ -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero__copy">
+        <p class="eyebrow"><span class="eyebrow__dot"></span>GITHUB PAGES · 静态在线试玩<span class="eyebrow__tag">本地同屏</span></p>
+        <h1 id="hero-title"><span class="hero__small">双人电玩街</span>今晚，<br /><em>只为你俩</em>营业<span class="dot">。</span></h1>
+        <p class="hero__lead">14 款 2D 局域网双人机台，加上一部 3D 卡通双人冒险《万物皆可借》。<br />Pages 上可以先在线玩到 3D 冒险的<strong>本地分屏版</strong>（两只手柄，或 1 只手柄 + 键盘/鼠标）；完整联机版在本地/服务器上运行。</p>
+        <div class="hero__cta">
+          <a class="btn btn--gold btn--hero" href="adventure/">
+            <span class="btn__icon" aria-hidden="true">▶</span>
+            <span><b>在线试玩 3D 冒险</b><small>本地同屏 · 双手柄或单手柄 + 键盘 · 不用服务器</small></span>
+            <span class="btn__arrow" aria-hidden="true">→</span>
+          </a>
+          <a class="btn btn--glass" href="https://github.com/Chen-Au/duo-arcade" target="_blank" rel="noopener">
+            <span><b>查看完整源码</b><small>GitHub · 含 2D 机台与联机后端</small></span>
+            <span class="btn__arrow" aria-hidden="true">↗</span>
+          </a>
+        </div>
+        <ul class="hero__facts">
+          <li><b>15–20</b> 分钟 3D 章节</li>
+          <li><b>14</b> 款 2D 机台</li>
+          <li><b>PS4 / PS5</b> 手柄优先</li>
+          <li><b>0</b> 账号 / 下载 / 内购</li>
+        </ul>
+        <p class="hero__note"><span aria-hidden="true">ℹ</span> 在线试玩需要一台电脑/电视 + 两只手柄，或 1 只手柄 + 键盘/鼠标（PS4/PS5 或标准手柄）；<a href="#why">为什么不是整套上 Pages？</a></p>
+      </div>
+      <div class="hero__art">
+        <figure class="shot">
+          <img src="assets/adventure-split.png" width="1440" height="900" alt="《万物皆可借》本地同屏真实 3D 分屏画面：小取与小予各自视角" fetchpriority="high" />
+          <figcaption><span>ONLINE DEMO</span><b>万物皆可借 · 本地分屏实机画面</b></figcaption>
+        </figure>
+        <span class="sticker sticker--1">2P<small>并肩出发</small></span>
+        <span class="sticker sticker--2">3D<small>可互相整蛊</small></span>
+        <figure class="shot shot--small">
+          <img src="assets/home-entry.png" width="1180" height="394" alt="电玩街首页新增的冒险剧场入口" loading="lazy" />
+        </figure>
+      </div>
+    </section>
+
+    <!-- ============================ WHY ============================ -->
+    <section id="why" class="why" aria-labelledby="why-title">
+      <div class="section-head">
+        <p class="kicker">PAGES ≠ SERVER</p>
+        <h2 id="why-title">为什么不是<em>整套</em>搬到 GitHub Pages？</h2>
+        <p>GitHub Pages 只能托管静态文件：它不能运行 Node / Express，也不能维持 Socket.IO WebSocket 和写本地存档。所以这里把「不需要服务器」的部分做成了在线试玩，其余保留在完整版里。</p>
+      </div>
+      <div class="why__grid">
+        <article class="why-card why-card--ok">
+          <p class="why-card__tag"><span>✓</span> 在线可玩 · 已部署</p>
+          <h3>3D 双人冒险 · 本地同屏</h3>
+          <ul>
+            <li>《万物皆可借》第一章：三幕 + 星光弹弹球 + 终章，约 15–20 分钟</li>
+            <li>一台电脑/电视，左右分屏、各自第三人称镜头；两只手柄，或 1 只手柄 + 键盘/鼠标（键盘/鼠标当 P1，唯一手柄当 P2）</li>
+            <li>小取「借物性」/ 小予「予物性」，整章 114 步自动通关与人工测试</li>
+            <li>真实 3D 渲染、原创 WebAudio 音乐/音效，均由本地静态资源提供</li>
+          </ul>
+          <a class="inline-link" href="adventure/">进入 3D 冒险 →</a>
+        </article>
+        <article class="why-card why-card--no">
+          <p class="why-card__tag"><span>×</span> 需要完整 Node 服务</p>
+          <h3>2D 电玩街 + 所有局域网联机</h3>
+          <ul>
+            <li>14 款 2D 机台（霓虹冰球、墨潮对决、深夜食堂、星港守卫……）由服务器权威模拟</li>
+            <li>4 位暗号房间、二维码/邀请链接、Spectate/重赛、断线重连</li>
+            <li>3D 冒险的局域网双人（两台设备各自全屏、独立视角）</li>
+            <li>长线游戏的本地存档与双人玩家 ID</li>
+          </ul>
+          <a class="inline-link inline-link--muted" href="https://github.com/Chen-Au/duo-arcade#%E4%B8%80%E5%88%86%E9%92%9F%E5%BC%80%E7%8E%A9" target="_blank" rel="noopener">在本地/服务器启动完整版 →</a>
+        </article>
+      </div>
+    </section>
+
+    <!-- ============================ ADVENTURE ============================ -->
+    <section id="adventure" class="showcase" aria-labelledby="adv-title">
+      <div class="section-head">
+        <p class="kicker">FEATURED · 3D CO-OP ADVENTURE</p>
+        <h2 id="adv-title">万物皆可借 <em>BORROWED WONDERS</em></h2>
+        <p>小取负责「借」，小予负责「予」。一个人从气球、弹簧、冰棒、磁石上借来四种物性，另一个人把物性赋予云桥、弹跳板、冰桥和星灯——穿过打烊的借物铺、浮空夜市和星光钟楼。</p>
+      </div>
+      <div class="feature-grid">
+        <article class="feature"><span class="feature__no">01</span><h3>借来之物，皆有所用</h3><p>浮力让云桥浮起，弹力把队友和人一起弹上高架，滑力让冰桥滑进缺口，磁力把金属星吸进磁座。四种物性也能互相组合。</p></article>
+        <article class="feature"><span class="feature__no">02</span><h3>必须配合，也能互相整蛊</h3><p>小予可以把物性塞给队友：弹飞、滑走、飘远、被磁力吸走；小取可以「没收」队友身上的效果。低失败惩罚：掉下去 0.4 秒后回检查点。</p></article>
+        <article class="feature"><span class="feature__no">03</span><h3>三幕 + 竞技小游戏 + 终章</h3><p>借物铺 → 浮空夜市（星光弹弹球：先到 2 球或 50 秒领先者胜）→ 星光钟楼（四种物性点亮四盏星灯，风车重新转动）。</p></article>
+        <article class="feature"><span class="feature__no">04</span><h3>为电视和手柄而做</h3><p>PS4/PS5 标准映射：✕ 跳、□ 借/予、△ 切换、○ 互动、Options 暂停/继续，PS 几何按键图标、右摇杆镜头、震动调用。从大厅到重开、结算全程可手柄。</p></article>
+      </div>
+      <div class="gallery">
+        <figure class="gallery__item gallery__item--wide">
+          <img src="assets/adventure-split.png" width="1440" height="900" alt="本地同屏双手柄分屏的 3D 游戏画面" loading="lazy" />
+          <figcaption>本地同屏 · 左右分屏 · 各自独立镜头</figcaption>
+        </figure>
+        <figure class="gallery__item">
+          <img src="assets/adventure-lan-host.png" width="1440" height="900" alt="局域网双人模式下的 3D 游戏画面（房主视角）" loading="lazy" />
+          <figcaption>局域网双人 · 两台设备各看各的镜头（完整版）</figcaption>
+        </figure>
+        <figure class="gallery__item">
+          <img src="assets/adventure-market.png" width="1440" height="900" alt="浮空夜市关卡实际 3D 渲染画面" loading="lazy" />
+          <figcaption>第二幕 · 浮空夜市</figcaption>
+        </figure>
+        <figure class="gallery__item">
+          <img src="assets/adventure-tower.png" width="1440" height="900" alt="星光钟楼终章星灯亮起的 3D 画面" loading="lazy" />
+          <figcaption>第三幕 · 星光钟楼终章</figcaption>
+        </figure>
+      </div>
+      <div class="showcase__foot">
+        <div class="cta-panel">
+          <div><p class="kicker">PLAY IT NOW</p><h3>在线试玩《万物皆可借》本地同屏</h3><p>两只手柄，或 1 只手柄 + 键盘/鼠标（键盘/鼠标当 P1、唯一手柄当 P2）；打开后点「本地同屏」，按 ✕ 或点「开始冒险」出发。</p></div>
+          <a class="btn btn--gold" href="adventure/"><span><b>进入冒险剧场</b><small>GitHub Pages · 本地分屏版</small></span><span class="btn__arrow" aria-hidden="true">→</span></a>
+        </div>
+        <p class="fineprint">在线版不包含局域网房间；局域网双人 / 2D 机台请用下面的完整版启动方式。在线页面与源码中的《万物皆可借》为同款游戏；本地同屏由浏览器直接运行共享模拟。</p>
+      </div>
+    </section>
+
+    <!-- ============================ 2D ARCADE ============================ -->
+    <section id="arcade" class="arcade" aria-labelledby="arcade-title">
+      <div class="section-head">
+        <p class="kicker">FOURTEEN MACHINES · NEEDS SERVER</p>
+        <h2 id="arcade-title">2D 电玩街 <em>14 款机台</em></h2>
+        <p>长线区 3 款可存档冒险 + 短线区 11 款即开即玩；全部支持两台设备局域网联机、4 位暗号 / 二维码入座。它们由服务器权威驱动，因此只随完整版提供，不能在 GitHub Pages 上直接运行。</p>
+      </div>
+      <div class="games"><article class="game-card">
+        <div class="game-card__cover"><img src="assets/covers/neon-rink.svg" alt="霓虹冰球 封面" loading="lazy" width="1280" height="800" /></div>
+        <div class="game-card__body">
+          <p class="game-card__no">01 <em>短线区</em></p>
+          <h3>霓虹冰球</h3>
+          <p class="game-card__en">NEON RINK</p>
+          <p>攒满能量开超载，分裂球与冻结改写战局；每场还有一个随机场地事件。</p>
+          <p class="game-card__meta">气垫冰球 · 90 秒 / 先到 7 球 / 超载 + 场地事件</p>
+        </div>
+      </article>
+      <article class="game-card">
+        <div class="game-card__cover"><img src="assets/covers/ink-rush.svg" alt="墨潮对决 封面" loading="lazy" width="1280" height="800" /></div>
+        <div class="game-card__body">
+          <p class="game-card__no">02 <em>短线区</em></p>
+          <h3>墨潮对决</h3>
+          <p class="game-card__en">INK RUSH</p>
+          <p>三张地图、三种特殊武器、一个墨核；60 秒把夜街涂成你的颜色。</p>
+          <p class="game-card__meta">涂地射击 · 60 秒 / 65% 提前胜 / 3 地图 · 3 武器 · 墨核</p>
+        </div>
+      </article>
+      <article class="game-card">
+        <div class="game-card__cover"><img src="assets/covers/beat-duel.svg" alt="心跳节拍 封面" loading="lazy" width="1280" height="800" /></div>
+        <div class="game-card__body">
+          <p class="game-card__no">03 <em>短线区</em></p>
+          <h3>心跳节拍</h3>
+          <p class="game-card__en">BEAT DUEL</p>
+          <p>两首原创曲，按住那条会发烫的霓虹琴弦。</p>
+          <p class="game-card__meta">音乐节奏 · 约 73–80 秒 / 4 轨 / 2 首原创曲</p>
+        </div>
+      </article>
+      <article class="game-card">
+        <div class="game-card__cover"><img src="assets/covers/quick-draw.svg" alt="闪电拔枪 封面" loading="lazy" width="1280" height="800" /></div>
+        <div class="game-card__body">
+          <p class="game-card__no">04 <em>短线区</em></p>
+          <h3>闪电拔枪</h3>
+          <p class="game-card__en">QUICK DRAW</p>
+          <p>7 回合规则轮换：双枪连按、静音开火、赏金 2 分；攒专注开稳手，抢 4 项赏金目标。</p>
+          <p class="game-card__meta">反应对决 · 7 回合 / 先到 5 分 / 双枪·静音·赏金·逆风 / 稳手</p>
+        </div>
+      </article>
+      <article class="game-card">
+        <div class="game-card__cover"><img src="assets/covers/star-isles.svg" alt="星屿奇旅 封面" loading="lazy" width="1280" height="800" /></div>
+        <div class="game-card__body">
+          <p class="game-card__no">05 <em>长线区</em></p>
+          <h3>星屿奇旅</h3>
+          <p class="game-card__en">STAR ISLES</p>
+          <p>六座星屿之后，还有一座只属于两个人的终章试炼。</p>
+          <p class="game-card__meta">双人探险 · 7 座星屿 · 2 个新机关 · 星级评价</p>
+        </div>
+      </article>
+      <article class="game-card">
+        <div class="game-card__cover"><img src="assets/covers/neon-duo.svg" alt="霓虹双侠 封面" loading="lazy" width="1280" height="800" /></div>
+        <div class="game-card__body">
+          <p class="game-card__no">06 <em>长线区</em></p>
+          <h3>霓虹双侠</h3>
+          <p class="game-card__en">NEON DUO</p>
+          <p>夜市有敌人，天穹有巨像——但你们有彼此。</p>
+          <p class="game-card__meta">双人闯关 · 8 关 · 2 幕 · Boss 战 · 计时评价</p>
+        </div>
+      </article>
+      <article class="game-card">
+        <div class="game-card__cover"><img src="assets/covers/dumpling-home.svg" alt="团子小窝 封面" loading="lazy" width="1280" height="800" /></div>
+        <div class="game-card__body">
+          <p class="game-card__no">07 <em>长线区</em></p>
+          <h3>团子小窝</h3>
+          <p class="game-card__en">DUMPLING HOME</p>
+          <p>访客、商店、天赋和接接乐——把四周养成，过成一只团子的专属小日子。</p>
+          <p class="game-card__meta">双人养成 · 4 周 × 7 天 / 14 访客事件 / 8 结局 / 接接乐</p>
+        </div>
+      </article>
+      <article class="game-card">
+        <div class="game-card__cover"><img src="assets/covers/neon-drift.svg" alt="霓虹漂移 封面" loading="lazy" width="1280" height="800" /></div>
+        <div class="game-card__body">
+          <p class="game-card__no">08 <em>短线区</em></p>
+          <h3>霓虹漂移</h3>
+          <p class="game-card__en">NEON DRIFT</p>
+          <p>三条赛道、三种车型，漂移连击顶到Ⅲ档氮气；油渍、跳台与移动路障等你来踩。</p>
+          <p class="game-card__meta">双人赛车 · 3 圈 / 100 秒 / 3 赛道 × 3 车型</p>
+        </div>
+      </article>
+      <article class="game-card">
+        <div class="game-card__cover"><img src="assets/covers/echo-grid.svg" alt="回声灯阵 封面" loading="lazy" width="1280" height="800" /></div>
+        <div class="game-card__body">
+          <p class="game-card__no">09 <em>短线区</em></p>
+          <h3>回声灯阵</h3>
+          <p class="game-card__en">ECHO GRID</p>
+          <p>6×6 第三维回响：颜色、图案、回响三样合起来才看得见目标；换位、定格、角色互换与特殊砖。</p>
+          <p class="game-card__meta">双人解谜 · 6×6 / 7–8 回合 / 回响线索 / 换位·定格 / 可切经典</p>
+        </div>
+      </article>
+      <article class="game-card">
+        <div class="game-card__cover"><img src="assets/covers/neon-range.svg" alt="霓虹靶场 封面" loading="lazy" width="1280" height="800" /></div>
+        <div class="game-card__body">
+          <p class="game-card__no">10 <em>短线区</em></p>
+          <h3>霓虹靶场</h3>
+          <p class="game-card__en">NEON RANGE</p>
+          <p>六十秒，把整条街的灯都打亮。</p>
+          <p class="game-card__meta">双人射击 · 60 秒 / 三阶段 / 同分金靶加时</p>
+        </div>
+      </article>
+      <article class="game-card">
+        <div class="game-card__cover"><img src="assets/covers/style-lab.svg" alt="霓虹衣橱 封面" loading="lazy" width="1280" height="800" /></div>
+        <div class="game-card__body">
+          <p class="game-card__no">11 <em>短线区</em></p>
+          <h3>霓虹衣橱</h3>
+          <p class="game-card__en">STYLE LAB</p>
+          <p>评委就位，灵感卡翻开——今晚不只穿得对，还要穿得让人记住。</p>
+          <p class="game-card__meta">双人装扮 · 3 常规回合 + 终场大秀 / 每回合 45 秒 / 10 主题 / 3 评委</p>
+        </div>
+      </article>
+      <article class="game-card">
+        <div class="game-card__cover"><img src="assets/covers/night-kitchen.svg" alt="深夜食堂 封面" loading="lazy" width="1280" height="800" /></div>
+        <div class="game-card__body">
+          <p class="game-card__no">12 <em>短线区</em></p>
+          <h3>深夜食堂</h3>
+          <p class="game-card__en">NIGHT KITCHEN</p>
+          <p>把今晚，煮成一桌热腾腾的宵夜。</p>
+          <p class="game-card__meta">双人料理 · 3 个晚市 / 约 5–8 分钟</p>
+        </div>
+      </article>
+      <article class="game-card">
+        <div class="game-card__cover"><img src="assets/covers/starport-guard.svg" alt="星港守卫 封面" loading="lazy" width="1280" height="800" /></div>
+        <div class="game-card__body">
+          <p class="game-card__no">13 <em>短线区</em></p>
+          <h3>星港守卫</h3>
+          <p class="game-card__en">STARPORT GUARD</p>
+          <p>把星光，架成一条防线。</p>
+          <p class="game-card__meta">双人塔防 · 10 波 / 3 种塔 / 2 张地图 / 约 7–10 分钟</p>
+        </div>
+      </article>
+      <article class="game-card">
+        <div class="game-card__cover"><img src="assets/covers/neon-gambit.svg" alt="霓虹棋局 封面" loading="lazy" width="1280" height="800" /></div>
+        <div class="game-card__body">
+          <p class="game-card__no">14 <em>短线区</em></p>
+          <h3>霓虹棋局</h3>
+          <p class="game-card__en">NEON GAMBIT</p>
+          <p>两步棋，一张牌，一座金库。</p>
+          <p class="game-card__meta">回合策略 / 卡牌战棋 · 回合制 · 1V1 / 约 5–10 分钟</p>
+        </div>
+      </article></div>
+      <p class="arcade__note">↑ 封面来自完整版；完整游戏需 <a href="#run">本地启动</a> 或部署到支持 WebSocket 的 Node 主机。</p>
+    </section>
+
+    <!-- ============================ RUN ============================ -->
+    <section id="run" class="run" aria-labelledby="run-title">
+      <div class="section-head">
+        <p class="kicker">FULL VERSION · HOW TO RUN</p>
+        <h2 id="run-title">启动完整版 <em>（2D 街机 + 局域网 + 存档）</em></h2>
+      </div>
+      <div class="run__grid">
+        <article class="run-card">
+          <h3><span aria-hidden="true">🖥</span> 本地/局域网（最完整）</h3>
+          <ol>
+            <li>安装 <a href="https://nodejs.org/" target="_blank" rel="noopener">Node.js 24+</a>，下载/克隆仓库。</li>
+            <li>在项目根目录双击 <code>start.bat</code>；或终端执行：</li>
+          </ol>
+          <pre><code>npm install
+npm start</code></pre>
+          <p>打开终端显示的地址（默认 <code>http://localhost:3888</code>，被占用会自动顺延）。另一台设备连接同一 Wi-Fi，扫大厅二维码或输入 4 位暗号即可加入；2D 街机与 3D 冒险的局域网模式都能玩。</p>
+          <p class="run-card__note">本地存档写在开房电脑的 <code>server/data_local/saves.json</code>；2D 长线存档会自动保存双方昵称与玩家 ID。</p>
+        </article>
+        <article class="run-card">
+          <h3><span aria-hidden="true">☁</span> 公网完整联机（需要你的服务器账号）</h3>
+          <p>项目已带 <code>render.yaml</code> / <code>Dockerfile</code>，可部署到支持 WebSocket 的平台（Render、Railway、Fly.io 或自己的 VPS），同事/朋友用公网地址即可局域网式联机。</p>
+          <ol>
+            <li>把仓库部署到 <a href="https://render.com/" target="_blank" rel="noopener">Render</a>：New → Blueprint → 连接本仓库，按 <code>render.yaml</code> 创建 Web Service。</li>
+            <li>或任意支持 Node 24 + WebSocket 的主机：<code>npm ci --omit=dev && npm start</code>（平台会传 <code>PORT</code>）。</li>
+            <li>部署完成后，把 Pages 只当作展示/本地试玩页；完整联机用部署后的公网地址。</li>
+          </ol>
+          <p class="run-card__note">GitHub Pages 本身无法运行这些进程；这一步需要对应的云平台账号/服务器。部署细节见仓库 <a href="https://github.com/Chen-Au/duo-arcade/blob/main/docs/DEPLOYMENT.md" target="_blank" rel="noopener"><code>docs/DEPLOYMENT.md</code></a>。</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ============================ TECH ============================ -->
+    <section class="tech" aria-labelledby="tech-title">
+      <div class="section-head">
+        <p class="kicker">UNDER THE HOOD</p>
+        <h2 id="tech-title">复用的底子 <em>和新增的 3D 肌肉</em></h2>
+      </div>
+      <div class="tech__grid">
+        <div class="tech-card"><b>3D 冒险</b><p>Three.js 0.180（本地 vendor，无外网）、程序化卡通场景/角色/相机/粒子、共享确定性模拟 <code>shared/sim.js</code>、60Hz 服务端插件、WebAudio 合成音乐与 49 个音效。</p></div>
+        <div class="tech-card"><b>2D 街机</b><p>Node + Express + Socket.IO，服务器权威 tick、房间/暗号/二维码、3 存档位、14 款机台与 Season 2 深度机制。</p></div>
+        <div class="tech-card"><b>验证</b><p><code>npm test</code> 583/583；冒险剧场 51 项单测 + 纯手柄 30/30 + 局域网 27/27 + 完整通关 10/10 + 真实 3D 8/8；旧 2D E2E 23/23 与 14 卡冒烟 16/16。</p></div>
+        <div class="tech-card"><b>文档</b><p><a href="https://github.com/Chen-Au/duo-arcade/blob/main/README.md" target="_blank" rel="noopener">README</a> · <a href="https://github.com/Chen-Au/duo-arcade/blob/main/docs/adventure/README.md" target="_blank" rel="noopener">冒险剧场上手</a> · <a href="https://github.com/Chen-Au/duo-arcade/blob/main/docs/adventure/QA.md" target="_blank" rel="noopener">验收记录</a> · <a href="https://github.com/Chen-Au/duo-arcade/blob/main/docs/DEPLOYMENT.md" target="_blank" rel="noopener">部署指南</a></p></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="foot__brand"><span class="brand__mark" aria-hidden="true"><i></i><i></i></span><div><b>双人电玩街 · DUO ARCADE</b><p>今晚，借一点星光。</p></div></div>
+    <p class="foot__links"><a href="adventure/">在线试玩 3D 冒险</a><a href="https://github.com/Chen-Au/duo-arcade" target="_blank" rel="noopener">源码</a><a href="https://github.com/Chen-Au/duo-arcade/blob/main/docs/DEPLOYMENT.md" target="_blank" rel="noopener">部署</a><a href="https://github.com/Chen-Au/duo-arcade/blob/main/docs/adventure/QA.md" target="_blank" rel="noopener">QA</a></p>
+    <p class="foot__small">这是一个为两个人做的本地局域网游戏合集，无商业化、无账号、无内购。GitHub Pages 托管的是静态展示页与 3D 冒险本地同屏版；完整联机版请按上方说明启动。<br />手柄按键符号仅用于操作说明，PlayStation 为 Sony Interactive Entertainment 的商标；本项目与 Sony、Electronic Arts、Hazelight Studios 等无关联。</p>
+  </footer>
+</body>
+</html>

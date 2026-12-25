@@ -1,0 +1,384 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 800" width="1280" height="800" role="img" aria-labelledby="nr-title nr-desc">
+  <title id="nr-title">霓虹冰球 NEON RINK 机台封面</title>
+  <desc id="nr-desc">霓虹冰场上，一枚炽热光球拖着弧线飞向发光的能量球门，两块霓虹球拍一粉一青严阵以待。</desc>
+  <defs>
+    <radialGradient id="nr-bg" cx="50%" cy="40%" r="78%">
+      <stop offset="0" stop-color="#123f63"/>
+      <stop offset=".42" stop-color="#0a233f"/>
+      <stop offset=".78" stop-color="#071426"/>
+      <stop offset="1" stop-color="#030811"/>
+    </radialGradient>
+    <linearGradient id="nr-ice" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#12557a"/>
+      <stop offset=".35" stop-color="#0c3a59"/>
+      <stop offset=".7" stop-color="#082741"/>
+      <stop offset="1" stop-color="#051627"/>
+    </linearGradient>
+    <linearGradient id="nr-rail" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#ff4d78"/>
+      <stop offset=".48" stop-color="#fff4e6"/>
+      <stop offset="1" stop-color="#38f3ff"/>
+    </linearGradient>
+    <linearGradient id="nr-rail-v" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff4e6"/>
+      <stop offset="1" stop-color="#38f3ff"/>
+    </linearGradient>
+    <linearGradient id="nr-puck" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset=".45" stop-color="#b9f7ff"/>
+      <stop offset="1" stop-color="#38f3ff"/>
+    </linearGradient>
+    <linearGradient id="nr-trail" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0" stop-color="#ff4d78" stop-opacity="0"/>
+      <stop offset=".45" stop-color="#ff7d9d" stop-opacity=".7"/>
+      <stop offset=".8" stop-color="#fff4e6" stop-opacity=".9"/>
+      <stop offset="1" stop-color="#38f3ff"/>
+    </linearGradient>
+    <linearGradient id="nr-pad-p" x1="0" y1="0" x2=".8" y2="1">
+      <stop offset="0" stop-color="#ff9bb4"/>
+      <stop offset=".4" stop-color="#ff4d78"/>
+      <stop offset="1" stop-color="#a3123e"/>
+    </linearGradient>
+    <linearGradient id="nr-pad-c" x1="0" y1="0" x2=".8" y2="1">
+      <stop offset="0" stop-color="#bdf8ff"/>
+      <stop offset=".4" stop-color="#38f3ff"/>
+      <stop offset="1" stop-color="#0a6c93"/>
+    </linearGradient>
+    <radialGradient id="nr-gate" cx="50%" cy="50%" r="62%">
+      <stop offset="0" stop-color="#eaffff" stop-opacity=".95"/>
+      <stop offset=".4" stop-color="#38f3ff" stop-opacity=".75"/>
+      <stop offset=".8" stop-color="#1b5fae" stop-opacity=".35"/>
+      <stop offset="1" stop-color="#0a1c3c" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="nr-pinkglow" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#ff4d78" stop-opacity=".55"/>
+      <stop offset="1" stop-color="#ff4d78" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="nr-cyanglow" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#38f3ff" stop-opacity=".6"/>
+      <stop offset="1" stop-color="#38f3ff" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="nr-vignette" cx="50%" cy="48%" r="72%">
+      <stop offset=".55" stop-color="#000" stop-opacity="0"/>
+      <stop offset="1" stop-color="#000" stop-opacity=".6"/>
+    </radialGradient>
+
+    <pattern id="nr-dots" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(24)">
+      <circle cx="3" cy="3" r="2.1" fill="#38f3ff"/>
+    </pattern>
+    <pattern id="nr-dots-p" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(-18)">
+      <circle cx="3" cy="3" r="2" fill="#ff4d78"/>
+    </pattern>
+    <pattern id="nr-scan" width="4" height="4" patternUnits="userSpaceOnUse">
+      <rect width="4" height="1.4" fill="#000" opacity=".5"/>
+    </pattern>
+    <pattern id="nr-net" width="22" height="22" patternUnits="userSpaceOnUse" patternTransform="rotate(30)">
+      <path d="M0 0H22M0 0V22" stroke="#9ff6ff" stroke-width="1.4" opacity=".55"/>
+    </pattern>
+    <pattern id="nr-bulbs" width="34" height="14" patternUnits="userSpaceOnUse">
+      <circle cx="17" cy="7" r="3.2" fill="#fff4e6"/>
+    </pattern>
+
+    <filter id="nr-glow" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="9" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="nr-glow-soft" x="-80%" y="-80%" width="260%" height="260%">
+      <feGaussianBlur stdDeviation="18" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="nr-glow-pink" x="-80%" y="-80%" width="260%" height="260%">
+      <feGaussianBlur stdDeviation="14" result="b"/>
+      <feColorMatrix in="b" type="matrix" values="1 0 0 0 .1  0 .3 0 0 0  0 0 .4 0 0  0 0 0 1 0" result="c"/>
+      <feMerge><feMergeNode in="c"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="nr-glow-cyan" x="-80%" y="-80%" width="260%" height="260%">
+      <feGaussianBlur stdDeviation="14" result="b"/>
+      <feColorMatrix in="b" type="matrix" values=".3 0 0 0 0  0 .9 0 0 0  0 0 1 0 0  0 0 0 1 0" result="c"/>
+      <feMerge><feMergeNode in="c"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="nr-blur" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="5"/>
+    </filter>
+    <filter id="nr-blur14" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="14"/>
+    </filter>
+    <filter id="nr-grain" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" seed="17" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+      <feComponentTransfer><feFuncA type="linear" slope=".55"/></feComponentTransfer>
+    </filter>
+
+    <clipPath id="nr-frame"><rect width="1280" height="800"/></clipPath>
+    <clipPath id="nr-rink"><path d="M168 296 H1112 L1408 800 H-128 Z"/></clipPath>
+  </defs>
+
+  <g clip-path="url(#nr-frame)">
+    <!-- ===== SKY / ARENA ===== -->
+    <rect width="1280" height="800" fill="url(#nr-bg)"/>
+    <ellipse cx="240" cy="140" rx="380" ry="260" fill="url(#nr-pinkglow)"/>
+    <ellipse cx="1040" cy="120" rx="380" ry="260" fill="url(#nr-cyanglow)"/>
+    <rect x="0" y="0" width="640" height="330" fill="url(#nr-dots)" opacity=".38" mask="url(#nr-fade-tl)"/>
+    <mask id="nr-fade-tl">
+      <radialGradient id="nr-mask-tl" cx="0" cy="0" r="1">
+        <stop offset="0" stop-color="#fff"/>
+        <stop offset="1" stop-color="#000"/>
+      </radialGradient>
+      <rect x="0" y="0" width="660" height="340" fill="url(#nr-mask-tl)"/>
+    </mask>
+    <rect x="700" y="470" width="580" height="330" fill="url(#nr-dots-p)" opacity=".32"/>
+
+    <!-- arena spotlights -->
+    <g opacity=".5" filter="url(#nr-blur14)">
+      <path d="M170 -20 L60 330 L300 330 Z" fill="#ff4d78" opacity=".45"/>
+      <path d="M1110 -20 L980 330 L1230 330 Z" fill="#38f3ff" opacity=".4"/>
+    </g>
+    <!-- distant crowd bulbs rows -->
+    <g opacity=".55">
+      <rect x="286" y="150" width="708" height="10" fill="url(#nr-bulbs)" opacity=".75"/>
+      <rect x="316" y="176" width="648" height="10" fill="url(#nr-bulbs)" opacity=".45"/>
+      <rect x="250" y="204" width="780" height="10" fill="url(#nr-bulbs)" opacity=".28"/>
+    </g>
+    <!-- neon arch behind rink -->
+    <g fill="none" stroke-linecap="round">
+      <path d="M320 292 C 320 120 500 58 640 58 C 780 58 960 120 960 292" stroke="#ff4d78" stroke-width="7" opacity=".85" filter="url(#nr-glow-pink)"/>
+      <path d="M352 292 C 352 144 508 88 640 88 C 772 88 928 144 928 292" stroke="#fff4e6" stroke-width="3" opacity=".55"/>
+      <path d="M300 286 H980" stroke="#38f3ff" stroke-width="3" opacity=".55" stroke-dasharray="2 18"/>
+    </g>
+    <!-- hanging marquee star -->
+    <g transform="translate(640 170)">
+      <g fill="none" stroke="#fff4e6" stroke-width="3" opacity=".8">
+        <path d="M0 -74 V-48 M0 48 V74 M-74 0 H-48 M48 0 H74 M-52 -52 L-34 -34 M34 34 L52 52 M52 -52 L34 -34 M-34 34 L-52 52" stroke-linecap="round"/>
+      </g>
+      <circle r="40" fill="#0a1b30" stroke="#ff4d78" stroke-width="5" filter="url(#nr-glow-pink)"/>
+      <circle r="31" fill="none" stroke="#38f3ff" stroke-width="2" stroke-dasharray="3 6"/>
+      <text y="11" text-anchor="middle" font-family="Bahnschrift, 'Arial Narrow', sans-serif" font-weight="800" font-size="34" fill="#fff4e6" letter-spacing="1">2P</text>
+    </g>
+
+    <!-- ===== RINK ===== -->
+    <!-- boards back -->
+    <path d="M150 262 H1130 V306 H150 Z" fill="#0b1626"/>
+    <path d="M150 262 H1130" stroke="#ff4d78" stroke-width="8" filter="url(#nr-glow-pink)"/>
+    <path d="M150 274 H1130" stroke="#fff4e6" stroke-width="2.5" opacity=".7"/>
+    <rect x="176" y="282" width="928" height="14" fill="url(#nr-bulbs)" opacity=".8"/>
+    <!-- side boards -->
+    <path d="M150 262 L-120 800" stroke="#ff4d78" stroke-width="9" fill="none" opacity=".9" filter="url(#nr-glow-pink)"/>
+    <path d="M160 270 L-100 800" stroke="#fff4e6" stroke-width="2.5" fill="none" opacity=".5"/>
+    <path d="M1130 262 L1400 800" stroke="#38f3ff" stroke-width="9" fill="none" opacity=".9" filter="url(#nr-glow-cyan)"/>
+    <path d="M1120 270 L1380 800" stroke="#fff4e6" stroke-width="2.5" fill="none" opacity=".5"/>
+
+    <!-- ice -->
+    <path d="M168 296 H1112 L1408 800 H-128 Z" fill="url(#nr-ice)"/>
+    <g clip-path="url(#nr-rink)">
+      <!-- ice sheen -->
+      <ellipse cx="640" cy="420" rx="520" ry="150" fill="#38f3ff" opacity=".1" filter="url(#nr-blur14)"/>
+      <ellipse cx="420" cy="640" rx="360" ry="120" fill="#ff4d78" opacity=".12" filter="url(#nr-blur14)"/>
+      <ellipse cx="990" cy="590" rx="300" ry="130" fill="#38f3ff" opacity=".12" filter="url(#nr-blur14)"/>
+      <!-- perspective grid -->
+      <g stroke="#9ff6ff" stroke-width="1.6" opacity=".2" fill="none">
+        <path d="M640 296 L640 800"/>
+        <path d="M540 296 L120 800"/><path d="M740 296 L1160 800"/>
+        <path d="M500 296 L-160 800"/><path d="M780 296 L1440 800"/>
+        <path d="M300 380 H980"/><path d="M230 440 H1050"/><path d="M150 510 H1130"/><path d="M60 600 H1220"/><path d="M-60 720 H1340"/>
+      </g>
+      <!-- rink markings -->
+      <g fill="none">
+        <!-- center line -->
+        <path d="M640 300 V800" stroke="#fff4e6" stroke-width="6" opacity=".55" filter="url(#nr-glow-soft)"/>
+        <path d="M640 300 V800" stroke="#ff4d78" stroke-width="2.5" opacity=".8"/>
+        <!-- blue lines -->
+        <path d="M470 300 L360 800" stroke="#38f3ff" stroke-width="8" opacity=".5" filter="url(#nr-glow-soft)"/>
+        <path d="M810 300 L920 800" stroke="#38f3ff" stroke-width="8" opacity=".5" filter="url(#nr-glow-soft)"/>
+        <!-- goal lines -->
+        <path d="M268 300 L60 800" stroke="#ff4d78" stroke-width="4" opacity=".55"/>
+        <path d="M1012 300 L1220 800" stroke="#38f3ff" stroke-width="4" opacity=".55"/>
+        <!-- center circle -->
+        <ellipse cx="640" cy="512" rx="168" ry="52" stroke="#fff4e6" stroke-width="5" opacity=".55" filter="url(#nr-glow-soft)"/>
+        <ellipse cx="640" cy="512" rx="130" ry="38" stroke="#38f3ff" stroke-width="2.5" opacity=".65" stroke-dasharray="14 10"/>
+        <ellipse cx="640" cy="512" rx="34" ry="11" fill="#ff4d78" opacity=".85" filter="url(#nr-glow-pink)"/>
+        <!-- faceoff circles -->
+        <ellipse cx="330" cy="620" rx="100" ry="32" stroke="#ff4d78" stroke-width="3.5" opacity=".55"/>
+        <ellipse cx="950" cy="620" rx="100" ry="32" stroke="#38f3ff" stroke-width="3.5" opacity=".55"/>
+        <!-- goal creases -->
+        <path d="M60 800 C 190 720 250 620 250 520" stroke="#ff4d78" stroke-width="4" fill="none" opacity=".5"/>
+        <path d="M1220 800 C 1090 720 1030 620 1030 520" stroke="#38f3ff" stroke-width="4" fill="none" opacity=".5"/>
+      </g>
+      <!-- ice scratches -->
+      <g stroke="#d7fbff" stroke-width="1.4" opacity=".35" fill="none">
+        <path d="M120 710 L300 672"/><path d="M170 738 L410 694"/><path d="M820 730 L1010 690"/><path d="M880 760 L1100 716"/>
+        <path d="M470 668 L600 646"/><path d="M730 700 L870 672"/><path d="M240 540 L360 520"/><path d="M960 540 L1080 522"/>
+      </g>
+      <!-- curved shooting trail -->
+      <path d="M452 604 C 520 430 760 318 1040 448" fill="none" stroke="url(#nr-trail)" stroke-width="20" opacity=".55" filter="url(#nr-blur)" stroke-linecap="round"/>
+      <path d="M470 600 C 550 442 770 344 1036 456" fill="none" stroke="url(#nr-trail)" stroke-width="4" opacity=".9" stroke-dasharray="2 16" stroke-linecap="round"/>
+      <path d="M700 452 C 820 434 940 446 1030 482" fill="none" stroke="#fff4e6" stroke-width="3" opacity=".65" stroke-dasharray="16 12" stroke-linecap="round"/>
+    </g>
+
+    <!-- ===== GOALS ===== -->
+    <!-- left goal (pink, partially in frame) -->
+    <g transform="translate(96 480) skewY(24)" opacity=".95">
+      <rect x="-54" y="-100" width="108" height="200" rx="34" fill="#1a0a16" stroke="#ff4d78" stroke-width="8" filter="url(#nr-glow-pink)"/>
+      <rect x="-38" y="-82" width="76" height="164" rx="24" fill="url(#nr-net)" opacity=".5"/>
+      <rect x="-54" y="-100" width="108" height="200" rx="34" fill="none" stroke="#ffdbe5" stroke-width="2"/>
+    </g>
+    <!-- right goal (cyan) -->
+    <g transform="translate(1150 452) skewY(-24)">
+      <ellipse cx="-40" cy="0" rx="180" ry="130" fill="url(#nr-cyanglow)" opacity=".8"/>
+      <rect x="-62" y="-112" width="124" height="224" rx="40" fill="#06111f" stroke="#38f3ff" stroke-width="9" filter="url(#nr-glow-cyan)"/>
+      <rect x="-42" y="-92" width="84" height="184" rx="28" fill="url(#nr-gate)"/>
+      <rect x="-42" y="-92" width="84" height="184" rx="28" fill="url(#nr-net)" opacity=".55"/>
+      <rect x="-62" y="-112" width="124" height="224" rx="40" fill="none" stroke="#eaffff" stroke-width="2.5" opacity=".85"/>
+      <path d="M-94 -60 C -120 0 -120 0 -94 60" fill="none" stroke="#38f3ff" stroke-width="4" opacity=".7"/>
+      <path d="M-112 -90 C -156 0 -156 0 -112 90" fill="none" stroke="#38f3ff" stroke-width="3" opacity=".4" stroke-dasharray="6 10"/>
+    </g>
+    <!-- energy burst at goal mouth -->
+    <g transform="translate(1066 462)">
+      <circle r="96" fill="url(#nr-cyanglow)"/>
+      <g fill="none" stroke="#9ff6ff" stroke-width="3" opacity=".8" stroke-linecap="round">
+        <path d="M-70 0 H-26 M-58 -40 L-30 -20 M-58 40 L-30 20 M-32 -68 L-16 -36 M-32 68 L-16 36"/>
+      </g>
+      <circle r="42" fill="none" stroke="#fff4e6" stroke-width="2" opacity=".7" stroke-dasharray="4 8"/>
+      <g fill="#fff4e6" opacity=".9">
+        <path d="M-8 -30 L-2 -8 L-8 4 Z"/><circle cx="8" cy="-22" r="2.4"/><circle cx="14" cy="16" r="1.8"/>
+      </g>
+    </g>
+
+    <!-- ===== PADDLES ===== -->
+    <!-- cyan paddle (P2, far) -->
+    <g transform="translate(878 468)">
+      <ellipse cx="14" cy="20" rx="104" ry="86" fill="#000" opacity=".55" filter="url(#nr-blur14)"/>
+      <g transform="rotate(-16)">
+        <ellipse rx="82" ry="74" fill="#38f3ff" opacity=".32" filter="url(#nr-glow-cyan)"/>
+        <ellipse rx="76" ry="68" fill="url(#nr-pad-c)"/>
+        <ellipse rx="76" ry="68" fill="none" stroke="#f0ffff" stroke-width="3" opacity=".9"/>
+        <ellipse rx="58" ry="51" fill="#081724"/>
+        <ellipse rx="58" ry="51" fill="none" stroke="#38f3ff" stroke-width="6"/>
+        <ellipse cx="-8" cy="-8" rx="28" ry="25" fill="#38f3ff"/>
+        <ellipse cx="-15" cy="-16" rx="15" ry="12" fill="#eaffff" opacity=".9"/>
+        <path d="M-58 -34 A 68 61 0 0 1 24 -66" fill="none" stroke="#fff" stroke-width="5" opacity=".6" stroke-linecap="round"/>
+      </g>
+    </g>
+    <!-- pink paddle (P1, foreground) -->
+    <g transform="translate(398 626)">
+      <ellipse cx="22" cy="34" rx="128" ry="102" fill="#000" opacity=".6" filter="url(#nr-blur14)"/>
+      <g transform="rotate(-18)">
+        <ellipse rx="114" ry="102" fill="#ff4d78" opacity=".4" filter="url(#nr-glow-pink)"/>
+        <ellipse rx="106" ry="94" fill="url(#nr-pad-p)"/>
+        <ellipse rx="106" ry="94" fill="none" stroke="#ffe9ef" stroke-width="4" opacity=".9"/>
+        <ellipse rx="83" ry="73" fill="#170a16"/>
+        <ellipse rx="83" ry="73" fill="none" stroke="#ff4d78" stroke-width="8"/>
+        <ellipse cx="-12" cy="-12" rx="46" ry="41" fill="#ff4d78"/>
+        <ellipse cx="-26" cy="-26" rx="24" ry="20" fill="#ffd6e0" opacity=".9"/>
+        <path d="M-86 -52 A 100 89 0 0 1 36 -96" fill="none" stroke="#fff" stroke-width="7" opacity=".55" stroke-linecap="round"/>
+        <path d="M-58 70 A 92 82 0 0 0 70 58" fill="none" stroke="#ff9db4" stroke-width="3" opacity=".75" stroke-linecap="round"/>
+      </g>
+      <!-- speed arcs -->
+      <g fill="none" stroke="#ff8aa6" stroke-width="4" opacity=".55" stroke-linecap="round">
+        <path d="M-170 96 C -220 60 -230 0 -204 -44"/>
+        <path d="M-152 126 C -214 84 -236 10 -216 -40" opacity=".45"/>
+      </g>
+    </g>
+
+    <!-- ===== PUCK ===== -->
+    <g transform="translate(672 452)">
+      <ellipse cx="-102" cy="26" rx="128" ry="22" fill="#38f3ff" opacity=".2" filter="url(#nr-blur)"/>
+      <circle r="88" fill="url(#nr-cyanglow)" opacity=".9"/>
+      <!-- comet tail -->
+      <g fill="none" stroke-linecap="round">
+        <path d="M-22 6 C -120 36 -250 78 -360 150" stroke="#38f3ff" stroke-width="22" opacity=".35" filter="url(#nr-blur)"/>
+        <path d="M-24 0 C -130 26 -250 76 -356 148" stroke="#bffaff" stroke-width="9" opacity=".7"/>
+        <path d="M-16 -16 C -104 4 -190 34 -286 84" stroke="#ff4d78" stroke-width="7" opacity=".75"/>
+        <path d="M-30 20 C -96 48 -168 74 -230 110" stroke="#fff4e6" stroke-width="4" opacity=".7"/>
+        <path d="M-8 -6 C -66 -10 -120 -2 -176 16" stroke="#38f3ff" stroke-width="3" opacity=".8"/>
+      </g>
+      <!-- impact ring -->
+      <circle r="54" fill="none" stroke="#fff4e6" stroke-width="2.5" opacity=".65" stroke-dasharray="22 12"/>
+      <circle r="68" fill="none" stroke="#38f3ff" stroke-width="1.6" opacity=".5"/>
+      <!-- puck body -->
+      <circle r="37" fill="#0a1a2b" opacity=".9"/>
+      <circle r="33" fill="url(#nr-puck)" filter="url(#nr-glow)"/>
+      <circle r="33" fill="none" stroke="#fff" stroke-width="2.5" opacity=".95"/>
+      <circle r="23" fill="none" stroke="#ff4d78" stroke-width="3.5" opacity=".85"/>
+      <ellipse cx="-9" cy="-11" rx="12" ry="8" fill="#fff" opacity=".9"/>
+      <!-- sparks -->
+      <g fill="#fff4e6">
+        <path d="M-66 -58 L-56 -36 L-72 -44 Z" opacity=".9"/>
+        <path d="M-58 58 L-40 46 L-48 68 Z" opacity=".8"/>
+        <circle cx="-88" cy="-22" r="2.6"/><circle cx="-98" cy="40" r="2"/><circle cx="48" cy="-64" r="2.4"/>
+      </g>
+      <g fill="none" stroke="#38f3ff" stroke-width="2.2" opacity=".8" stroke-linecap="round">
+        <path d="M52 -30 L78 -44"/><path d="M58 8 L88 8"/><path d="M44 44 L64 62"/>
+      </g>
+      <!-- P1 tag pointing at pink paddle -->
+      <g transform="translate(-258 -150) rotate(-8)">
+        <rect x="-42" y="-21" width="84" height="42" rx="8" fill="#ff4d78" stroke="#1b0710" stroke-width="4"/>
+        <text y="8" text-anchor="middle" font-family="Bahnschrift, 'Arial Narrow', sans-serif" font-weight="800" font-size="26" fill="#1b0710" letter-spacing="1">P1</text>
+        <path d="M-4 22 L18 58" stroke="#ff4d78" stroke-width="4" fill="none"/>
+        <circle cx="20" cy="62" r="5" fill="#ff4d78" stroke="#1b0710" stroke-width="2"/>
+      </g>
+    </g>
+    <!-- P2 tag -->
+    <g transform="translate(962 384) rotate(6)">
+      <rect x="-42" y="-21" width="84" height="42" rx="8" fill="#38f3ff" stroke="#04141f" stroke-width="4"/>
+      <text y="8" text-anchor="middle" font-family="Bahnschrift, 'Arial Narrow', sans-serif" font-weight="800" font-size="26" fill="#04141f" letter-spacing="1">P2</text>
+      <path d="M-26 22 L-42 52" stroke="#38f3ff" stroke-width="4" fill="none"/>
+      <circle cx="-44" cy="56" r="5" fill="#38f3ff" stroke="#04141f" stroke-width="2"/>
+    </g>
+
+    <!-- ===== FOREGROUND DECOR ===== -->
+    <!-- ice shards / snow -->
+    <g fill="#d7fbff" opacity=".7">
+      <circle cx="520" cy="700" r="2.2"/><circle cx="560" cy="736" r="1.6"/><circle cx="760" cy="708" r="2"/><circle cx="810" cy="678" r="1.5"/>
+      <circle cx="330" cy="380" r="2"/><circle cx="470" cy="340" r="1.6"/><circle cx="930" cy="330" r="2"/>
+    </g>
+    <g fill="#fff4e6">
+      <path d="M980 250 l7 20 20 7 -20 7 -7 20 -7 -20 -20 -7 20 -7 z" opacity=".85"/>
+      <path d="M230 250 l4 11 11 4 -11 4 -4 11 -4 -11 -11 -4 11 -4 z" opacity=".7"/>
+      <path d="M1120 600 l5 14 14 5 -14 5 -5 14 -5 -14 -14 -5 14 -5 z" opacity=".6"/>
+    </g>
+
+    <!-- corner crop marks -->
+    <g stroke="#fff4e6" stroke-width="2.5" opacity=".55" fill="none">
+      <path d="M28 54 V28 H54 M1226 28 H1252 V54 M28 746 V772 H54 M1226 772 H1252 V746"/>
+    </g>
+
+    <!-- ===== TYPOGRAPHY / STAMPS ===== -->
+    <!-- top-left machine label -->
+    <g transform="translate(62 66)">
+      <rect x="0" y="-24" width="238" height="40" rx="20" fill="#07101d" stroke="#fff4e6" stroke-width="2" opacity=".9"/>
+      <circle cx="22" cy="-4" r="6" fill="#ff4d78"/>
+      <text x="38" y="3" font-family="Bahnschrift, 'Arial Narrow', sans-serif" font-weight="700" font-size="19" fill="#fff4e6" letter-spacing="2.5">DUO ARCADE · 01</text>
+    </g>
+    <!-- top-right round sticker -->
+    <g transform="translate(1136 98) rotate(9)">
+      <ellipse cx="6" cy="9" rx="74" ry="74" fill="#000" opacity=".45"/>
+      <circle r="72" fill="#fff4e6"/>
+      <circle r="72" fill="none" stroke="#1b0710" stroke-width="5"/>
+      <circle r="61" fill="none" stroke="#ff4d78" stroke-width="3" stroke-dasharray="6 6"/>
+      <text y="-10" text-anchor="middle" font-family="Bahnschrift, 'Arial Narrow', sans-serif" font-weight="800" font-size="19" fill="#ff4d78" letter-spacing="2">FIRST TO</text>
+      <text y="32" text-anchor="middle" font-family="Bahnschrift, 'Arial Narrow', sans-serif" font-weight="900" font-size="48" fill="#1b0710">7</text>
+      <path d="M-30 44 H30" stroke="#1b0710" stroke-width="2.5"/>
+      <text y="60" text-anchor="middle" font-family="'Microsoft YaHei UI', sans-serif" font-weight="700" font-size="14" fill="#1b0710" letter-spacing="3">先到七分</text>
+    </g>
+    <!-- lime powerup tag -->
+    <g transform="translate(70 702) rotate(-4)">
+      <rect x="0" y="-20" width="230" height="40" rx="6" fill="#d7ff4f" stroke="#10130a" stroke-width="4"/>
+      <text x="115" y="7" text-anchor="middle" font-family="Bahnschrift, 'Arial Narrow', sans-serif" font-weight="800" font-size="20" fill="#10130a" letter-spacing="1.5">POWER-UPS INSIDE</text>
+      <path d="M-14 -20 L0 -34" stroke="#d7ff4f" stroke-width="4"/>
+    </g>
+    <!-- footer print line -->
+    <g opacity=".8">
+      <path d="M62 752 H1218" stroke="#fff4e6" stroke-width="1.4" opacity=".5"/>
+      <text x="62" y="778" font-family="Bahnschrift, 'Arial Narrow', sans-serif" font-weight="700" font-size="16" fill="#fff4e6" letter-spacing="2.5">1V1 · 90 SEC · SUDDEN DEATH · NO MERCY</text>
+      <g transform="translate(1064 760)" fill="#fff4e6">
+        <rect x="0" y="0" width="4" height="20"/><rect x="7" y="0" width="2" height="20"/><rect x="12" y="0" width="5" height="20"/><rect x="20" y="0" width="2" height="20"/><rect x="25" y="0" width="3" height="20"/><rect x="31" y="0" width="6" height="20"/><rect x="40" y="0" width="2" height="20"/><rect x="45" y="0" width="4" height="20"/><rect x="52" y="0" width="2" height="20"/><rect x="57" y="0" width="5" height="20"/><rect x="65" y="0" width="2" height="20"/><rect x="70" y="0" width="3" height="20"/><rect x="76" y="0" width="6" height="20"/><rect x="85" y="0" width="2" height="20"/><rect x="90" y="0" width="4" height="20"/>
+        <text x="106" y="17" font-family="Bahnschrift, 'Arial Narrow', sans-serif" font-weight="700" font-size="18" letter-spacing="1">01 / 04</text>
+      </g>
+    </g>
+
+    <!-- ===== FINISHING ===== -->
+    <rect width="1280" height="800" fill="url(#nr-scan)" opacity=".22"/>
+    <rect width="1280" height="800" fill="url(#nr-vignette)"/>
+    <rect width="1280" height="800" filter="url(#nr-grain)" opacity=".13" style="mix-blend-mode:overlay"/>
+  </g>
+</svg>

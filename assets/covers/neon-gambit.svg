@@ -1,0 +1,516 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 800" width="1280" height="800" role="img" aria-labelledby="ng-title ng-desc">
+  <title id="ng-title">霓虹棋局 NEON GAMBIT 机台封面</title>
+  <desc id="ng-desc">午夜霓虹赌场里的玻璃棋盘：金粉两色发光棋子围住中央金核心，五乘五棋盘泛着紫金网格；左下是珊瑚粉手牌（护盾/闪现/过载），右下是筹码与骰子，金色灯轮在背后转动。</desc>
+  <defs>
+    <radialGradient id="ng-bg" cx="52%" cy="46%" r="78%">
+      <stop offset="0" stop-color="#3a1458" />
+      <stop offset=".4" stop-color="#220d38" />
+      <stop offset=".78" stop-color="#12081f" />
+      <stop offset="1" stop-color="#080410" />
+    </radialGradient>
+    <radialGradient id="ng-glow-gold" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#ffcf66" stop-opacity=".5" />
+      <stop offset=".5" stop-color="#ffb347" stop-opacity=".18" />
+      <stop offset="1" stop-color="#ffb347" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="ng-glow-purple" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#b07cff" stop-opacity=".42" />
+      <stop offset="1" stop-color="#b07cff" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="ng-glow-pink" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#ff5ca8" stop-opacity=".42" />
+      <stop offset="1" stop-color="#ff5ca8" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="ng-tile-p" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#3d1f7c" />
+      <stop offset="1" stop-color="#24124e" />
+    </linearGradient>
+    <linearGradient id="ng-tile-d" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1e1040" />
+      <stop offset="1" stop-color="#110a26" />
+    </linearGradient>
+    <linearGradient id="ng-tile-core" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#a12a6c" />
+      <stop offset=".55" stop-color="#5a1d6e" />
+      <stop offset="1" stop-color="#2c1248" />
+    </linearGradient>
+    <linearGradient id="ng-gold" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff3c4" />
+      <stop offset=".35" stop-color="#f6c453" />
+      <stop offset=".75" stop-color="#e08a2e" />
+      <stop offset="1" stop-color="#9a4a1c" />
+    </linearGradient>
+    <linearGradient id="ng-pink" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffd2e2" />
+      <stop offset=".35" stop-color="#ff7aac" />
+      <stop offset=".75" stop-color="#f03d84" />
+      <stop offset="1" stop-color="#8c1d52" />
+    </linearGradient>
+    <linearGradient id="ng-cyan" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#d8fbff" />
+      <stop offset=".35" stop-color="#5ce1f2" />
+      <stop offset=".75" stop-color="#1f9ed4" />
+      <stop offset="1" stop-color="#0c4c7c" />
+    </linearGradient>
+    <linearGradient id="ng-purple" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f1e4ff" />
+      <stop offset=".35" stop-color="#b07cff" />
+      <stop offset=".75" stop-color="#6d3be0" />
+      <stop offset="1" stop-color="#2e1570" />
+    </linearGradient>
+    <linearGradient id="ng-line" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ff5ca8" />
+      <stop offset=".5" stop-color="#ffcf66" />
+      <stop offset="1" stop-color="#5ce1f2" />
+    </linearGradient>
+    <linearGradient id="ng-card" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2a1550" />
+      <stop offset=".55" stop-color="#190c32" />
+      <stop offset="1" stop-color="#0c061b" />
+    </linearGradient>
+    <linearGradient id="ng-chip-g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffe7a6" />
+      <stop offset=".6" stop-color="#f6c453" />
+      <stop offset="1" stop-color="#b8741e" />
+    </linearGradient>
+    <linearGradient id="ng-chip-p" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffa6c8" />
+      <stop offset=".6" stop-color="#ff5ca8" />
+      <stop offset="1" stop-color="#a02462" />
+    </linearGradient>
+    <linearGradient id="ng-chip-v" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#d9c2ff" />
+      <stop offset=".6" stop-color="#b07cff" />
+      <stop offset="1" stop-color="#5a2ea6" />
+    </linearGradient>
+    <linearGradient id="ng-veil" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#080412" stop-opacity="0" />
+      <stop offset=".45" stop-color="#080412" stop-opacity=".82" />
+      <stop offset="1" stop-color="#06030d" stop-opacity=".97" />
+    </linearGradient>
+    <radialGradient id="ng-tl" cx="18%" cy="22%" r="56%">
+      <stop offset="0" stop-color="#06030d" stop-opacity=".76" />
+      <stop offset="1" stop-color="#06030d" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="ng-vig" cx="50%" cy="46%" r="72%">
+      <stop offset=".55" stop-color="#000" stop-opacity="0" />
+      <stop offset="1" stop-color="#000" stop-opacity=".62" />
+    </radialGradient>
+
+    <pattern id="ng-suit" width="64" height="64" patternUnits="userSpaceOnUse" patternTransform="rotate(18)">
+      <path d="M 32 14 l 16 20 -16 20 -16 -20 z" fill="none" stroke="#ffcf66" stroke-width="1.2" opacity=".35" />
+    </pattern>
+    <pattern id="ng-scan" width="4" height="4" patternUnits="userSpaceOnUse">
+      <rect width="4" height="1.4" fill="#000" opacity=".5" />
+    </pattern>
+
+    <filter id="ng-glow" x="-80%" y="-80%" width="260%" height="260%">
+      <feGaussianBlur stdDeviation="9" result="b" />
+      <feMerge><feMergeNode in="b" /><feMergeNode in="b" /><feMergeNode in="SourceGraphic" /></feMerge>
+    </filter>
+    <filter id="ng-glow-soft" x="-80%" y="-80%" width="260%" height="260%">
+      <feGaussianBlur stdDeviation="4.5" result="b" />
+      <feMerge><feMergeNode in="b" /><feMergeNode in="SourceGraphic" /></feMerge>
+    </filter>
+    <filter id="ng-bloom" x="-80%" y="-80%" width="260%" height="260%">
+      <feGaussianBlur stdDeviation="22" />
+    </filter>
+    <filter id="ng-blur" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="7" />
+    </filter>
+    <filter id="ng-grain" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency=".82" numOctaves="2" seed="1414" stitchTiles="stitch" />
+      <feColorMatrix type="saturate" values="0" />
+      <feComponentTransfer><feFuncA type="linear" slope=".6" /></feComponentTransfer>
+    </filter>
+
+    <clipPath id="ng-frame"><rect width="1280" height="800" /></clipPath>
+    <clipPath id="ng-board"><path d="M 298 412 L 690 174 L 1082 412 L 690 650 Z" /></clipPath>
+    <path id="ng-tile" d="M -78.4 0 L 0 -47.6 L 78.4 0 L 0 47.6 Z" />
+  </defs>
+
+  <g clip-path="url(#ng-frame)">
+    <!-- ===== 赌场背景 ===== -->
+    <rect width="1280" height="800" fill="url(#ng-bg)" />
+    <ellipse cx="690" cy="420" rx="470" ry="330" fill="url(#ng-glow-purple)" />
+    <ellipse cx="690" cy="420" rx="380" ry="250" fill="url(#ng-glow-gold)" opacity=".85" />
+    <ellipse cx="1240" cy="300" rx="260" ry="240" fill="url(#ng-glow-pink)" opacity=".7" />
+    <ellipse cx="60" cy="560" rx="260" ry="260" fill="url(#ng-glow-pink)" opacity=".45" />
+
+    <!-- 金色放射光 -->
+    <g transform="translate(690 412)" opacity=".5">
+      <g fill="#ffcf66" opacity=".08">
+        <path d="M0 0 L-700 -620 L-560 -660 Z" /><path d="M0 0 L-360 -720 L-240 -720 Z" /><path d="M0 0 L120 -740 L240 -720 Z" /><path d="M0 0 L560 -640 L680 -560 Z" /><path d="M0 0 L760 -200 L760 -80 Z" /><path d="M0 0 L760 160 L760 280 Z" /><path d="M0 0 L560 520 L460 600 Z" /><path d="M0 0 L-480 620 L-600 540 Z" /><path d="M0 0 L-760 160 L-760 40 Z" /><path d="M0 0 L-760 -220 L-700 -340 Z" />
+      </g>
+    </g>
+    <!-- 轮盘 / 同心环 -->
+    <g fill="none">
+      <circle cx="690" cy="412" r="356" stroke="#ffcf66" stroke-width="2" opacity=".2" stroke-dasharray="3 14" />
+      <circle cx="690" cy="412" r="398" stroke="#ff5ca8" stroke-width="1.6" opacity=".18" stroke-dasharray="30 26" />
+      <g opacity=".22" transform="translate(1150 350)">
+        <circle r="150" stroke="#ffcf66" stroke-width="3" />
+        <circle r="126" stroke="#ffcf66" stroke-width="1.6" />
+        <circle r="38" fill="#1a0c30" stroke="#ffcf66" stroke-width="3" />
+        <g stroke="#ffcf66" stroke-width="2">
+          <path d="M0 -126 V-38 M0 38 V126 M-126 0 H-38 M38 0 H126 M-89 -89 L-27 -27 M27 27 L89 89 M89 -89 L27 -27 M-27 27 L-89 89 M-116 -49 L-35 -15 M35 15 L116 49 M116 -49 L35 -15 M-35 15 L-116 49 M-49 -116 L-15 -35 M15 35 L49 116 M49 -116 L15 -35 M-15 35 L-49 116" />
+        </g>
+        <g fill="#ff5ca8" opacity=".8"><circle cx="0" cy="-126" r="7" /><circle cx="109" cy="63" r="6" /><circle cx="-109" cy="63" r="6" /></g>
+        <g fill="#ffcf66" opacity=".8"><circle cx="109" cy="-63" r="6" /><circle cx="-109" cy="-63" r="6" /></g>
+      </g>
+    </g>
+    <!-- 扑克花色 -->
+    <g font-family="'Segoe UI Symbol', 'Arial Unicode MS', 'Arial', sans-serif" font-weight="700" text-anchor="middle">
+      <text x="1130" y="278" font-size="116" fill="#ffcf66" opacity=".14">♦</text>
+      <text x="106" y="566" font-size="116" fill="#ff5ca8" opacity=".15">♥</text>
+      <text x="478" y="114" font-size="84" fill="#b07cff" opacity=".14">♠</text>
+      <text x="1232" y="560" font-size="86" fill="#5ce1f2" opacity=".12">♣</text>
+    </g>
+    <!-- 光斑 -->
+    <g fill="#ffcf66">
+      <circle cx="890" cy="150" r="3" opacity=".8" /><circle cx="470" cy="180" r="2.4" opacity=".7" /><circle cx="1090" cy="590" r="2.6" opacity=".7" /><circle cx="150" cy="440" r="2.4" opacity=".6" />
+      <path d="M 1108 186 l 5 13 13 5 -13 5 -5 13 -5 -13 -13 -5 13 -5 z" opacity=".85" />
+      <path d="M 260 250 l 4 11 11 4 -11 4 -4 11 -4 -11 -11 -4 11 -4 z" opacity=".7" />
+      <path d="M 616 122 l 4 10 10 4 -10 4 -4 10 -4 -10 -10 -4 10 -4 z" opacity=".8" />
+      <path d="M 1000 632 l 4 10 10 4 -10 4 -4 10 -4 -10 -10 -4 10 -4 z" opacity=".7" />
+    </g>
+    <g fill="#5ce1f2"><circle cx="460" cy="640" r="2.6" opacity=".7" /><circle cx="980" cy="150" r="2.2" opacity=".7" /><circle cx="590" cy="460" r="2" opacity=".7" /></g>
+    <!-- 顶部跑马灯串 -->
+    <g fill="none">
+      <path d="M -10 26 Q 200 120 430 58" stroke="#2a1220" stroke-width="4" />
+      <path d="M 850 58 Q 1080 120 1290 26" stroke="#2a1220" stroke-width="4" />
+      <path d="M -10 26 Q 200 120 430 58" stroke="#ffcf66" stroke-width="9" stroke-linecap="round" stroke-dasharray="1 40" filter="url(#ng-glow-soft)" />
+      <path d="M 850 58 Q 1080 120 1290 26" stroke="#ffcf66" stroke-width="9" stroke-linecap="round" stroke-dasharray="1 40" filter="url(#ng-glow-soft)" />
+    </g>
+
+    <!-- ===== 玻璃棋盘 ===== -->
+    <g>
+      <ellipse cx="690" cy="446" rx="440" ry="250" fill="#ffcf66" opacity=".14" filter="url(#ng-bloom)" />
+      <!-- 底座厚度 -->
+      <path d="M 298 432 L 690 194 L 1082 432 L 690 670 Z" fill="#1a0b34" stroke="#0a0614" stroke-width="9" stroke-linejoin="round" />
+      <path d="M 316 434 L 690 208 L 1064 434 L 690 656 Z" fill="none" stroke="#ffcf66" stroke-width="2" opacity=".38" />
+      <path d="M 298 432 L 690 194" stroke="#ffe7a6" stroke-width="3" opacity=".5" />
+      <path d="M 1082 432 L 690 670" stroke="#ff5ca8" stroke-width="3.5" opacity=".7" />
+
+      <!-- 格子 -->
+      <g stroke="#0a0614" stroke-width="4" stroke-linejoin="round">
+        <use href="#ng-tile" x="376.4" y="412" fill="url(#ng-tile-p)" /><use href="#ng-tile" x="454.8" y="459.6" fill="url(#ng-tile-d)" /><use href="#ng-tile" x="533.2" y="507.2" fill="url(#ng-tile-p)" /><use href="#ng-tile" x="611.6" y="554.8" fill="url(#ng-tile-d)" /><use href="#ng-tile" x="690" y="602.4" fill="url(#ng-tile-p)" />
+        <use href="#ng-tile" x="454.8" y="364.4" fill="url(#ng-tile-d)" /><use href="#ng-tile" x="533.2" y="412" fill="url(#ng-tile-p)" /><use href="#ng-tile" x="611.6" y="459.6" fill="url(#ng-tile-d)" /><use href="#ng-tile" x="690" y="507.2" fill="url(#ng-tile-p)" /><use href="#ng-tile" x="768.4" y="554.8" fill="url(#ng-tile-d)" />
+        <use href="#ng-tile" x="533.2" y="316.8" fill="url(#ng-tile-p)" /><use href="#ng-tile" x="611.6" y="364.4" fill="url(#ng-tile-d)" /><use href="#ng-tile" x="690" y="412" fill="url(#ng-tile-core)" /><use href="#ng-tile" x="768.4" y="459.6" fill="url(#ng-tile-d)" /><use href="#ng-tile" x="846.8" y="507.2" fill="url(#ng-tile-p)" />
+        <use href="#ng-tile" x="611.6" y="269.2" fill="url(#ng-tile-d)" /><use href="#ng-tile" x="690" y="316.8" fill="url(#ng-tile-p)" /><use href="#ng-tile" x="768.4" y="364.4" fill="url(#ng-tile-d)" /><use href="#ng-tile" x="846.8" y="412" fill="url(#ng-tile-p)" /><use href="#ng-tile" x="925.2" y="459.6" fill="url(#ng-tile-d)" />
+        <use href="#ng-tile" x="690" y="221.6" fill="url(#ng-tile-p)" /><use href="#ng-tile" x="768.4" y="269.2" fill="url(#ng-tile-d)" /><use href="#ng-tile" x="846.8" y="316.8" fill="url(#ng-tile-p)" /><use href="#ng-tile" x="925.2" y="364.4" fill="url(#ng-tile-d)" /><use href="#ng-tile" x="1003.6" y="412" fill="url(#ng-tile-p)" />
+      </g>
+      <!-- 棋盘点亮（P1/P2 落点） -->
+      <g fill="none" stroke-width="3.5" filter="url(#ng-glow-soft)">
+        <path d="M 454.8 412 L 533.2 364.4 L 611.6 412 L 533.2 459.6 Z" stroke="#ff5ca8" opacity=".85" />
+        <path d="M 768.4 316.8 L 846.8 269.2 L 925.2 316.8 L 846.8 364.4 Z" stroke="#5ce1f2" opacity=".85" />
+        <path d="M 690 316.8 L 768.4 364.4 L 690 412 L 611.6 364.4 Z" stroke="#ffcf66" opacity=".55" />
+      </g>
+
+      <!-- 玻璃反光 -->
+      <g clip-path="url(#ng-board)">
+        <rect width="1280" height="800" fill="url(#ng-suit)" opacity=".35" />
+        <path d="M 250 420 L 700 150 L 790 170 L 340 440 Z" fill="#fff" opacity=".09" />
+        <path d="M 560 470 L 1010 200 L 1060 230 L 610 500 Z" fill="#fff" opacity=".06" />
+        <path d="M 700 640 L 1090 420 L 1090 470 L 700 690 Z" fill="#5ce1f2" opacity=".07" />
+        <ellipse cx="690" cy="412" rx="330" ry="150" fill="#ffcf66" opacity=".08" />
+      </g>
+
+      <!-- 霓虹网格线 -->
+      <g stroke="url(#ng-line)" stroke-width="2.2" opacity=".6">
+        <path d="M 298 412 L 690 650 M 376.4 364.4 L 768.4 602.4 M 454.8 316.8 L 846.8 554.8 M 533.2 269.2 L 925.2 507.2 M 611.6 221.6 L 1003.6 459.6 M 690 174 L 1082 412" />
+        <path d="M 298 412 L 690 174 M 376.4 459.6 L 768.4 221.6 M 454.8 507.2 L 846.8 269.2 M 533.2 554.8 L 925.2 316.8 M 611.6 602.4 L 1003.6 364.4 M 690 650 L 1082 412" />
+      </g>
+      <!-- 外框 -->
+      <path d="M 298 412 L 690 174 L 1082 412 L 690 650 Z" fill="none" stroke="#ffcf66" stroke-width="7" stroke-linejoin="round" filter="url(#ng-glow-soft)" />
+      <path d="M 298 412 L 690 174 L 1082 412 L 690 650 Z" fill="none" stroke="#fff4e6" stroke-width="2.4" stroke-linejoin="round" opacity=".8" />
+      <path d="M 318 412 L 690 196 L 1062 412 L 690 628 Z" fill="none" stroke="#ff5ca8" stroke-width="2" opacity=".55" stroke-dasharray="8 8" />
+      <!-- 四角宝石 -->
+      <g fill="#ffcf66" stroke="#0a0614" stroke-width="4">
+        <path d="M 298 398 l 14 14 -14 14 -14 -14 z" /><path d="M 690 160 l 14 14 -14 14 -14 -14 z" /><path d="M 1082 398 l 14 14 -14 14 -14 -14 z" /><path d="M 690 636 l 14 14 -14 14 -14 -14 z" />
+      </g>
+      <g fill="#ff5ca8" stroke="#0a0614" stroke-width="3">
+        <path d="M 382 412 l 8 8 -8 8 -8 -8 z" /><path d="M 998 412 l 8 8 -8 8 -8 -8 z" />
+      </g>
+    </g>
+
+    <!-- ===== 棋子 ===== -->
+    <!-- P2 守卫（青蓝盾） -->
+    <g transform="translate(846.8 316.8)">
+      <ellipse cx="0" cy="10" rx="46" ry="18" fill="#000" opacity=".5" filter="url(#ng-blur)" />
+      <ellipse cx="0" cy="6" rx="38" ry="15" fill="#0c0618" stroke="#0a0614" stroke-width="5" />
+      <ellipse cx="0" cy="3" rx="31" ry="11" fill="none" stroke="#5ce1f2" stroke-width="3.4" filter="url(#ng-glow-soft)" />
+      <path d="M 0 -92 C 24 -84 37 -68 37 -46 C 37 -22 20 -2 0 12 C -20 -2 -37 -22 -37 -46 C -37 -68 -24 -84 0 -92 Z" fill="url(#ng-cyan)" stroke="#0a0614" stroke-width="7" stroke-linejoin="round" />
+      <path d="M 0 -78 C 16 -72 25 -60 25 -45 C 25 -28 14 -12 0 0 C -14 -12 -25 -28 -25 -45 C -25 -60 -16 -72 0 -78 Z" fill="none" stroke="#fff4e6" stroke-width="2.6" opacity=".65" />
+      <path d="M 0 -62 L 15 -44 L 0 -24 L -15 -44 Z" fill="#fff4e6" stroke="#0a0614" stroke-width="4" />
+      <path d="M -2 -56 L 6 -46 L -4 -36 L -6 -44 Z" fill="#1f9ed4" opacity=".8" />
+      <circle cx="-22" cy="-58" r="4" fill="#fff" opacity=".7" />
+      <path d="M -32 8 l 9 5 9 -5 9 5 9 -5 9 5 9 -5 9 5" fill="none" stroke="#0a0614" stroke-width="4" stroke-linejoin="round" opacity="0" />
+    </g>
+    <!-- P2 哨兵（紫塔独眼） -->
+    <g transform="translate(925.2 364.4)">
+      <ellipse cx="0" cy="10" rx="44" ry="17" fill="#000" opacity=".5" filter="url(#ng-blur)" />
+      <ellipse cx="0" cy="6" rx="37" ry="14" fill="#0c0618" stroke="#0a0614" stroke-width="5" />
+      <ellipse cx="0" cy="3" rx="30" ry="10" fill="none" stroke="#b07cff" stroke-width="3.4" filter="url(#ng-glow-soft)" />
+      <path d="M -22 8 C -22 -20 -14 -38 -14 -54 H 14 C 14 -38 22 -20 22 8 Z" fill="url(#ng-purple)" stroke="#0a0614" stroke-width="7" stroke-linejoin="round" />
+      <ellipse cx="0" cy="-50" rx="26" ry="9" fill="#ffcf66" stroke="#0a0614" stroke-width="5" />
+      <path d="M -12 -58 L -22 -92 L -4 -70 Z M 12 -58 L 22 -92 L 4 -70 Z M 0 -60 L 0 -104 L 8 -70 Z" fill="url(#ng-purple)" stroke="#0a0614" stroke-width="5" stroke-linejoin="round" />
+      <circle cx="0" cy="-72" r="23" fill="#140a30" stroke="#0a0614" stroke-width="6" />
+      <circle cx="0" cy="-72" r="16" fill="none" stroke="#5ce1f2" stroke-width="3" filter="url(#ng-glow-soft)" />
+      <circle cx="0" cy="-72" r="9" fill="#5ce1f2" />
+      <circle cx="0" cy="-72" r="4" fill="#0a0614" />
+      <circle cx="-4" cy="-76" r="2.4" fill="#fff" />
+      <ellipse cx="0" cy="-72" rx="40" ry="13" fill="none" stroke="#5ce1f2" stroke-width="2.4" opacity=".7" stroke-dasharray="7 7" />
+    </g>
+    <!-- P1 突击（珊瑚粉刃） -->
+    <g transform="translate(533.2 412)">
+      <ellipse cx="0" cy="10" rx="46" ry="18" fill="#000" opacity=".5" filter="url(#ng-blur)" />
+      <ellipse cx="0" cy="6" rx="38" ry="15" fill="#0c0618" stroke="#0a0614" stroke-width="5" />
+      <ellipse cx="0" cy="3" rx="31" ry="11" fill="none" stroke="#ff5ca8" stroke-width="3.4" filter="url(#ng-glow-soft)" />
+      <path d="M -24 6 C -22 -18 -14 -32 6 -46 L 34 -96 L 22 -34 L 30 4 Z" fill="url(#ng-pink)" stroke="#0a0614" stroke-width="7" stroke-linejoin="round" />
+      <path d="M -8 -24 L 6 -42 L 22 -80 L 14 -36 Z" fill="#ffe1ee" opacity=".65" />
+      <circle cx="4" cy="-28" r="8" fill="#fff4e6" stroke="#0a0614" stroke-width="4" />
+      <circle cx="4" cy="-28" r="3" fill="#ff5ca8" />
+      <path d="M -22 8 H 26" stroke="#ffb8d2" stroke-width="3" opacity=".6" />
+      <path d="M 34 -96 l 7 14 14 7 -14 7 -7 14 -7 -14 -14 -7 14 -7 z" fill="#fff4e6" opacity=".9" />
+    </g>
+    <!-- P1 守卫（玫瑰盾） -->
+    <g transform="translate(611.6 459.6)">
+      <ellipse cx="0" cy="10" rx="44" ry="17" fill="#000" opacity=".5" filter="url(#ng-blur)" />
+      <ellipse cx="0" cy="6" rx="37" ry="14" fill="#0c0618" stroke="#0a0614" stroke-width="5" />
+      <ellipse cx="0" cy="3" rx="30" ry="10" fill="none" stroke="#ff7aac" stroke-width="3.4" filter="url(#ng-glow-soft)" />
+      <path d="M 0 -88 C 22 -80 35 -66 35 -44 C 35 -22 19 -4 0 8 C -19 -4 -35 -22 -35 -44 C -35 -66 -22 -80 0 -88 Z" fill="url(#ng-pink)" stroke="#0a0614" stroke-width="7" stroke-linejoin="round" />
+      <path d="M 0 -74 C 15 -68 23 -58 23 -43 C 23 -27 13 -12 0 -2 C -13 -12 -23 -27 -23 -43 C -23 -58 -15 -68 0 -74 Z" fill="none" stroke="#fff4e6" stroke-width="2.6" opacity=".65" />
+      <path d="M 0 -62 l 7 15 16 2 -12 11 3 16 -14 -8 -14 8 3 -16 -12 -11 16 -2 z" fill="#ffcf66" stroke="#0a0614" stroke-width="4" stroke-linejoin="round" />
+      <circle cx="-21" cy="-56" r="4" fill="#fff" opacity=".7" />
+    </g>
+    <!-- 中央金核心 -->
+    <g transform="translate(690 412)">
+      <ellipse cx="0" cy="16" rx="64" ry="26" fill="#ffcf66" opacity=".38" filter="url(#ng-bloom)" />
+      <ellipse cx="0" cy="14" rx="44" ry="17" fill="#0c0618" stroke="#0a0614" stroke-width="5" />
+      <ellipse cx="0" cy="10" rx="36" ry="13" fill="none" stroke="#ffcf66" stroke-width="4" filter="url(#ng-glow-soft)" />
+      <path d="M -26 6 C -30 -12 -22 -28 -18 -38 H 18 C 22 -28 30 -12 26 6 Z" fill="url(#ng-gold)" stroke="#0a0614" stroke-width="7" stroke-linejoin="round" />
+      <ellipse cx="0" cy="-38" rx="24" ry="9" fill="#ffe7a6" stroke="#0a0614" stroke-width="5" />
+      <path d="M 0 -128 L 30 -92 L 42 -52 L 24 -22 L 0 -10 L -24 -22 L -42 -52 L -30 -92 Z" fill="url(#ng-gold)" stroke="#0a0614" stroke-width="7" stroke-linejoin="round" />
+      <path d="M 0 -128 L 12 -56 L 0 -22 L -12 -56 Z" fill="#fff3c4" opacity=".55" />
+      <path d="M -30 -92 L -12 -56 L -24 -22 M 30 -92 L 12 -56 L 24 -22" fill="none" stroke="#9a4a1c" stroke-width="3" opacity=".7" />
+      <path d="M 0 -72 l 8 -16 8 16 16 8 -16 8 -8 16 -8 -16 -16 -8 z" fill="#fff4e6" stroke="#0a0614" stroke-width="3.4" />
+      <ellipse cx="0" cy="-52" rx="62" ry="20" fill="none" stroke="#ffcf66" stroke-width="3" opacity=".85" transform="rotate(-16 0 -52)" />
+      <ellipse cx="0" cy="-52" rx="76" ry="26" fill="none" stroke="#ff5ca8" stroke-width="2" opacity=".55" stroke-dasharray="7 8" transform="rotate(14 0 -52)" />
+      <g fill="#fff4e6">
+        <path d="M 56 -112 l 5 12 12 5 -12 5 -5 12 -5 -12 -12 -5 12 -5 z" opacity=".9" />
+        <path d="M -64 -92 l 4 10 10 4 -10 4 -4 10 -4 -10 -10 -4 10 -4 z" opacity=".8" />
+      </g>
+    </g>
+
+    <!-- 棋子小标签 -->
+    <g font-family="'Microsoft YaHei UI', 'Microsoft YaHei', sans-serif" font-weight="900" font-size="12" text-anchor="middle">
+      <g transform="translate(533.2 478)">
+        <rect x="-26" y="-13" width="52" height="24" rx="12" fill="#ff5ca8" stroke="#0a0614" stroke-width="3" />
+        <text y="5" fill="#0a0614">突击</text>
+      </g>
+      <g transform="translate(925.2 436)">
+        <rect x="-26" y="-13" width="52" height="24" rx="12" fill="#b07cff" stroke="#0a0614" stroke-width="3" />
+        <text y="5" fill="#0a0614">哨兵</text>
+      </g>
+      <g transform="translate(846.8 388)">
+        <rect x="-26" y="-13" width="52" height="24" rx="12" fill="#5ce1f2" stroke="#0a0614" stroke-width="3" />
+        <text y="5" fill="#0a0614">守卫</text>
+      </g>
+      <g transform="translate(690 474)">
+        <rect x="-36" y="-13" width="72" height="24" rx="12" fill="#ffcf66" stroke="#0a0614" stroke-width="3" />
+        <text y="5" fill="#0a0614" letter-spacing="1.4">CORE</text>
+      </g>
+    </g>
+
+    <!-- 顶部回合条 -->
+    <g transform="translate(690 72)">
+      <rect x="-156" y="-21" width="312" height="42" rx="21" fill="#0a0614" stroke="#ffcf66" stroke-width="2.4" opacity=".95" />
+      <text x="-140" y="5" font-family="Bahnschrift, 'Arial Narrow', sans-serif" font-weight="900" font-size="14" fill="#ffcf66" letter-spacing="2.6">TURN 03</text>
+      <text x="-38" y="5" font-family="'Microsoft YaHei UI', sans-serif" font-weight="800" font-size="12.5" fill="#fff4e6" letter-spacing="1.5">你的回合 · 行动点</text>
+      <g transform="translate(100 0)">
+        <circle cx="0" cy="0" r="9" fill="#ffcf66" stroke="#0a0614" stroke-width="3" /><circle cx="24" cy="0" r="9" fill="#ffcf66" stroke="#0a0614" stroke-width="3" /><circle cx="48" cy="0" r="9" fill="none" stroke="#ffcf66" stroke-width="3" opacity=".6" />
+      </g>
+    </g>
+
+    <!-- ===== 左下：P1 手牌 ===== -->
+    <g>
+      <ellipse cx="240" cy="700" rx="250" ry="120" fill="#ff5ca8" opacity=".14" filter="url(#ng-bloom)" />
+      <!-- 手牌底衬光 -->
+      <path d="M 24 760 C 90 690 240 600 430 610 L 452 780 Z" fill="#0a0514" opacity=".65" filter="url(#ng-blur)" />
+      <!-- 卡 1：护盾 -->
+      <g transform="translate(122 642) rotate(-23)">
+        <rect x="-51" y="-75" width="106" height="156" rx="11" fill="#000" opacity=".5" transform="translate(6 8)" filter="url(#ng-blur)" />
+        <rect x="-54" y="-78" width="108" height="156" rx="11" fill="url(#ng-card)" stroke="#f6c453" stroke-width="4.5" />
+        <rect x="-45" y="-69" width="90" height="138" rx="7" fill="none" stroke="#f6c453" stroke-width="1.6" opacity=".55" />
+        <path d="M -45 -52 H 45 M -45 52 H 45" stroke="#f6c453" stroke-width="1.6" opacity=".45" />
+        <text x="-37" y="-60" font-family="Bahnschrift, sans-serif" font-weight="800" font-size="8.5" fill="#ffcf66" letter-spacing="1.8">TACTIC</text>
+        <text x="37" y="-60" text-anchor="end" font-family="Bahnschrift, sans-serif" font-weight="800" font-size="8.5" fill="#ffcf66" letter-spacing="1.2">1 AP</text>
+        <g transform="translate(0 -8)">
+          <circle r="31" fill="#2a1452" stroke="#f6c453" stroke-width="2.6" />
+          <path d="M 0 -22 C 14 -16 21 -8 21 2 C 21 14 10 22 0 28 C -10 22 -21 14 -21 2 C -21 -8 -14 -16 0 -22 Z" fill="#ff5ca8" stroke="#0a0614" stroke-width="4" filter="url(#ng-glow-soft)" />
+          <path d="M 0 -14 L 8 -4 L 0 8 L -8 -4 Z" fill="#fff4e6" />
+        </g>
+        <text x="0" y="46" text-anchor="middle" font-family="'Microsoft YaHei UI', 'Microsoft YaHei', sans-serif" font-weight="900" font-size="21" fill="#fff4e6" letter-spacing="2">护盾</text>
+        <text x="0" y="60" text-anchor="middle" font-family="Bahnschrift, sans-serif" font-weight="800" font-size="9" fill="#ffcf66" letter-spacing="1.8">SHIELD</text>
+      </g>
+      <!-- 卡 2：闪现 -->
+      <g transform="translate(226 638) rotate(-6)">
+        <rect x="-51" y="-75" width="106" height="156" rx="11" fill="#000" opacity=".5" transform="translate(6 8)" filter="url(#ng-blur)" />
+        <rect x="-54" y="-78" width="108" height="156" rx="11" fill="url(#ng-card)" stroke="#f6c453" stroke-width="4.5" />
+        <rect x="-45" y="-69" width="90" height="138" rx="7" fill="none" stroke="#f6c453" stroke-width="1.6" opacity=".55" />
+        <path d="M -45 -52 H 45 M -45 52 H 45" stroke="#f6c453" stroke-width="1.6" opacity=".45" />
+        <text x="-37" y="-60" font-family="Bahnschrift, sans-serif" font-weight="800" font-size="8.5" fill="#ffcf66" letter-spacing="1.8">TACTIC</text>
+        <text x="37" y="-60" text-anchor="end" font-family="Bahnschrift, sans-serif" font-weight="800" font-size="8.5" fill="#ffcf66" letter-spacing="1.2">1 AP</text>
+        <g transform="translate(0 -8)">
+          <circle r="31" fill="#0e2440" stroke="#5ce1f2" stroke-width="2.6" />
+          <path d="M 8 -24 L -14 2 H 0 L -8 26 L 16 -4 H 2 Z" fill="#8ff6ff" stroke="#0a0614" stroke-width="4" stroke-linejoin="round" filter="url(#ng-glow-soft)" />
+        </g>
+        <text x="0" y="46" text-anchor="middle" font-family="'Microsoft YaHei UI', 'Microsoft YaHei', sans-serif" font-weight="900" font-size="21" fill="#fff4e6" letter-spacing="2">闪现</text>
+        <text x="0" y="60" text-anchor="middle" font-family="Bahnschrift, sans-serif" font-weight="800" font-size="9" fill="#ffcf66" letter-spacing="1.8">BLINK</text>
+      </g>
+      <!-- 卡 3：过载 -->
+      <g transform="translate(330 648) rotate(11)">
+        <rect x="-51" y="-75" width="106" height="156" rx="11" fill="#000" opacity=".5" transform="translate(6 8)" filter="url(#ng-blur)" />
+        <rect x="-54" y="-78" width="108" height="156" rx="11" fill="url(#ng-card)" stroke="#f6c453" stroke-width="4.5" />
+        <rect x="-45" y="-69" width="90" height="138" rx="7" fill="none" stroke="#f6c453" stroke-width="1.6" opacity=".55" />
+        <path d="M -45 -52 H 45 M -45 52 H 45" stroke="#f6c453" stroke-width="1.6" opacity=".45" />
+        <text x="-37" y="-60" font-family="Bahnschrift, sans-serif" font-weight="800" font-size="8.5" fill="#ffcf66" letter-spacing="1.8">TACTIC</text>
+        <text x="37" y="-60" text-anchor="end" font-family="Bahnschrift, sans-serif" font-weight="800" font-size="8.5" fill="#ffcf66" letter-spacing="1.2">1 AP</text>
+        <g transform="translate(0 -8)">
+          <circle r="31" fill="#3a1430" stroke="#ff8a5c" stroke-width="2.6" />
+          <path d="M 0 -25 L 22 -10 L 20 14 L 0 27 L -20 14 L -22 -10 Z" fill="#ffb85c" stroke="#0a0614" stroke-width="4" stroke-linejoin="round" filter="url(#ng-glow-soft)" />
+          <path d="M 2 -16 L -9 2 H 1 L -3 16 L 10 -2 H 0 Z" fill="#0a0614" />
+        </g>
+        <text x="0" y="46" text-anchor="middle" font-family="'Microsoft YaHei UI', 'Microsoft YaHei', sans-serif" font-weight="900" font-size="21" fill="#fff4e6" letter-spacing="2">过载</text>
+        <text x="0" y="60" text-anchor="middle" font-family="Bahnschrift, sans-serif" font-weight="800" font-size="9" fill="#ffcf66" letter-spacing="1.8">OVERLOAD</text>
+      </g>
+      <!-- 手牌标签 + P1 -->
+      <g transform="translate(92 566) rotate(-4)">
+        <rect x="0" y="-18" width="190" height="34" rx="5" fill="#fff4e6" stroke="#0a0614" stroke-width="4" />
+        <text x="95" y="5" text-anchor="middle" font-family="Bahnschrift, 'Microsoft YaHei UI', sans-serif" font-weight="900" font-size="13" fill="#0a0614" letter-spacing="2">手牌 3 / 3 · HAND</text>
+      </g>
+      <g transform="translate(400 596) rotate(8)">
+        <rect x="-26" y="-15" width="52" height="30" rx="6" fill="#ff5ca8" stroke="#0a0614" stroke-width="4" />
+        <text x="0" y="6" text-anchor="middle" font-family="Bahnschrift, sans-serif" font-weight="900" font-size="16" fill="#0a0614">P1</text>
+      </g>
+    </g>
+
+    <!-- ===== 右下：筹码与骰子 ===== -->
+    <g>
+      <ellipse cx="1080" cy="700" rx="220" ry="100" fill="#ffcf66" opacity=".12" filter="url(#ng-bloom)" />
+      <!-- 靠着的暗牌 -->
+      <g transform="translate(1182 618) rotate(16)">
+        <rect x="-44" y="-64" width="88" height="128" rx="10" fill="#000" opacity=".5" transform="translate(5 6)" filter="url(#ng-blur)" />
+        <rect x="-46" y="-66" width="92" height="128" rx="10" fill="url(#ng-card)" stroke="#f6c453" stroke-width="4" />
+        <rect x="-38" y="-58" width="76" height="112" rx="6" fill="none" stroke="#f6c453" stroke-width="1.6" opacity=".6" />
+        <path d="M 0 -46 L 26 0 L 0 46 L -26 0 Z" fill="none" stroke="#ffcf66" stroke-width="3" />
+        <path d="M 0 -28 L 14 0 L 0 28 L -14 0 Z" fill="#ff5ca8" opacity=".85" stroke="#ffcf66" stroke-width="2" />
+        <circle r="6" fill="#fff4e6" />
+      </g>
+      <!-- 筹码堆（大） -->
+      <g transform="translate(1112 688)">
+        <ellipse cx="4" cy="44" rx="72" ry="24" fill="#000" opacity=".5" filter="url(#ng-blur)" />
+        <g stroke="#0a0614" stroke-width="5">
+          <ellipse cx="0" cy="30" rx="58" ry="24" fill="#6d3be0" /><ellipse cx="0" cy="20" rx="58" ry="24" fill="url(#ng-chip-p)" /><ellipse cx="0" cy="6" rx="58" ry="24" fill="url(#ng-chip-v)" /><ellipse cx="0" cy="-8" rx="58" ry="24" fill="url(#ng-chip-g)" />
+        </g>
+        <g fill="none" stroke="#fff4e6" stroke-width="3" stroke-dasharray="8 9" opacity=".65">
+          <ellipse cx="0" cy="20" rx="46" ry="18" /><ellipse cx="0" cy="6" rx="46" ry="18" /><ellipse cx="0" cy="-8" rx="46" ry="18" />
+        </g>
+        <ellipse cx="0" cy="-8" rx="38" ry="15" fill="#ffcf66" opacity="0" />
+        <ellipse cx="0" cy="-22" rx="58" ry="24" fill="url(#ng-chip-g)" stroke="#0a0614" stroke-width="5" />
+        <ellipse cx="0" cy="-22" rx="44" ry="17" fill="none" stroke="#8a4a12" stroke-width="3" stroke-dasharray="2 7" />
+        <text x="0" y="-16" text-anchor="middle" font-family="Bahnschrift, sans-serif" font-weight="900" font-size="20" fill="#5a2a10" letter-spacing="1">2P</text>
+      </g>
+      <!-- 小筹码堆 -->
+      <g transform="translate(1002 690)">
+        <ellipse cx="2" cy="28" rx="44" ry="15" fill="#000" opacity=".45" filter="url(#ng-blur)" />
+        <g stroke="#0a0614" stroke-width="4.4">
+          <ellipse cx="0" cy="16" rx="38" ry="16" fill="url(#ng-chip-v)" /><ellipse cx="0" cy="5" rx="38" ry="16" fill="url(#ng-chip-g)" /><ellipse cx="0" cy="-6" rx="38" ry="16" fill="url(#ng-chip-p)" />
+        </g>
+        <ellipse cx="0" cy="-6" rx="28" ry="11" fill="none" stroke="#fff4e6" stroke-width="2.4" stroke-dasharray="6 6" opacity=".7" />
+        <circle cx="0" cy="-7" r="6" fill="#fff4e6" opacity=".85" />
+      </g>
+      <!-- 骰子 -->
+      <g transform="translate(958 652) rotate(-12)">
+        <rect x="-29" y="-29" width="58" height="58" rx="12" fill="#000" opacity=".45" transform="translate(5 7)" filter="url(#ng-blur)" />
+        <rect x="-29" y="-29" width="58" height="58" rx="12" fill="#fff4e6" stroke="#0a0614" stroke-width="5" />
+        <rect x="-21" y="-21" width="42" height="42" rx="7" fill="none" stroke="#f6c453" stroke-width="2" opacity=".8" />
+        <g fill="#0a0614"><circle cx="-13" cy="-13" r="5" /><circle cx="13" cy="-13" r="5" /><circle cx="0" cy="0" r="5" /><circle cx="-13" cy="13" r="5" /><circle cx="13" cy="13" r="5" /></g>
+      </g>
+      <g transform="translate(1012 620) rotate(16)">
+        <rect x="-26" y="-26" width="52" height="52" rx="11" fill="#000" opacity=".45" transform="translate(4 6)" filter="url(#ng-blur)" />
+        <rect x="-26" y="-26" width="52" height="52" rx="11" fill="#ff7aac" stroke="#0a0614" stroke-width="5" />
+        <rect x="-18" y="-18" width="36" height="36" rx="6" fill="none" stroke="#fff4e6" stroke-width="2" opacity=".7" />
+        <g fill="#0a0614"><circle cx="-10" cy="-10" r="4.4" /><circle cx="10" cy="-10" r="4.4" /><circle cx="0" cy="0" r="4.4" /><circle cx="-10" cy="10" r="4.4" /><circle cx="10" cy="10" r="4.4" /></g>
+      </g>
+      <!-- P2 标签 -->
+      <g transform="translate(1210 706) rotate(-6)">
+        <rect x="-26" y="-15" width="52" height="30" rx="6" fill="#5ce1f2" stroke="#0a0614" stroke-width="4" />
+        <text x="0" y="6" text-anchor="middle" font-family="Bahnschrift, sans-serif" font-weight="900" font-size="16" fill="#0a0614">P2</text>
+      </g>
+      <g transform="translate(1002 728) rotate(-3)">
+        <rect x="-62" y="-14" width="132" height="28" rx="5" fill="#0a0614" stroke="#ffcf66" stroke-width="2" opacity=".92" />
+        <text x="0" y="4" text-anchor="middle" font-family="Bahnschrift, 'Microsoft YaHei UI', sans-serif" font-weight="800" font-size="11" fill="#fff4e6" letter-spacing="1.8">筹码 · CHIPS · 2P</text>
+      </g>
+    </g>
+
+    <!-- 底部中央规则小牌 -->
+    <g transform="translate(668 704)">
+      <rect x="-176" y="-19" width="352" height="38" rx="19" fill="#0a0614" stroke="#ffcf66" stroke-width="2.2" opacity=".92" />
+      <text x="0" y="5" text-anchor="middle" font-family="Bahnschrift, 'Microsoft YaHei UI', sans-serif" font-weight="800" font-size="12.5" fill="#ffe1a8" letter-spacing="2.2">5×5 玻璃棋盘 · 先击毁核心者胜</text>
+    </g>
+
+    <!-- 标题区遮罩 -->
+    <rect x="0" y="0" width="760" height="420" fill="url(#ng-tl)" />
+    <rect x="0" y="716" width="1280" height="84" fill="url(#ng-veil)" opacity=".92" />
+
+    <!-- ===== 标题 ===== -->
+    <g transform="translate(58 232)">
+      <rect x="0" y="-150" width="330" height="36" rx="18" fill="#ff5c8a" stroke="#0a0614" stroke-width="5" />
+      <circle cx="20" cy="-132" r="6" fill="#0a0614" />
+      <text x="36" y="-125" font-family="Bahnschrift, 'Arial Narrow', 'Microsoft YaHei UI', sans-serif" font-weight="900" font-size="14.5" fill="#0a0614" letter-spacing="2.6">1V1 · 回合策略 · 手牌博弈</text>
+      <text x="9" y="10" font-family="'Microsoft YaHei UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" font-weight="900" font-size="112" fill="#f6c453" stroke="#0a0614" stroke-width="9" letter-spacing="4" paint-order="stroke">霓虹棋局</text>
+      <text x="0" y="0" font-family="'Microsoft YaHei UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" font-weight="900" font-size="112" fill="#fff4e6" stroke="#0a0614" stroke-width="5.5" letter-spacing="4" paint-order="stroke">霓虹棋局</text>
+      <text x="4" y="46" font-family="Bahnschrift, 'Arial Narrow', 'Arial Black', sans-serif" font-weight="900" font-size="28" fill="#f6c453" stroke="#0a0614" stroke-width="5" letter-spacing="9" paint-order="stroke">NEON GAMBIT</text>
+      <text x="4" y="82" font-family="'Microsoft YaHei UI', 'Microsoft YaHei', sans-serif" font-weight="700" font-size="19" fill="#fff4e6" opacity=".94" letter-spacing="1.5">两步棋，一张牌，一座金库。</text>
+    </g>
+
+    <!-- 标签 -->
+    <g transform="translate(56 50)">
+      <rect x="0" y="-21" width="244" height="38" rx="19" fill="#0a0614" stroke="#fff4e6" stroke-width="2" opacity=".92" />
+      <circle cx="21" cy="-2" r="6" fill="#f6c453" />
+      <text x="37" y="5" font-family="Bahnschrift, 'Arial Narrow', sans-serif" font-weight="700" font-size="19" fill="#fff4e6" letter-spacing="2.5">DUO ARCADE · 14</text>
+    </g>
+
+    <!-- 右上贴纸 -->
+    <g transform="translate(1142 96) rotate(8)">
+      <ellipse cx="7" cy="9" rx="72" ry="72" fill="#000" opacity=".45" />
+      <circle r="70" fill="#fff4e6" stroke="#0a0614" stroke-width="6" />
+      <circle r="60" fill="none" stroke="#f6c453" stroke-width="3" stroke-dasharray="7 6" />
+      <text y="-18" text-anchor="middle" font-family="Bahnschrift, 'Arial Narrow', sans-serif" font-weight="800" font-size="12" fill="#a63a72" letter-spacing="3">SHOWDOWN</text>
+      <text y="24" text-anchor="middle" font-family="Bahnschrift, 'Arial Narrow', sans-serif" font-weight="900" font-size="46" fill="#0a0614">5×5</text>
+      <text y="44" text-anchor="middle" font-family="'Microsoft YaHei UI', sans-serif" font-weight="900" font-size="12" fill="#0a0614" letter-spacing="2">玻璃棋盘</text>
+      <path d="M -78 -22 l 5 12 12 5 -12 5 -5 12 -5 -12 -12 -5 12 -5 z" fill="#ff5ca8" stroke="#0a0614" stroke-width="3" />
+    </g>
+
+    <!-- 角标 -->
+    <g stroke="#fff4e6" stroke-width="2.5" opacity=".55" fill="none">
+      <path d="M 28 54 V 28 H 54 M 1226 28 H 1252 V 54 M 28 746 V 772 H 54 M 1226 772 H 1252 V 746" />
+    </g>
+
+    <!-- 页脚 -->
+    <g opacity=".92">
+      <path d="M 62 754 H 1218" stroke="#fff4e6" stroke-width="1.4" opacity=".5" />
+      <text x="62" y="780" font-family="Bahnschrift, 'Arial Narrow', 'Microsoft YaHei UI', sans-serif" font-weight="700" font-size="15.5" fill="#fff4e6" letter-spacing="2.2">1V1 · 5×5 BOARD · TACTICAL CARDS · ALL IN</text>
+      <g transform="translate(1024 762)" fill="#fff4e6">
+        <rect x="0" y="0" width="4" height="20" /><rect x="7" y="0" width="2" height="20" /><rect x="12" y="0" width="5" height="20" /><rect x="20" y="0" width="2" height="20" /><rect x="25" y="0" width="3" height="20" /><rect x="31" y="0" width="6" height="20" /><rect x="40" y="0" width="2" height="20" /><rect x="45" y="0" width="4" height="20" /><rect x="52" y="0" width="2" height="20" /><rect x="57" y="0" width="5" height="20" /><rect x="65" y="0" width="2" height="20" /><rect x="70" y="0" width="3" height="20" /><rect x="76" y="0" width="6" height="20" /><rect x="85" y="0" width="2" height="20" /><rect x="90" y="0" width="4" height="20" />
+        <text x="106" y="17" font-family="Bahnschrift, 'Arial Narrow', sans-serif" font-weight="700" font-size="18" letter-spacing="1">14 / 14</text>
+      </g>
+    </g>
+
+    <!-- 收尾质感 -->
+    <rect width="1280" height="800" fill="url(#ng-scan)" opacity=".16" />
+    <rect width="1280" height="800" fill="url(#ng-vig)" />
+    <rect width="1280" height="800" filter="url(#ng-grain)" opacity=".12" style="mix-blend-mode:overlay" />
+  </g>
+</svg>
