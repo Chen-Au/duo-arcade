@@ -93,7 +93,17 @@ node scripts/build-pages.mjs
 | 首页电玩街完整大厅 | ❌ 用展示页替代 | ✅ |
 | 自动通关/手柄/3D 验收 | 静态版只做本地试玩抽检；完整证据见 `docs/adventure/QA.md` | 同左 |
 
-## 6. 无需服务器的快速检查
+## 6. 已发布状态与在线验证（2026-12-25）
+
+- 仓库：<https://github.com/Chen-Au/duo-arcade>（公开；`main` 为完整源码，`gh-pages` 为静态站）。
+- GitHub Pages：<https://chen-au.github.io/duo-arcade/>，状态 `built`。
+- 在线验证（Edge/Playwright，真实公网页面）：
+  - 展示页：14 张 2D 机台卡全部渲染，20 张图片加载成功（滚动后 lazy 图全部 `complete`），0 console error / 0 pageerror / 0 HTTP≥400。
+  - 在线冒险：`/duo-arcade/adventure/` 首页加载成功，局域网按钮隐藏并显示静态版说明；打开本地同屏、两只虚拟手柄开始后进入 `playing`，真实 3D 渲染器 `rendererFallback=false`，canvas 1440×900，0 error。
+  - `../` 返回链接正确指向展示页；Socket.IO / `/api/info` 不再被请求。
+- 完整版（2D 机台 + 局域网）仍以本地/自建 Node 主机为准；本仓库没有、也不应在 GitHub Pages 上运行服务器进程。Render Blueprint 尚未替你登录部署（需要你的 Render 账号授权；见 §3）。
+
+## 7. 无需服务器的快速检查
 
 - 本地预览静态站：`node scripts/build-pages.mjs` 后用任意静态服务器指向 `site/`，例如 `npx serve site`（若可用）；在线版本以 `https://chen-au.github.io/duo-arcade/` 为准。
 - 本地完整版：`npm test`、`npm run test:e2e`、`node scripts/adventure/e2e-flow.mjs` 等，见 README / QA 文档。
