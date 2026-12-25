@@ -128,5 +128,10 @@ npm test
   - 探针：input **37/37**、nav **13/13**、protocol **28/28**、renderer **8/8**、sim-playthrough **19/19**。
   - 首页接入：14 张 2D 机台卡、2 个分区不变；新增 `.adv-promo` 冒险剧场卡片/导航，1440 与 390 无溢出；首页接手柄按 OPTIONS 可直达 `/adventure/`。
   - **旧 2D 回归**：`npm run test:e2e` → **23 / 23，0 errors**（`test-results/legacy-e2e-after-adventure.log`）；`node scripts/e2e-all-games.mjs` → **16 / 16，0 errors**（`test-results/all-games-smoke-after-adventure.log`）；`npm test` → **583 / 583**（`test-results/all-tests-final-adventure.log`）。
+- **2026-12-25 14:0x 追加：本地同屏键盘模式（单手柄 + 键盘）**
+  - 新 E2E `e2e-local-keyboard.mjs` → **10 / 10**（`test-results/adventure/lead-local-keyboard2.log`）：0 手柄禁用、正常模式（无 test 标记）真实 3D 启动、测试模式读快照验证「键盘 WASD/Space 只驱动 P1、唯一手柄只驱动 P2」、全程 0 error。
+  - 回归：纯手柄 2 人 E2E **30/30**（`pure-after-keyboard.log`）；`input-probe` **37/37**（`input-after-keyboard2.log`；已按新规则更新热插拔断言：剩 1 只时唯一手柄改归 P2）；`npm test` **583/583**（`all-tests-after-keyboard.log`）。
+  - GitHub Pages 已重新构建并线上验证（`gh-pages` 更新）：在线冒险显示「键盘 / 鼠标 → P1、手柄（唯一）→ P2」，单手柄 + 键盘开始进入 `playing`；实测键盘 W 只移动 P1（3.79m）、单手柄摇杆只移动 P2（3.52m），两页 0 error；展示页同步显示单手柄 + 键盘文案。`main` 代码提交 `ae1c93d`。
+  - 边界不变：0 手柄不能本地同屏；键盘/鼠标固定 P1；暂不支持键盘给 P2 或纯键盘双人（可用完整版局域网双人，各自键盘）。 
 - **运行中服务**：`server/index.js` 在 **`http://localhost:3888`**（3888 为空时按默认端口绑定；如果该端口被其它程序占用，会自动顺延，以启动输出/首页为准）。`/api/info` 显示 15 个游戏插件（14 款电玩街 + `borrowed-wonders`），`/adventure/` 可直接访问；首页「冒险剧场」卡片已上线。冒险剧场不写正式 `saves.json`，2D 长线存档与身份 ID 逻辑不受影响。
 - **未做真机手柄**：本机无 PS4/PS5/Xbox 实体手柄；全部手柄结论来自标准映射虚拟手柄。首次在有实体手柄的电脑上使用时，如遇某键位与预期不同，优先检查浏览器 Gamepad 映射并反馈。

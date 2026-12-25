@@ -100,6 +100,7 @@ node scripts/build-pages.mjs
 - 在线验证（Edge/Playwright，真实公网页面）：
   - 展示页：14 张 2D 机台卡全部渲染，20 张图片加载成功（滚动后 lazy 图全部 `complete`），0 console error / 0 pageerror / 0 HTTP≥400。
   - 在线冒险：`/duo-arcade/adventure/` 首页加载成功，局域网按钮隐藏并显示静态版说明；打开本地同屏、两只虚拟手柄开始后进入 `playing`，真实 3D 渲染器 `rendererFallback=false`，canvas 1440×900，0 error。
+  - **单手柄 + 键盘在线验证（2026-12-25 14:0x 更新后）**：用 1 只虚拟手柄 + 键盘打开线上冒险，页面显示「键盘 / 鼠标 → P1、手柄（唯一）→ P2」且开始按钮可用；开局后键盘 W 只让 P1 小取移动（约 3.8m）、单手柄左摇杆只让 P2 小予移动（约 3.5m），0 console/page error。在线版与完整版共用同一套 `shell.js` / `input.js`，所以本地完整版同样可用该模式（`e2e-local-keyboard` 10/10 已验证）。
   - `../` 返回链接正确指向展示页；Socket.IO / `/api/info` 不再被请求。
 - 完整版（2D 机台 + 局域网）仍以本地/自建 Node 主机为准；本仓库没有、也不应在 GitHub Pages 上运行服务器进程。Render Blueprint 尚未替你登录部署（需要你的 Render 账号授权；见 §3）。
 
