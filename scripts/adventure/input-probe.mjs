@@ -207,21 +207,24 @@ try {
   checks.check('onMenu 事件流收到菜单输入（nav.js 使用）', menuEvents >= 2, `events=${menuEvents}`);
 
   // ---- 热插拔（local）----
+  // 新规则：只剩 1 只手柄时自动进入「单手柄 + 键盘」——唯一手柄给 P2，P1 用键盘/鼠标。
   await pads.disconnect(1);
   const hot = await page.evaluate(() => {
     window.__input.update();
-    return { count: window.__input.getConnectedCount(), g1: window.__input.getGameplay(1) };
+    return { count: window.__input.getConnectedCount(), g0: window.__input.getGameplay(0), g1: window.__input.getGameplay(1) };
   });
-  checks.check('手柄 1 拔掉：connectedCount→1，P2 输入归零/未连接', hot.count === 1 && hot.g1.connectedGamepad === false,
-    `count=${hot.count} connected=${hot.g1.connectedGamepad}`);
+  checks.check('第二只手柄拔掉（剩 1 只）：connectedCount→1，唯一手柄自动改分配给 P2，P1 不再连接手柄',
+    hot.count === 1 && hot.g1.connectedGamepad === true && hot.g0.connectedGamepad === false,
+    `count=${hot.count} p1Pad=${hot.g0.connectedGamepad} p2Pad=${hot.g1.connectedGamepad}`);
   await pads.connect(1);
   await page.waitForTimeout(60);
   const hot2 = await page.evaluate(() => {
     window.__input.update();
-    return { count: window.__input.getConnectedCount(), g1: window.__input.getGameplay(1) };
+    return { count: window.__input.getConnectedCount(), g0: window.__input.getGameplay(0), g1: window.__input.getGameplay(1) };
   });
-  checks.check('手柄 1 插回：connectedCount→2，P2 恢复连接', hot2.count === 2 && hot2.g1.connectedGamepad === true,
-    `count=${hot2.count}`);
+  checks.check('第二只手柄插回：connectedCount→2，恢复 手柄1→P1、手柄2→P2',
+    hot2.count === 2 && hot2.g1.connectedGamepad === true && hot2.g0.connectedGamepad === true,
+    `count=${hot2.count} p1Pad=${hot2.g0.connectedGamepad} p2Pad=${hot2.g1.connectedGamepad}`);
   await page.close();
 
   // ---- LAN 模式：单手柄只控本机 slot；对方 slot 恒为 0；不可震动对方 ----

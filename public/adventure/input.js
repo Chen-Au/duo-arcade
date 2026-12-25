@@ -360,7 +360,13 @@ export function createInputManager(options = {}) {
   }
   function padForSlot(slot, pads = currentPads()) {
     if (!localSlots().includes(slot)) return null;
-    if (cfg.mode === 'local') return pads[slot] || null;
+    if (cfg.mode === 'local') {
+      // 两只手柄：手柄 0 → P1、手柄 1 → P2（键盘/鼠标始终可作 P1 备用）。
+      if (pads.length >= 2) return pads[slot] || null;
+      // 单手柄 + 键盘：P1 用键盘/鼠标，唯一的手柄固定给 P2（小予）。
+      if (pads.length === 1) return slot === 1 ? pads[0] : null;
+      return null;
+    }
     return pads[0] || null;
   }
   // 键盘 / 鼠标归属：LAN = 本机角色；本地 = P1（slot 0）

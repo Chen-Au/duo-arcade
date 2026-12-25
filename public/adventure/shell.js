@@ -483,26 +483,43 @@ function updateLocalView() {
     const seat = $(`local-pad-${slot}`);
     const stateEl = $(`local-pad-${slot}-state`);
     const tag = seat ? seat.querySelector('[data-tag]') : null;
-    const connected = Boolean(pads[slot]);
+    let connected = false;
+    let tagText = '未连接';
+    let stateText = slot === 0 ? '等待键盘 / 鼠标或手柄…' : '等待手柄…';
+    if (S.padCount >= 2) {
+      connected = Boolean(pads[slot]);
+      tagText = connected ? `手柄 ${slot + 1}` : '未连接';
+      stateText = connected ? `手柄 ${slot + 1} 已就绪 · 按 ✕ 跳 / □ ${slot === 0 ? '借' : '予'}` : `等待手柄 ${slot + 1}…`;
+    } else if (S.padCount === 1) {
+      // 单手柄模式：键盘/鼠标固定给 P1，唯一的手柄给 P2；接上第二只后恢复 手柄1→P1、手柄2→P2。
+      connected = true;
+      tagText = slot === 0 ? '键盘 / 鼠标' : '手柄（唯一）';
+      stateText = slot === 0
+        ? '键盘 / 鼠标已就绪 · WASD 或方向键移动，Space 跳，E 借，Q 互动'
+        : '手柄已就绪 · 按 ✕ 跳 / □ 予 / △ 切换';
+    }
     seat?.classList.toggle('is-filled', connected);
     if (tag) {
-      tag.textContent = connected ? `手柄 ${slot + 1}` : '未连接';
+      tag.textContent = tagText;
       tag.className = `adv-local-pad__tag${connected ? ' is-ready' : ''}`;
     }
-    if (stateEl) stateEl.textContent = connected ? `手柄 ${slot + 1} 已就绪 · 按 ✕ 跳 / □ ${slot === 0 ? '借' : '予'}` : `等待手柄 ${slot + 1}…`;
+    if (stateEl) stateEl.textContent = stateText;
   }
-  const enough = S.padCount >= 2 || S.testMode;
+  // 单手柄 + 键盘也能开：P1 用键盘/鼠标，P2 用唯一手柄；0 手柄仍不能本地同屏（P2 没有输入设备）。
+  const enough = S.padCount >= 1 || S.testMode;
   const btn = $('local-start-btn');
   if (btn) btn.disabled = !enough;
   const hint = $('local-start-hint');
   if (hint) {
     hint.textContent = enough
       ? S.testMode && S.padCount < 2
-        ? '测试模式：可用 __adventureTest.sendInput 驱动；正常模式需两只手柄'
-        : '两只手柄就位，按 ✕ 出发'
-      : S.padCount === 1
-        ? '还差一只：本地同屏需要两只手柄（P1 可用键盘备用）'
-        : '接上两只手柄，按 ✕ 出发';
+        ? S.padCount === 1
+          ? '测试模式（单手柄）：键盘/鼠标 → P1，手柄 → P2'
+          : '测试模式：可用 __adventureTest.sendInput 驱动；正常模式至少需 1 只手柄'
+        : S.padCount === 1
+          ? '单手柄 + 键盘就位，按 ✕ 或点击开始'
+          : '两只手柄就位，按 ✕ 出发'
+      : '接上 1 只手柄 + 键盘，或 2 只手柄';
   }
   const status = $('local-status');
   if (status) {
@@ -510,14 +527,16 @@ function updateLocalView() {
       S.padCount >= 2
         ? 'P1 小取 ← 手柄 1 · P2 小予 ← 手柄 2；键盘 / 鼠标可作为 P1 备用。支持热插拔。'
         : S.padCount === 1
-          ? '检测到 1 只手柄：本地同屏需要 2 只；也可以改用「局域网双人」，用键盘 / 鼠标就能玩。'
-          : '还没有检测到手柄：请连接两只手柄（或改用局域网双人，用键盘 / 鼠标）。';
+          ? '单手柄模式：P1 小取 ← 键盘 / 鼠标 · P2 小予 ← 唯一的手柄。接上第二只手柄后自动变为 手柄 1 → P1、手柄 2 → P2；键盘仍可作 P1 备用。'
+          : '还没有检测到手柄：本地同屏至少需要 1 只手柄（键盘 / 鼠标可当 P1）；也可以改用「局域网双人」，每台设备用键盘 / 鼠标就能玩。';
   }
   const note = $('local-note');
   if (note) {
     note.textContent = enough
-      ? '准备好了：按 ✕ 开始，随后是 3-2-1 倒计时。掉下去会在最近的检查点回来。'
-      : '接好手柄后这里会自动亮起来（支持热插拔）；没有手柄时可试试局域网双人。';
+      ? S.padCount === 1
+        ? '准备好了：键盘玩家用 WASD / 方向键 + Space、E、Q；手柄玩家用 ✕、□、△、○。按 ✕ 或点「开始冒险」出发。'
+        : '准备好了：按 ✕ 开始，随后是 3-2-1 倒计时。掉下去会在最近的检查点回来。'
+      : '接上至少 1 只手柄后这里会自动亮起来（支持热插拔）；没有手柄时可试试局域网双人。';
   }
   if (enough && btn && btn.disabled === false && S.nav && S.nav.isEnabled?.() && document.activeElement === document.body) {
     /* 不主动抢焦点；初始焦点由 data-nav-initial 决定 */
@@ -1049,7 +1068,9 @@ function updateHud(snap) {
       ? S.mySlot === 0
         ? '左摇杆 移动 · 右摇杆 镜头 · ✕ 跳 · □ 借取 · ○ 互动 · OPTIONS 暂停'
         : '左摇杆 移动 · 右摇杆 镜头 · ✕ 跳 · □ 赋予 · △ 切换物性 · ○ 互动 · OPTIONS 暂停'
-      : 'P1 小取：摇杆/键盘 移动 · ✕ 跳 · □ 借 · ○ 互动　｜　P2 小予：摇杆 移动 · ✕ 跳 · □ 予 · △ 切换 · ○ 互动';
+      : S.padCount === 1
+        ? 'P1 小取：WASD/方向键 移动 · Space 跳 · E 借 · Q 互动　｜　P2 小予：手柄 移动 · ✕ 跳 · □ 予 · △ 切换 · ○ 互动'
+        : 'P1 小取：摇杆/键盘 移动 · ✕ 跳 · □ 借 · ○ 互动　｜　P2 小予：摇杆 移动 · ✕ 跳 · □ 予 · △ 切换 · ○ 互动';
   if (hint !== S.lastHudSig.hint) {
     S.lastHudSig.hint = hint;
     const box = $('hud-hint');
@@ -1728,7 +1749,9 @@ function onLocalPrelude(info) {
   const cn = ACT_CN[info.actNo] || String(info.actNo || '一');
   if (kicker) kicker.textContent = info.go ? 'GO · 出发' : 'READY · 准备出发';
   if (act) act.textContent = `第${cn}幕 · ${info.actTitle || ''}`;
-  if (note) note.textContent = '本地同屏 · 手柄 1 → 小取 / 手柄 2 → 小予';
+  if (note) note.textContent = S.padCount === 1
+    ? '本地同屏 · 键盘/鼠标 → 小取（P1） / 唯一手柄 → 小予（P2）'
+    : '本地同屏 · 手柄 1 → 小取 / 手柄 2 → 小予';
   if (count) {
     count.textContent = info.count;
     count.classList.toggle('is-go', Boolean(info.go));
@@ -1802,10 +1825,11 @@ async function setupLocalGame(token) {
 }
 function startLocalGame() {
   refreshPads();
-  const enough = S.padCount >= 2 || S.testMode;
+  // 1 只手柄 + 键盘即可开始（键盘/鼠标 → P1，唯一手柄 → P2）；0 手柄时 P2 没有输入设备，仍不能开。
+  const enough = S.padCount >= 1 || S.testMode;
   if (!enough) {
     updateLocalView();
-    toast('本地同屏需要两只手柄（或用局域网双人）', { tone: 'warn' });
+    toast('本地同屏至少需要 1 只手柄（键盘/鼠标可当 P1；0 手柄时请用完整版局域网双人）', { tone: 'warn' });
     uiSfx('ui-error', 0.45);
     return;
   }
@@ -2420,7 +2444,7 @@ function applyStaticSiteUI() {
     note.id = 'adv-static-note';
     note.className = 'adv-inline-status';
     note.style.cssText = 'margin:10px 0 0;padding:10px 14px;border:1px solid rgba(255,207,110,.28);border-radius:14px;background:rgba(12,8,30,.5);color:rgba(255,246,228,.82);font-size:13px;line-height:1.7;';
-    note.innerHTML = '<b style="color:#ffcf6e">GitHub Pages 静态试玩版</b> · 本地同屏可玩（一台电脑/电视 + 两只手柄）；局域网双人与 2D 电玩街需要在本机启动完整版。';
+    note.innerHTML = '<b style="color:#ffcf6e">GitHub Pages 静态试玩版</b> · 本地同屏可玩（一台电脑/电视 + 两只手柄，或 1 只手柄 + 键盘/鼠标）；局域网双人与 2D 电玩街需要在本机启动完整版。';
     actions.insertAdjacentElement('afterend', note);
   }
   document.querySelectorAll('a[href="/"]').forEach((a) => {

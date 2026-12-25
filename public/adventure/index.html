@@ -62,7 +62,7 @@
           <div class="adv-home-actions">
             <button class="adv-btn adv-btn--gold adv-btn--hero" id="btn-local" type="button" data-nav data-nav-initial data-action="go-local">
               <span class="adv-btn__glyph" aria-hidden="true">◫</span>
-              <span class="adv-btn__body"><b>本地同屏</b><small>一只电视 / 一台电脑 · 双手柄分屏 · 不用联网</small></span>
+              <span class="adv-btn__body"><b>本地同屏</b><small>一只电视 / 一台电脑 · 双手柄或 1 手柄 + 键盘 · 不用联网</small></span>
               <span class="adv-btn__arrow" aria-hidden="true">→</span>
             </button>
             <button class="adv-btn adv-btn--glass adv-btn--hero" id="btn-lan" type="button" data-nav data-action="go-lan">
@@ -216,7 +216,7 @@
           <p class="adv-kicker">LOCAL · 一台设备 · 左右分屏</p>
           <h2 class="adv-h2" id="local-title">本地同屏</h2>
         </div>
-        <p class="adv-screenhead__hint">一台电脑或电视，两只手柄，左右分屏；两个人各看各的镜头，不用联网。</p>
+        <p class="adv-screenhead__hint">一台电脑或电视，左右分屏；两只手柄，或 1 只手柄 + 键盘/鼠标也能玩，不用联网。</p>
       </div>
       <div class="adv-local-grid">
         <article class="adv-card adv-local-card">
@@ -232,7 +232,7 @@
           </div>
           <div class="adv-local-actions">
             <button class="adv-btn adv-btn--gold adv-btn--hero" id="local-start-btn" type="button" data-nav data-nav-initial data-action="local-start" disabled>
-              <span class="adv-btn__body"><b>开始冒险</b><small id="local-start-hint">接上两只手柄，按 ✕ 出发</small></span>
+              <span class="adv-btn__body"><b>开始冒险</b><small id="local-start-hint">接上 1 只手柄 + 键盘，或 2 只手柄</small></span>
               <span class="adv-btn__arrow" aria-hidden="true">→</span>
             </button>
             <button class="adv-btn adv-btn--ghost" type="button" data-nav data-nav-back data-action="local-back">返回大厅</button>
@@ -243,12 +243,13 @@
           <p class="adv-kicker">BEFORE YOU START · 开始之前</p>
           <ul class="adv-checklist">
             <li><b>两只手柄</b>：手柄 1 → 小取（P1），手柄 2 → 小予（P2）。</li>
-            <li><b>键盘备用</b>：本地同屏中 P1 也可以用 WASD / 方向键 + Space 等键。</li>
+            <li><b>1 只手柄 + 键盘</b>：键盘/鼠标 → 小取（P1），唯一手柄 → 小予（P2）；接上第二只手柄后自动变为“手柄 1 → P1、手柄 2 → P2”。</li>
+            <li><b>P1 键盘按键</b>：WASD / 方向键移动 · Space 跳 · E 借 · Q 互动 · C 回正镜头 · Esc 暂停；鼠标控制镜头。</li>
             <li><b>快速操作</b>：<span class="pskey pskey--cross">✕</span> 跳 · <span class="pskey pskey--square">□</span> 借 / 予 · <span class="pskey pskey--triangle">△</span> 切换物性 · <span class="pskey pskey--circle">○</span> 互动。</li>
             <li><b>低失败惩罚</b>：掉下去会在最近的检查点回来；暂停里可以随时「重开本章」。</li>
           </ul>
           <p class="adv-local-note" id="local-note">正在检测手柄…</p>
-          <p class="adv-local-small">没有手柄？<a class="adv-textlink" href="#lan" data-action="go-lan">局域网双人</a> 支持键盘 / 鼠标操作；手机可以加入房间。</p>
+          <p class="adv-local-small">连 1 只手柄都没有？<a class="adv-textlink" href="#lan" data-action="go-lan">局域网双人</a> 支持每台设备用键盘 / 鼠标操作（完整版）；手机可以加入房间。</p>
         </article>
       </div>
     </section>

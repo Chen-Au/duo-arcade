@@ -8,9 +8,9 @@
 
 没有注册、没有下载、没有内购、不接外网。音乐、音效、画面、游戏逻辑全部本地生成或本地部署。长线游戏的进度以本地存档保存在开房电脑上。
 
-> **🎭 冒险剧场：3D 双人冒险《万物皆可借》** —— 除 14 款 2D 机台外，首页「冒险剧场」入口还能进入一款原创 3D 双人合作冒险：三幕、约 15–20 分钟、双手柄分屏 / 局域网各看各的镜头、PS4/PS5 手柄优先。入口：**`/adventure/`**，说明见 [冒险剧场](#冒险剧场万物皆可借3d-双人冒险)。
+> **🎭 冒险剧场：3D 双人冒险《万物皆可借》** —— 除 14 款 2D 机台外，首页「冒险剧场」入口还能进入一款原创 3D 双人合作冒险：三幕、约 15–20 分钟、本地分屏（双手柄，或 1 手柄 + 键盘/鼠标）/ 局域网各看各的镜头、PS4/PS5 手柄优先。入口：**`/adventure/`**，说明见 [冒险剧场](#冒险剧场万物皆可借3d-双人冒险)。
 >
-> 🌐 **在线试玩 / 项目主页（GitHub Pages）**：<https://chen-au.github.io/duo-arcade/> —— 可在线玩《万物皆可借》的**本地双手柄分屏版**；2D 电玩街、局域网联机与存档必须运行 Node 服务，详见 [部署指南](docs/DEPLOYMENT.md)（含 Render 一键蓝图与 Dockerfile）。
+> 🌐 **在线试玩 / 项目主页（GitHub Pages）**：<https://chen-au.github.io/duo-arcade/> —— 可在线玩《万物皆可借》的**本地分屏版**（两只手柄，或 1 只手柄 + 键盘/鼠标）；2D 电玩街、局域网联机与存档必须运行 Node 服务，详见 [部署指南](docs/DEPLOYMENT.md)（含 Render 一键蓝图与 Dockerfile）。
 
 ![双人电玩街首页](docs/screenshots/01-home.png)
 
@@ -64,7 +64,7 @@
 - **玩法**：小取从物性源借取「浮 / 弹 / 滑 / 磁」四种物性；小予把选中的物性赋予接收器（云桥、弹跳板、冰桥、金属星）或队友/自己。可合作通关，也可把队友弹飞、滑走、拉走；掉下平台不扣命，回最近检查点。第二幕末尾有双人竞技小游戏「星光弹弹球」，终章是四星灯合奏与吸吸的温暖收束。
 - **三幕**：① 打烊后的借物铺（浮力 + 弹力入门）→ ② 浮空夜市（弹力 / 滑力 + 星光弹弹球）→ ③ 星光钟楼（磁力 + 四性合奏终章）。约 15–20 分钟，9 枚星屑，结算显示用时、星屑、弹弹王与物性收集。
 - **两种开法**（都不需要注册/外网）：
-  - **本地同屏**：一台电脑或电视 + 两只手柄，左右分屏，两人各自看自己的第三人称镜头；
+  - **本地同屏**：一台电脑或电视，左右分屏，两人各自看自己的第三人称镜头；两只手柄（手柄 1 → 小取、手柄 2 → 小予），或 **1 只手柄 + 键盘/鼠标**（键盘/鼠标 → 小取 P1、唯一手柄 → 小予 P2）。
   - **局域网双人**：两台设备，一台创建房间（4 位暗号 / 二维码 / 邀请链接），另一台打开邀请链接或用手柄在屏幕键盘输入暗号，双方自动准备、房主出发；各看各的全屏镜头，进度实时同步。
 - **手柄优先**：PS4 / PS5（标准 Gamepad API，蓝牙或有线）与 Xbox 等标准手柄；✕ 跳、□ 借/予、△ 切换、○ 互动（星门需两人一起按）、L1+□ 强制给自己、Options 暂停/继续、右摇杆镜头、R3 回正；带震动反馈（支持时）。从标题页、房间选择、游戏内、暂停、重开、结算到回大厅，均可用手柄完成。也可用键盘/鼠标备用；手机可打开大厅/加入房间，但完整游玩建议用电脑/电视 + 手柄。
 - **暂停与重开**：任意一人按 Options 暂停；菜单可继续、重开本章、回到借物铺（先确认）、查看操作说明；重开本章会回到本幕起点并重置机关。控制器断线/搭档离开时会回到房间或大厅并提示。检查点/重开在局内内存中，**本轮没有跨会话的持久化存档**。
@@ -74,6 +74,7 @@
 > ```powershell
 > node --test tests/borrowed-wonders.test.js tests/adventure-levels.test.js   # 51 项：模拟/机制 + 真实关卡全流程
 > node scripts/adventure/e2e-pure-gamepad.mjs    # 30/30：纯手柄本地同屏
+> node scripts/adventure/e2e-local-keyboard.mjs  # 10/10：单手柄+键盘本地模式（键盘→P1、手柄→P2）
 > node scripts/adventure/e2e-lan.mjs             # 27/27：局域网双人（桌面 + 手机）
 > node scripts/adventure/e2e-flow.mjs            # 本地完整通关（三幕 + 小游戏 + 终章 + 失败复活）
 > node scripts/adventure/e2e-3d-visual.mjs       # 真实 3D 画面（本地分屏 + LAN 各自镜头）
@@ -442,7 +443,7 @@ node scripts/adventure/e2e-3d-visual.mjs      # 冒险剧场：真实 3D 画面�
   - 独立 QA 审计报告：`test-results/season2/audit/REPORT.md`（快照时间 08:05；其中 `hubOpen`、neon-range 接线等 P0 已由 owner 在 08:01–08:08 修复，最终状态见 `docs/QA_SEASON2.md`）。
 - **旧四款 E2E（已适配 Season 2）**：`npm run test:e2e` → **23/23**，0 console error / 失败请求。覆盖首页 14 卡 + 分区、建房/邀请/二维码、闪电拔枪 **7 回合先到 5**（双枪自动连按）、墨潮 60 秒（S2 客户端）、霓虹冰球、心跳节拍整曲自动打谱（新时间线 7s 选曲/READY）、手机首页无横向滚动。截图 `screenshots/e2e/`，摘要 `screenshots/e2e/summary.json`。
 - **14 卡开局冒烟**：`scripts/e2e-all-games.mjs` → **16/16**，0 error；覆盖 14 卡/封面与每款建房→加入→选台→准备→开战→预卷→舞台渲染（桌面 A + 手机 B）。长线 3 款只到存档菜单，不能替代玩法 E2E。
-- **冒险剧场（3D）验收**：`node --test tests/borrowed-wonders.test.js tests/adventure-levels.test.js` → **51/51**；纯手柄本地同屏 **30/30**；局域网双人（桌面+手机）**27/27**；本地完整通关（三幕+小游戏+终章+结算+失败复活）**10/10**；真实 3D 画面（本地分屏 + LAN 各自镜头）**8/8**；独立探针 input **37/37**、nav **13/13**、protocol **28/28**、renderer **8/8**、sim-playthrough **19/19**。完整证据、命令与未覆盖项见 [`docs/adventure/QA.md`](docs/adventure/QA.md)。这些测试已计入上方 **583 项**（51 项冒险剧场），不影响 14 款 2D 机台的 E2E 计数。
+- **冒险剧场（3D）验收**：`node --test tests/borrowed-wonders.test.js tests/adventure-levels.test.js` → **51/51**；纯手柄本地同屏 **30/30**；单手柄 + 键盘本地模式 **10/10**（0 手柄禁用、正常模式真实 3D 启动、键盘只驱动 P1 / 唯一手柄只驱动 P2）；局域网双人（桌面+手机）**27/27**；本地完整通关（三幕+小游戏+终章+结算+失败复活）**10/10**；真实 3D 画面（本地分屏 + LAN 各自镜头）**8/8**；独立探针 input **37/37**、nav **13/13**、protocol **28/28**、renderer **8/8**、sim-playthrough **19/19**。完整证据、命令与未覆盖项见 [`docs/adventure/QA.md`](docs/adventure/QA.md)。这些测试已计入上方 **583 项**（51 项冒险剧场），不影响 14 款 2D 机台的 E2E 计数。
 - **Season 2 真实双浏览器 E2E 证据**（A 桌面 1440×900 / B 手机 390×844；完整结果见 `docs/QA_SEASON2.md` 与 `test-results/season2/`、`screenshots/*/season2/`）：
   - `neon-rink` 25/25 + `neon-drift` 46/46（另键盘选道 7/7）；`ink-rush` 33/33（真实 60s，武器/地图/墨核/连涂）；`beat-duel` 新曲 20/20 + 手机 9/9（选曲/Hold/FEVER/提前松开）；`quick-draw` 3 场景全 PASS（7 回合/双枪/静音/赏金/稳手/手机）；`echo-grid` 标准回声与长局各 PASS（6×6/回响/特殊砖/角色互换/换位/定格）；`neon-range` 18 项全 PASS（真实 60s，7 种靶/3 补给/Fever/超载/Boss）。
   - `star-isles` 39/39 + 旧档 13/13 + 手机 8/8；`neon-duo` 同套 E2E（新关/Boss/连携/隐藏徽章/评价，旧档续玩）；`dumpling-home` + `style-lab` 合并 E2E **31/31（连续 3 次，0 error）**，覆盖旧档、访客/商店/手账/接接乐与评委/灵感/外套/终场大秀；证据 `test-results/season2/cosy/`。
@@ -476,7 +477,7 @@ node scripts/adventure/e2e-3d-visual.mjs      # 冒险剧场：真实 3D 画面�
 ## 在线试玩与部署（GitHub Pages）
 
 - **在线试玩（静态版）**：<https://chen-au.github.io/duo-arcade/>；3D 冒险本地同屏：<https://chen-au.github.io/duo-arcade/adventure/>。  
-  GitHub Pages 只能运行静态文件：在线可直接玩《万物皆可借》的**本地双手柄分屏版**（三幕 + 小游戏 + 终章 + 结算，全部在浏览器内完成；静态模式下自动隐藏局域网入口且不发起任何服务器请求）。2D 电玩街 14 款、所有局域网联机（含 3D 冒险的 LAN 模式）与本地存档依赖 Node/Socket.IO 服务器，不在 Pages 上运行。
+  GitHub Pages 只能运行静态文件：在线可直接玩《万物皆可借》的**本地分屏版**（两只手柄，或 1 只手柄 + 键盘/鼠标；三幕 + 小游戏 + 终章 + 结算，全部在浏览器内完成；静态模式下自动隐藏局域网入口且不发起任何服务器请求）。2D 电玩街 14 款、所有局域网联机（含 3D 冒险的 LAN 模式）与本地存档依赖 Node/Socket.IO 服务器，不在 Pages 上运行。
 - **完整版部署**：仓库根目录已提供 `render.yaml`（Render Blueprint）、`Dockerfile` 与 [`docs/DEPLOYMENT.md`](docs/DEPLOYMENT.md)（Render / Railway / Fly / VPS 步骤、端口/环境变量、存档持久化与安全提醒）。在 Render 用 GitHub 登录 → New → Blueprint → 选择本仓库即可；部署完成后的公网地址就是完整版，支持 WebSocket 联机。
 - **更新 Pages 静态站**：`node scripts/build-pages.mjs` → 把 `site/` 发布到 `gh-pages` 分支（`main` 不提交 `site/`）。静态站页面在 `pages/`，冒险静态化适配在 `scripts/build-pages.mjs` 与 `public/adventure/shell.js` 的 `__ADVENTURE_STATIC__` 分支。
 - **注意**：完整版在云平台的 `server/data_local/saves.json` 若运行在临时文件系统，重启/重新部署后会丢；长期使用请挂持久磁盘或定期备份。GitHub Pages 仓库里不包含旧版归档 `旧版_红中飞飞飞/`、QA 过程大截图与 `test-results/`（保留在本地；`.gitignore` 已排除）。
